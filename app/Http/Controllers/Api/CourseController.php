@@ -1,0 +1,177 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\Course;
+use App\Models\Technology;
+use App\Models\UserCourse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class CourseController extends Controller
+{
+    public function index(Request $request): JsonResponse
+    {
+        $query = Course::published()->with(['category', 'instructor', 'technologies']);
+
+        if ($request->category) {
+            $query->where('category_id', $request->category);
+        }
+
+        if ($request->level) {
+            $query->where('level', $request->level);
+        }
+
+        if ($request->language) {
+            $query->where('language', $request->language);
+        }
+
+        if ($request->search) {
+            $query->where(function ($q) use ($request) {
+                $q->where('title', 'like', "%{$request->search}%")
+                  ->orWhere('description', 'like', "%{$request->search}%");
+            });
+        }
+
+        if ($request->technology) {
+            $query->whereHas('technologies', function ($q) use ($request) {
+                $q->where('slug', $request->technology);
+            });
+        }
+
+        $sortField = $request->sort ?? 'created_at';
+        $sortDir = $request->order ?? 'desc';
+        $query->orderBy($sortField, $sortDir);
+
+        $courses = $query->paginate($request->per_page ?? 12);
+
+        return response()->json($courses);
+    }
+
+    public function show(string $slug): JsonResponse
+    {
+        $course = Course::published()
+            ->with(['category', 'instructor.profile', 'technologies', 'lessons' => function ($q) {
+                $q->orderBy('sort_order');
+            }])
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $course->loadCount(['students']);
+
+        return response()->json($course);
+    }
+
+    public function lessons(string $slug): JsonResponse
+    {
+        $course = Course::where('slug', $slug)->firstOrFail();
+        $lessons = $course->lessons()->with('resources')->get();
+
+        if (Auth::check()) {
+            $userId = Auth::id();
+            $lessons->each(function ($lesson) use ($userId) {
+                $progress = $lesson->users()->where('user_id', $userId)->first();
+                $lesson->setRelation('user_progress', $progress);
+            });
+        }
+
+        return response()->json($lessons);
+    }
+
+    public function enroll(string $slug): JsonResponse
+    {
+        $course = Course::published()->where('slug', $slug)->firstOrFail();
+        $user = Auth::user();
+
+        if ($user->courses()->where('course_id', $course->id)->exists()) {
+            return response()->json(['message' => 'Already enrolled.'], 409);
+        }
+
+        $user->courses()->attach($course->id, [
+            'status' => 'in_progress',
+            'started_at' => now(),
+            'last_activity_at' => now(),
+        ]);
+
+        $course->increment('students_count');
+
+        return response()->json(['message' => 'Successfully enrolled.'], 201);
+    }
+
+    public function progress(string $slug): JsonResponse
+    {
+        $course = Course::where('slug', $slug)->firstOrFail();
+        $userCourse = Auth::user()->courses()->where('course_id', $course->id)->firstOrFail();
+
+        return response()->json([
+            'status' => $userCourse->pivot->status,
+            'progress' => $userCourse->pivot->progress,
+            'started_at' => $userCourse->pivot->started_at,
+            'completed_at' => $userCourse->pivot->completed_at,
+        ]);
+    }
+
+    public function myCourses(): JsonResponse
+    {
+        $courses = Auth::user()->courses()
+            ->with(['category', 'instructor'])
+            ->withPivot(['status', 'progress', 'rating'])
+            ->get();
+
+        return response()->json($courses);
+    }
+
+    public function submitReview(Request $request, string $slug): JsonResponse
+    {
+        $validated = $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'review' => 'nullable|string|max:1000',
+        ]);
+
+        $course = Course::where('slug', $slug)->firstOrFail();
+        $user = Auth::user();
+
+        $userCourse = $user->courses()->where('course_id', $course->id)->firstOrFail();
+        $userCourse->pivot->update([
+            'rating' => $validated['rating'],
+            'review' => $validated['review'] ?? null,
+        ]);
+
+        $course->updateRating();
+
+        return response()->json(['message' => 'Review submitted.']);
+    }
+
+    public function reviews(string $slug): JsonResponse
+    {
+        $course = Course::where('slug', $slug)->firstOrFail();
+        $reviews = $course->students()
+            ->wherePivotNotNull('rating')
+            ->wherePivotNotNull('review')
+            ->withPivot(['rating', 'review', 'updated_at'])
+            ->get()
+            ->map(function ($student) {
+                return [
+                    'user' => ['id' => $student->id, 'name' => $student->name, 'avatar' => $student->avatar],
+                    'rating' => $student->pivot->rating,
+                    'review' => $student->pivot->review,
+                    'date' => $student->pivot->updated_at,
+                ];
+            });
+
+        return response()->json($reviews);
+    }
+
+    public function categories(): JsonResponse
+    {
+        return response()->json(Category::where('is_active', true)->with('children')->orderBy('sort_order')->get());
+    }
+
+    public function technologies(): JsonResponse
+    {
+        return response()->json(Technology::orderBy('name')->get());
+    }
+}
