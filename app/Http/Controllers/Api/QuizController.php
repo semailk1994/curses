@@ -16,7 +16,7 @@ class QuizController extends Controller
     public function show(int $id): JsonResponse
     {
         $quiz = Quiz::with(['lesson', 'questions' => function ($q) {
-            $q->select(['id', 'quiz_id', 'question', 'type', 'options', 'score', 'sort_order', 'explanation']);
+            $q->select(['id', 'quiz_id', 'question', 'type', 'options', 'correct_answer', 'score', 'sort_order', 'explanation']);
         }])->findOrFail($id);
 
         return response()->json($quiz);

@@ -13,8 +13,17 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             TechnologySeeder::class,
             SubscriptionPlanSeeder::class,
-            CourseSeeder::class,
+            AchievementSeeder::class,
+            // All 8 courses: from 0 to PRO
+            HtmlCourseSeeder::class,
+            CssCourseSeeder::class,
+            PhpCourseSeeder::class,
+            JsCourseSeeder::class,
+            LaravelCourseSeeder::class,
+            ReactCourseSeeder::class,
+            PythonCourseSeeder::class,
             BlogPostSeeder::class,
+            ExerciseSeeder::class,
         ]);
     }
 }

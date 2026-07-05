@@ -12,6 +12,7 @@ import Home from './pages/Home';
 import Courses from './pages/courses/Courses';
 import CourseDetail from './pages/courses/CourseDetail';
 import LessonView from './pages/lessons/LessonView';
+import ExercisePage from './pages/lessons/ExercisePage';
 import Profile from './pages/profile/Profile';
 import Dashboard from './pages/profile/Dashboard';
 import Subscriptions from './pages/subscriptions/Subscriptions';
@@ -22,7 +23,11 @@ import Register from './pages/auth/Register';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminUsers from './pages/admin/Users';
 import AdminCourses from './pages/admin/Courses';
+import AdminCourseEditor from './pages/admin/CourseEditor';
+import AdminCategories from './pages/admin/Categories';
 import AdminSettings from './pages/admin/Settings';
+import AdminQuizzes from './pages/admin/Quizzes';
+import AdminExercises from './pages/admin/Exercises';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 
@@ -35,6 +40,7 @@ function App() {
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/:slug" element={<CourseDetail />} />
                 <Route path="/lessons/:slug" element={<LessonView />} />
+                <Route path="/lessons/:slug/exercise" element={<ExercisePage />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/subscriptions" element={<Subscriptions />} />
@@ -47,15 +53,19 @@ function App() {
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/my-courses" element={<Profile />} />
                 </Route>
+            </Route>
 
-                {/* Admin routes */}
-                <Route element={<AdminRoute />}>
-                    <Route path="/admin" element={<AdminLayout />}>
-                        <Route index element={<AdminDashboard />} />
-                        <Route path="users" element={<AdminUsers />} />
-                        <Route path="courses" element={<AdminCourses />} />
-                        <Route path="settings" element={<AdminSettings />} />
-                    </Route>
+            {/* Admin routes - outside Layout, using AdminLayout directly */}
+            <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route index element={<AdminDashboard />} />
+                    <Route path="users" element={<AdminUsers />} />
+                    <Route path="courses" element={<AdminCourses />} />
+                    <Route path="courses/:id" element={<AdminCourseEditor />} />
+                    <Route path="categories" element={<AdminCategories />} />
+                    <Route path="quizzes" element={<AdminQuizzes />} />
+                    <Route path="exercises" element={<AdminExercises />} />
+                    <Route path="settings" element={<AdminSettings />} />
                 </Route>
             </Route>
         </Routes>

@@ -35,9 +35,19 @@ Route::get('/courses/{slug}', [CourseController::class, 'show']);
 Route::get('/courses/{slug}/lessons', [CourseController::class, 'lessons']);
 Route::get('/courses/{slug}/review', [CourseController::class, 'reviews']);
 
+// Lessons (public)
+Route::get('/lessons/{slug}', [LessonController::class, 'show']);
+Route::get('/lessons/{slug}/exercise', [ExerciseController::class, 'byLesson']);
+
+// Exercises - run is public (just tests code), submit requires auth
+Route::post('/exercises/{id}/run', [ExerciseController::class, 'run']);
+
 // Blog (public)
 Route::get('/blog/posts', [BlogController::class, 'index']);
 Route::get('/blog/posts/{slug}', [BlogController::class, 'show']);
+
+// Quizzes (public read)
+Route::get('/quizzes/{id}', [QuizController::class, 'show']);
 
 // Subscription plans (public)
 Route::get('/subscriptions/plans', [SubscriptionController::class, 'plans']);
@@ -72,7 +82,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/lessons/{slug}/complete', [LessonController::class, 'complete']);
 
     // Quizzes
-    Route::get('/quizzes/{id}', [QuizController::class, 'show']);
     Route::post('/quizzes/{id}/start', [QuizController::class, 'start']);
     Route::post('/quizzes/{id}/submit', [QuizController::class, 'submit']);
     Route::get('/quizzes/{id}/results', [QuizController::class, 'results']);
@@ -118,6 +127,13 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
 
+    // Form data (categories, technologies, instructors)
+    Route::get('/form-data', [AdminController::class, 'formData']);
+
+    // Image upload
+    Route::post('/upload', [AdminController::class, 'uploadImage']);
+    Route::delete('/upload', [AdminController::class, 'deleteImage']);
+
     // Users
     Route::get('/users', [AdminController::class, 'users']);
     Route::get('/users/{id}', [AdminController::class, 'userShow']);
@@ -126,15 +142,37 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('/users/{id}/unban', [AdminController::class, 'unbanUser']);
 
     // Courses
+    Route::get('/courses', [AdminController::class, 'coursesList']);
     Route::post('/courses', [AdminController::class, 'storeCourse']);
+    Route::get('/courses/{id}', [AdminController::class, 'courseShow']);
     Route::put('/courses/{id}', [AdminController::class, 'updateCourse']);
     Route::delete('/courses/{id}', [AdminController::class, 'deleteCourse']);
     Route::post('/courses/{id}/publish', [AdminController::class, 'publishCourse']);
+    Route::post('/courses/{id}/clone', [AdminController::class, 'cloneCourse']);
 
     // Lessons
     Route::post('/lessons', [AdminController::class, 'storeLesson']);
     Route::put('/lessons/{id}', [AdminController::class, 'updateLesson']);
     Route::delete('/lessons/{id}', [AdminController::class, 'deleteLesson']);
+    Route::post('/lessons/reorder', [AdminController::class, 'reorderLessons']);
+
+    // Quizzes
+    Route::get('/quizzes/{id}', [AdminController::class, 'showQuiz']);
+    Route::post('/quizzes', [AdminController::class, 'storeQuiz']);
+    Route::put('/quizzes/{id}', [AdminController::class, 'updateQuiz']);
+    Route::delete('/quizzes/{id}', [AdminController::class, 'deleteQuiz']);
+
+    // Quiz Questions
+    Route::post('/questions', [AdminController::class, 'storeQuestion']);
+    Route::put('/questions/{id}', [AdminController::class, 'updateQuestion']);
+    Route::delete('/questions/{id}', [AdminController::class, 'deleteQuestion']);
+    Route::post('/questions/reorder', [AdminController::class, 'reorderQuestions']);
+
+    // Exercises
+    Route::get('/exercises/{id}', [AdminController::class, 'showExercise']);
+    Route::post('/exercises', [AdminController::class, 'storeExercise']);
+    Route::put('/exercises/{id}', [AdminController::class, 'updateExercise']);
+    Route::delete('/exercises/{id}', [AdminController::class, 'deleteExercise']);
 
     // Subscriptions
     Route::get('/subscriptions', [AdminController::class, 'subscriptions']);

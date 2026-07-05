@@ -3,23 +3,36 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-    const [dark, setDark] = useState(() => {
-        const saved = localStorage.getItem('theme');
-        if (saved) return saved === 'dark';
-        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const [theme, setTheme] = useState(() => {
+        const saved = localStorage.getItem('app-theme');
+        if (saved) return saved;
+        return 'matrix';
     });
 
     useEffect(() => {
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-        if (dark) {
-            document.documentElement.classList.add('dark');
+        localStorage.setItem('app-theme', theme);
+        const root = document.documentElement;
+
+        root.classList.remove('theme-matrix', 'theme-calm');
+
+        if (theme === 'matrix') {
+            root.classList.add('theme-matrix');
         } else {
-            document.documentElement.classList.remove('dark');
+            root.classList.add('theme-calm');
         }
-    }, [dark]);
+    }, [theme]);
+
+    const isMatrix = theme === 'matrix';
+    const isCalm = theme === 'calm';
 
     return (
-        <ThemeContext.Provider value={{ dark, toggleDark: () => setDark(!dark) }}>
+        <ThemeContext.Provider value={{
+            theme,
+            isMatrix,
+            isCalm,
+            setTheme,
+            toggleTheme: () => setTheme(prev => prev === 'matrix' ? 'calm' : 'matrix'),
+        }}>
             {children}
         </ThemeContext.Provider>
     );

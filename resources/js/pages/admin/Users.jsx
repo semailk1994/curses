@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api from '../../utils/api';
+import GlitchText from '../../components/GlitchText';
 
 export default function AdminUsers() {
     const [users, setUsers] = useState([]);
@@ -22,38 +23,40 @@ export default function AdminUsers() {
         setUsers(prev => prev.map(u => u.id === id ? { ...u, status: 'active' } : u));
     };
 
-    if (loading) return <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500"></div>;
+    if (loading) return <div className="w-12 h-12 border-2 border-matrix-green/30 border-t-matrix-green rounded-full animate-spin mx-auto mt-20"></div>;
 
     return (
         <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">İstifadəçilər</h1>
-            <div className="card overflow-x-auto">
+            <h1 className="text-2xl font-bold text-matrix-green mb-6">
+                <GlitchText>İSTİFADƏÇİLƏR</GlitchText>
+            </h1>
+            <div className="card-matrix overflow-x-auto">
                 <table className="w-full text-sm">
                     <thead>
-                        <tr className="border-b dark:border-gray-700">
-                            <th className="text-left py-3 px-2">Ad</th>
-                            <th className="text-left py-3 px-2">Email</th>
-                            <th className="text-left py-3 px-2">Rol</th>
-                            <th className="text-left py-3 px-2">Status</th>
-                            <th className="text-right py-3 px-2">Əməliyyat</th>
+                        <tr className="border-b border-matrix-green/20">
+                            <th className="text-left py-3 px-2 text-matrix-green font-bold tracking-wider">AD</th>
+                            <th className="text-left py-3 px-2 text-matrix-green font-bold tracking-wider">EMAIL</th>
+                            <th className="text-left py-3 px-2 text-matrix-green font-bold tracking-wider">ROL</th>
+                            <th className="text-left py-3 px-2 text-matrix-green font-bold tracking-wider">STATUS</th>
+                            <th className="text-right py-3 px-2 text-matrix-green font-bold tracking-wider">ƏMƏLİYYAT</th>
                         </tr>
                     </thead>
                     <tbody>
                         {users.map((u) => (
-                            <tr key={u.id} className="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td className="py-3 px-2 font-medium">{u.name}</td>
-                                <td className="py-3 px-2 text-gray-500">{u.email}</td>
+                            <tr key={u.id} className="border-b border-matrix-green/10 hover:bg-matrix-green/5">
+                                <td className="py-3 px-2 font-bold text-matrix-green">{u.name}</td>
+                                <td className="py-3 px-2 text-matrix-green/60">{u.email}</td>
                                 <td className="py-3 px-2">
-                                    <span className={`badge ${u.role === 'admin' ? 'badge-primary' : u.role === 'instructor' ? 'badge-warning' : 'badge-success'}`}>{u.role}</span>
+                                    <span className="badge-matrix">{u.role}</span>
                                 </td>
                                 <td className="py-3 px-2">
-                                    <span className={`badge ${u.status === 'active' ? 'badge-success' : u.status === 'banned' ? 'bg-red-100 text-red-800' : 'badge-warning'}`}>{u.status}</span>
+                                    <span className={`badge-matrix ${u.status === 'banned' ? 'border-error text-error' : ''}`}>{u.status}</span>
                                 </td>
                                 <td className="py-3 px-2 text-right">
                                     {u.status === 'banned' ? (
-                                        <button onClick={() => handleUnban(u.id)} className="text-emerald-600 hover:underline text-xs">Aktiv et</button>
+                                        <button onClick={() => handleUnban(u.id)} className="text-matrix-green hover:neon-glow text-xs font-bold">AKTİV ET</button>
                                     ) : (
-                                        <button onClick={() => handleBan(u.id)} className="text-red-600 hover:underline text-xs">Banla</button>
+                                        <button onClick={() => handleBan(u.id)} className="text-error hover:opacity-80 text-xs font-bold">BANLA</button>
                                     )}
                                 </td>
                             </tr>
