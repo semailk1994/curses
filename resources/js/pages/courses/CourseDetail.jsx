@@ -44,6 +44,7 @@ export default function CourseDetail() {
     const [enrolled, setEnrolled] = useState(false);
     const [activeTab, setActiveTab] = useState('overview');
     const [reviews, setReviews] = useState([]);
+    const [leaderboard, setLeaderboard] = useState([]);
 
     useEffect(() => {
         setLoading(true);
@@ -65,6 +66,9 @@ export default function CourseDetail() {
         if (course?.id) {
             api.get(`/courses/${slug}/review`).then(({ data }) => {
                 setReviews(Array.isArray(data) ? data : data.data || []);
+            }).catch(() => {});
+            api.get(`/courses/${slug}/leaderboard`).then(({ data }) => {
+                setLeaderboard(data);
             }).catch(() => {});
         }
     }, [course?.id, slug]);
@@ -528,6 +532,60 @@ export default function CourseDetail() {
                                             }`}>
                                                 {tech.name}
                                             </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Leaderboard */}
+                            {leaderboard.length > 0 && (
+                                <div className="mt-6">
+                                    <h3 className={`text-xs font-mono tracking-widest uppercase mb-3 ${
+                                        isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'
+                                    }`}>
+                                        🏆 TOP-3 TƏLƏBƏ
+                                    </h3>
+                                    <div className="space-y-2">
+                                        {leaderboard.map((entry) => (
+                                            <div key={entry.user.id} className={`flex items-center gap-3 p-2.5 ${
+                                                isMatrix ? 'border border-matrix-green/10' : 'border border-[var(--border-color)] rounded-lg'
+                                            }`}>
+                                                <div className={`w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0 ${
+                                                    entry.rank === 1
+                                                        ? isMatrix ? 'bg-matrix-green/20 text-matrix-green' : 'bg-yellow-100 text-yellow-600'
+                                                        : entry.rank === 2
+                                                        ? isMatrix ? 'bg-matrix-green/10 text-matrix-green/70' : 'bg-gray-100 text-gray-500'
+                                                        : isMatrix ? 'bg-matrix-green/5 text-matrix-green/50' : 'bg-orange-50 text-orange-400'
+                                                }`}>
+                                                    {entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : '🥉'}
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <div className="flex items-center gap-1.5">
+                                                        <span className={`text-xs font-bold truncate ${
+                                                            isMatrix ? 'text-matrix-green' : 'text-[var(--text-primary)]'
+                                                        }`}>
+                                                            {entry.user.name}
+                                                        </span>
+                                                        <span className="text-xs">{entry.rank_icon}</span>
+                                                    </div>
+                                                    <div className={`text-[10px] ${
+                                                        isMatrix ? 'text-matrix-green/40' : 'text-[var(--text-muted)]'
+                                                    }`}>
+                                                        Lvl {entry.level} · {entry.progress}%
+                                                    </div>
+                                                </div>
+                                                <div className={`w-16 h-1.5 ${
+                                                    isMatrix ? 'bg-matrix-green/10' : 'bg-[var(--bg-tertiary)]'
+                                                }`}>
+                                                    <div
+                                                        className={`h-full ${entry.completed
+                                                            ? isMatrix ? 'bg-matrix-green' : 'bg-[var(--success)]'
+                                                            : isMatrix ? 'bg-matrix-green/60' : 'bg-[var(--accent)]'
+                                                        }`}
+                                                        style={{ width: `${Math.min(entry.progress, 100)}%` }}
+                                                    />
+                                                </div>
+                                            </div>
                                         ))}
                                     </div>
                                 </div>

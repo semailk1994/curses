@@ -16,6 +16,8 @@ import ExercisePage from './pages/lessons/ExercisePage';
 import Profile from './pages/profile/Profile';
 import Dashboard from './pages/profile/Dashboard';
 import Subscriptions from './pages/subscriptions/Subscriptions';
+import MySubscription from './pages/subscriptions/MySubscription';
+import AdminSubscriptions from './pages/admin/Subscriptions';
 import Blog from './pages/blog/Blog';
 import BlogPost from './pages/blog/BlogPost';
 import Login from './pages/auth/Login';
@@ -52,6 +54,7 @@ function App() {
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/my-courses" element={<Profile />} />
+                    <Route path="/my-subscription" element={<MySubscription />} />
                 </Route>
             </Route>
 
@@ -63,6 +66,7 @@ function App() {
                     <Route path="courses" element={<AdminCourses />} />
                     <Route path="courses/:id" element={<AdminCourseEditor />} />
                     <Route path="categories" element={<AdminCategories />} />
+                    <Route path="subscriptions" element={<AdminSubscriptions />} />
                     <Route path="quizzes" element={<AdminQuizzes />} />
                     <Route path="exercises" element={<AdminExercises />} />
                     <Route path="settings" element={<AdminSettings />} />

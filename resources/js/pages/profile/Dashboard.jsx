@@ -1,77 +1,131 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import api from '../../utils/api';
-import GlitchText from '../../components/GlitchText';
 
 export default function Dashboard() {
     const { user } = useAuth();
+    const { isMatrix } = useTheme();
     const [courses, setCourses] = useState([]);
+    const [achievements, setAchievements] = useState([]);
+    const [xp, setXp] = useState(null);
 
     useEffect(() => {
-        api.get('/my-courses').then(({ data }) => setCourses(data));
+        api.get('/my-courses').then(({ data }) => setCourses(data)).catch(() => {});
+        api.get('/profile/achievements').then(({ data }) => setAchievements(data)).catch(() => {});
+        api.get('/subscriptions/status').catch(() => {});
     }, []);
+
+    const completedCount = courses.filter(c => c.pivot.status === 'completed').length;
+    const totalLessons = courses.reduce((sum, c) => sum + (c.lessons_count || 0), 0);
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <h1 className="text-2xl font-bold text-matrix-green mb-6">
-                <GlitchText>DASHBOARD</GlitchText>
+            <h1 className={`text-2xl font-bold mb-6 ${isMatrix ? 'text-matrix-green' : 'text-gray-900'}`}>
+                Dashboard
             </h1>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <div className="card-matrix">
-                    <div className="text-3xl font-bold text-matrix-green neon-glow">{courses.length}</div>
-                    <div className="text-sm text-matrix-green/60 mt-1">AKTİV KURSLAR</div>
-                </div>
-                <div className="card-matrix">
-                    <div className="text-3xl font-bold text-neon-blue neon-glow">
-                        {courses.filter(c => c.pivot.status === 'completed').length}
+            {/* Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                {[
+                    { label: 'KURSLAR', value: courses.length, color: isMatrix ? 'text-matrix-green' : 'text-indigo-600' },
+                    { label: 'TAMLANAN', value: completedCount, color: isMatrix ? 'text-neon-blue' : 'text-blue-500' },
+                    { label: 'DEYRLER', value: totalLessons, color: isMatrix ? 'text-neon-purple' : 'text-purple-500' },
+                    { label: 'DOSHLAR', value: achievements.length, color: isMatrix ? 'text-cyber-pink' : 'text-pink-500' },
+                ].map((stat) => (
+                    <div key={stat.label} className={`p-4 border ${isMatrix ? 'border-matrix-green/20 bg-[#050505]/80' : 'border-gray-200 bg-white'}`}>
+                        <div className={`text-2xl font-bold ${stat.color}`}>{stat.value}</div>
+                        <div className={`text-[10px] tracking-widest mt-1 ${isMatrix ? 'text-matrix-green/40' : 'text-gray-400'}`}>{stat.label}</div>
                     </div>
-                    <div className="text-sm text-matrix-green/60 mt-1">TAMLANAN</div>
-                </div>
-                <div className="card-matrix">
-                    <div className="text-3xl font-bold text-neon-purple neon-glow">{user?.name?.[0]}</div>
-                    <div className="text-sm text-matrix-green/60 mt-1">{user?.email}</div>
-                </div>
+                ))}
             </div>
 
-            <h2 className="text-xl font-bold text-matrix-green mb-4">MƏNİM KURSLARIM</h2>
-            {courses.length === 0 ? (
-                <div className="card-matrix text-center py-12">
-                    <p className="text-matrix-green/60 mb-4">Hələ heç bir kursa yazılmamısınız</p>
-                    <Link to="/courses" className="btn-matrix">KURSLARA BAX</Link>
-                </div>
-            ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {courses.map((course, index) => (
-                        <div 
-                            key={course.id} 
-                            className="card-matrix animate-matrix-fade-in"
-                            style={{ animationDelay: `${index * 0.1}s` }}
-                        >
-                            <div className="flex items-center justify-between mb-2">
-                                <h3 className="font-bold text-matrix-green">{course.title}</h3>
-                                <span className="badge-matrix">
-                                    {course.pivot.status === 'completed' ? 'TAMLANDI' : course.pivot.status === 'in_progress' ? 'DAVAM EDİR' : 'BAŞLANMAYIB'}
-                                </span>
-                            </div>
-                            <div className="w-full bg-matrix-green/20 h-2 mb-2">
-                                <div 
-                                    className="bg-matrix-green h-2 transition-all"
-                                    style={{ 
-                                        width: `${course.pivot.progress}%`,
-                                        boxShadow: '0 0 10px #00ff41'
-                                    }}
-                                ></div>
-                            </div>
-                            <div className="flex items-center justify-between text-sm text-matrix-green/60">
-                                <span>{Number(course.pivot.progress).toFixed(0)}% TAMAMLANDI</span>
-                                <Link to={`/courses/${course.slug}`} className="text-matrix-green hover:neon-glow font-bold">DAVAM ET →</Link>
-                            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Courses */}
+                <div className="lg:col-span-2">
+                    <h2 className={`text-lg font-bold mb-4 ${isMatrix ? 'text-matrix-green' : 'text-gray-900'}`}>MENIM KURSLARIM</h2>
+                    {courses.length === 0 ? (
+                        <div className={`p-8 text-center border ${isMatrix ? 'border-matrix-green/20 bg-[#050505]/80' : 'border-gray-200 bg-white'}`}>
+                            <p className={`mb-4 ${isMatrix ? 'text-matrix-green/60' : 'text-gray-500'}`}>Henz hec bir kursa yazilmamisiniz</p>
+                            <Link to="/courses" className={`inline-block px-5 py-2 text-xs font-bold tracking-widest border transition-all ${
+                                isMatrix ? 'border-matrix-green text-matrix-green hover:bg-matrix-green/10' : 'border-indigo-600 text-indigo-600 hover:bg-indigo-50'
+                            }`}>
+                                KURSLARA BAX
+                            </Link>
                         </div>
-                    ))}
+                    ) : (
+                        <div className="space-y-3">
+                            {courses.map((course, index) => (
+                                <div key={course.id} className={`p-4 border transition-all ${isMatrix ? 'border-matrix-green/20 bg-[#050505]/80 hover:border-matrix-green/40' : 'border-gray-200 bg-white hover:border-gray-300'}`}>
+                                    <div className="flex items-center justify-between mb-2">
+                                        <h3 className={`font-bold text-sm ${isMatrix ? 'text-matrix-green' : 'text-gray-900'}`}>{course.title}</h3>
+                                        <span className={`px-2 py-0.5 text-[9px] font-bold tracking-widest border ${
+                                            course.pivot.status === 'completed'
+                                                ? isMatrix ? 'border-matrix-green text-matrix-green' : 'border-emerald-200 text-emerald-600'
+                                                : isMatrix ? 'border-matrix-green/30 text-matrix-green/50' : 'border-gray-200 text-gray-400'
+                                        }`}>
+                                            {course.pivot.status === 'completed' ? 'TAMLANDI' : 'DAVAM EDIR'}
+                                        </span>
+                                    </div>
+                                    <div className={`w-full h-1.5 mb-2 ${isMatrix ? 'bg-matrix-green/10' : 'bg-gray-100'}`}>
+                                        <div
+                                            className={`h-full transition-all ${isMatrix ? 'bg-matrix-green' : 'bg-indigo-500'}`}
+                                            style={{ width: `${course.pivot.progress}%` }}
+                                        />
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                        <span className={`text-xs ${isMatrix ? 'text-matrix-green/40' : 'text-gray-400'}`}>
+                                            {Number(course.pivot.progress).toFixed(0)}%
+                                        </span>
+                                        <Link to={`/courses/${course.slug}`} className={`text-xs font-bold ${isMatrix ? 'text-matrix-green' : 'text-indigo-600'}`}>
+                                            DAVAM ET
+                                        </Link>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
-            )}
+
+                {/* Achievements */}
+                <div>
+                    <h2 className={`text-lg font-bold mb-4 ${isMatrix ? 'text-matrix-green' : 'text-gray-900'}`}>DOSHLAR</h2>
+                    {achievements.length === 0 ? (
+                        <div className={`p-6 text-center border ${isMatrix ? 'border-matrix-green/20 bg-[#050505]/80' : 'border-gray-200 bg-white'}`}>
+                            <div className="text-3xl mb-2">🎯</div>
+                            <p className={`text-xs ${isMatrix ? 'text-matrix-green/40' : 'text-gray-400'}`}>Henz dosh qazanmamisiniz</p>
+                            <p className={`text-[10px] mt-1 ${isMatrix ? 'text-matrix-green/30' : 'text-gray-300'}`}>Derleri kecerek doshler qazanin</p>
+                        </div>
+                    ) : (
+                        <div className="space-y-2">
+                            {achievements.slice(0, 10).map((ach) => (
+                                <div key={ach.id} className={`p-3 border flex items-center gap-3 ${isMatrix ? 'border-matrix-green/20 bg-[#050505]/80' : 'border-gray-200 bg-white'}`}>
+                                    <div className={`w-9 h-9 flex items-center justify-center text-lg flex-shrink-0 ${
+                                        isMatrix ? 'bg-matrix-green/10' : 'bg-indigo-50'
+                                    }`}>
+                                        {ach.icon || '⭐'}
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                        <div className={`text-xs font-bold truncate ${isMatrix ? 'text-matrix-green' : 'text-gray-900'}`}>{ach.title}</div>
+                                        {ach.description && (
+                                            <div className={`text-[10px] truncate ${isMatrix ? 'text-matrix-green/40' : 'text-gray-400'}`}>{ach.description}</div>
+                                        )}
+                                    </div>
+                                    <div className={`text-[10px] flex-shrink-0 ${isMatrix ? 'text-matrix-green/30' : 'text-gray-300'}`}>
+                                        {ach.earned_at ? new Date(ach.earned_at).toLocaleDateString('az-AZ') : ''}
+                                    </div>
+                                </div>
+                            ))}
+                            {achievements.length > 10 && (
+                                <div className={`text-center text-xs py-2 ${isMatrix ? 'text-matrix-green/30' : 'text-gray-400'}`}>
+                                    +{achievements.length - 10} daha
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+            </div>
         </div>
     );
 }

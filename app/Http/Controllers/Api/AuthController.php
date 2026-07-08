@@ -124,4 +124,21 @@ class AuthController extends Controller
             'message' => __($status),
         ]);
     }
+
+    public function testAccounts(): JsonResponse
+    {
+        $accounts = User::whereIn('role', ['admin', 'instructor', 'student'])
+            ->where('status', 'active')
+            ->select('id', 'name', 'email', 'role')
+            ->limit(5)
+            ->get()
+            ->map(fn ($user) => [
+                'email' => $user->email,
+                'password' => 'password',
+                'role' => $user->role,
+                'badge' => strtoupper($user->role),
+            ]);
+
+        return response()->json($accounts);
+    }
 }

@@ -25,6 +25,7 @@ use App\Http\Controllers\Api\AdminController;
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/test-accounts', [AuthController::class, 'testAccounts']);
     Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 });
@@ -34,6 +35,7 @@ Route::get('/courses', [CourseController::class, 'index']);
 Route::get('/courses/{slug}', [CourseController::class, 'show']);
 Route::get('/courses/{slug}/lessons', [CourseController::class, 'lessons']);
 Route::get('/courses/{slug}/review', [CourseController::class, 'reviews']);
+Route::get('/courses/{slug}/leaderboard', [CourseController::class, 'leaderboard']);
 
 // Lessons (public)
 Route::get('/lessons/{slug}', [LessonController::class, 'show']);
@@ -97,8 +99,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Subscriptions
     Route::post('/subscriptions/subscribe', [SubscriptionController::class, 'subscribe']);
+    Route::post('/subscriptions/upgrade', [SubscriptionController::class, 'upgrade']);
     Route::post('/subscriptions/cancel', [SubscriptionController::class, 'cancel']);
     Route::get('/subscriptions/status', [SubscriptionController::class, 'status']);
+    Route::get('/subscriptions/history', [SubscriptionController::class, 'history']);
+    Route::post('/subscriptions/test-override', [SubscriptionController::class, 'testOverride']);
     Route::post('/subscriptions/webhook', [SubscriptionController::class, 'webhook']);
 
     // Payments

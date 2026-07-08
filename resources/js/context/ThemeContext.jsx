@@ -13,25 +13,29 @@ export function ThemeProvider({ children }) {
         localStorage.setItem('app-theme', theme);
         const root = document.documentElement;
 
-        root.classList.remove('theme-matrix', 'theme-calm');
+        root.classList.remove('theme-matrix', 'theme-calm', 'theme-dark');
 
         if (theme === 'matrix') {
             root.classList.add('theme-matrix');
-        } else {
+        } else if (theme === 'calm') {
             root.classList.add('theme-calm');
+        } else if (theme === 'dark') {
+            root.classList.add('theme-dark');
         }
     }, [theme]);
 
     const isMatrix = theme === 'matrix';
     const isCalm = theme === 'calm';
+    const isDark = theme === 'dark';
 
     return (
         <ThemeContext.Provider value={{
             theme,
             isMatrix,
             isCalm,
+            isDark,
             setTheme,
-            toggleTheme: () => setTheme(prev => prev === 'matrix' ? 'calm' : 'matrix'),
+            toggleTheme: () => setTheme(prev => prev === 'matrix' ? 'calm' : prev === 'calm' ? 'dark' : 'matrix'),
         }}>
             {children}
         </ThemeContext.Provider>

@@ -24,8 +24,19 @@ class DatabaseSeeder extends Seeder
             PythonCourseSeeder::class,
             SymfonyCourseSeeder::class,
             CsharpCourseSeeder::class,
+            DevOpsCourseSeeder::class,
+            VueCourseSeeder::class,
+            SqlCourseSeeder::class,
+            PythonAiCourseSeeder::class,
+            MobileDevCourseSeeder::class,
+            RustCourseSeeder::class,
             BlogPostSeeder::class,
             ExerciseSeeder::class,
+            JavaCourseSeeder::class,
+            NodejsCourseSeeder::class,
+            LinuxCourseSeeder::class,
+            KotlinCourseSeeder::class,
+            Yii3CourseSeeder::class
         ]);
     }
 }

@@ -27,10 +27,39 @@ class TechnologySeeder extends Seeder
             ['name' => 'Flutter', 'slug' => 'flutter', 'icon' => '📱', 'color' => '#02569B'],
             ['name' => 'Symfony', 'slug' => 'symfony', 'icon' => '🎵', 'color' => '#000000'],
             ['name' => 'C#', 'slug' => 'csharp', 'icon' => '🎯', 'color' => '#239120'],
+            // DevOps technologies
+            ['name' => 'Kubernetes', 'slug' => 'kubernetes', 'icon' => '☸️', 'color' => '#326CE5'],
+            ['name' => 'Terraform', 'slug' => 'terraform', 'icon' => '🏗️', 'color' => '#7B42BC'],
+            ['name' => 'Ansible', 'slug' => 'ansible', 'icon' => '📜', 'color' => '#EE0000'],
+            ['name' => 'AWS', 'slug' => 'aws', 'icon' => '☁️', 'color' => '#FF9900'],
+            ['name' => 'GitLab', 'slug' => 'gitlab', 'icon' => '🦊', 'color' => '#FCA121'],
+            ['name' => 'Helm', 'slug' => 'helm', 'icon' => '⛵', 'color' => '#0F1689'],
+            ['name' => 'Prometheus', 'slug' => 'prometheus', 'icon' => '📊', 'color' => '#E6522C'],
+            ['name' => 'Grafana', 'slug' => 'grafana', 'icon' => '📈', 'color' => '#F46800'],
+            ['name' => 'Jenkins', 'slug' => 'jenkins', 'icon' => '🔧', 'color' => '#D24939'],
+            ['name' => 'GitHub Actions', 'slug' => 'github-actions', 'icon' => '⚡', 'color' => '#2088FF'],
+            ['name' => 'Linux', 'slug' => 'linux', 'icon' => '🐧', 'color' => '#FCC624'],
+            ['name' => 'Nginx', 'slug' => 'nginx', 'icon' => '🌐', 'color' => '#009639'],
+            ['name' => 'Redis', 'slug' => 'redis', 'icon' => '🔴', 'color' => '#DC382D'],
+            // Mobile technologies
+            ['name' => 'React Native', 'slug' => 'react-native', 'icon' => '📱', 'color' => '#61DAFB'],
+            ['name' => 'Kotlin', 'slug' => 'kotlin', 'icon' => '🟣', 'color' => '#7F52FF'],
+            ['name' => 'Swift', 'slug' => 'swift', 'icon' => '🟠', 'color' => '#F05138'],
+            ['name' => 'Firebase', 'slug' => 'firebase', 'icon' => '🔥', 'color' => '#FFCA28'],
+            ['name' => 'Expo', 'slug' => 'expo', 'icon' => '📦', 'color' => '#000020'],
+            ['name' => 'Android', 'slug' => 'android', 'icon' => '🤖', 'color' => '#3DDC84'],
+            ['name' => 'iOS', 'slug' => 'ios', 'icon' => '🍎', 'color' => '#000000'],
+            ['name' => 'Rust', 'slug' => 'rust', 'icon' => '🦀', 'color' => '#DEA584'],
+            ['name' => 'WebAssembly', 'slug' => 'wasm', 'icon' => '🌐', 'color' => '#654FF0'],
+            ['name' => 'SQLite', 'slug' => 'sqlite', 'icon' => '🗃️', 'color' => '#003B57'],
+            ['name' => 'Java', 'slug' => 'java', 'icon' => '☕', 'color' => '#ED8B00'],
         ];
 
         foreach ($technologies as $tech) {
-            Technology::create($tech);
+            Technology::firstOrCreate(
+                ['slug' => $tech['slug']],
+                $tech
+            );
         }
     }
 }

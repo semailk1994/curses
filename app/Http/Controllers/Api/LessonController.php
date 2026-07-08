@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Lesson;
 use App\Models\UserLesson;
+use App\Services\AchievementService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -52,12 +53,16 @@ class LessonController extends Controller
         $lesson = Lesson::where('slug', $slug)->firstOrFail();
         $user = Auth::user();
 
+        $wasCompleted = UserLesson::where('user_id', $user->id)
+            ->where('lesson_id', $lesson->id)
+            ->where('status', 'completed')
+            ->exists();
+
         $userLesson = UserLesson::updateOrCreate(
             ['user_id' => $user->id, 'lesson_id' => $lesson->id],
             ['status' => 'completed', 'completed_at' => now()]
         );
 
-        // Update course progress
         $course = $lesson->course;
         $totalLessons = $course->lessons()->count();
         $completedLessons = $user->lessons()
@@ -75,10 +80,31 @@ class LessonController extends Controller
             'last_activity_at' => now(),
         ]);
 
+        $achievements = [];
+        if (!$wasCompleted) {
+            $service = new AchievementService();
+            $service->grantFirstAchievement($user);
+            $achievements = $service->onLessonCompleted($user);
+
+            if ($status === 'completed') {
+                $courseAchievements = $service->onCourseCompleted($user);
+                $achievements = array_merge($achievements, $courseAchievements);
+            }
+        }
+
+        $xp = \App\Models\UserXp::where('user_id', $user->id)->first();
+
         return response()->json([
             'message' => 'Lesson completed.',
             'course_progress' => $progress,
             'course_completed' => $status === 'completed',
+            'new_achievements' => $achievements,
+            'xp' => $xp ? [
+                'total_xp' => $xp->total_xp,
+                'level' => $xp->level,
+                'title' => $xp->title,
+                'rank_icon' => $xp->rank_icon,
+            ] : null,
         ]);
     }
 }

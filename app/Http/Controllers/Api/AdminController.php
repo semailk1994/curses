@@ -34,13 +34,13 @@ class AdminController extends Controller
         $activeSubscriptions = Subscription::where('status', 'active')->count();
         $totalRevenue = Payment::where('status', 'completed')->sum('amount');
 
-        $usersByMonth = User::selectRaw('DATE_FORMAT(created_at, "%Y-%m") as month, COUNT(*) as count')
+        $usersByMonth = User::selectRaw("strftime('%Y-%m', created_at) as month, COUNT(*) as count")
             ->groupBy('month')
             ->orderBy('month')
             ->get();
 
         $revenueByMonth = Payment::where('status', 'completed')
-            ->selectRaw('DATE_FORMAT(created_at, "%Y-%m") as month, SUM(amount) as total')
+            ->selectRaw("strftime('%Y-%m', created_at) as month, SUM(amount) as total")
             ->groupBy('month')
             ->orderBy('month')
             ->get();
@@ -440,7 +440,7 @@ class AdminController extends Controller
     public function financeReport(): JsonResponse
     {
         $monthlyReport = Payment::where('status', 'completed')
-            ->selectRaw('DATE_FORMAT(created_at, "%Y-%m") as month, COUNT(*) as count, SUM(amount) as revenue')
+            ->selectRaw("strftime('%Y-%m', created_at) as month, COUNT(*) as count, SUM(amount) as revenue")
             ->groupBy('month')
             ->orderBy('month')
             ->get();

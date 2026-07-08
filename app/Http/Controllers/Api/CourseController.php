@@ -174,4 +174,35 @@ class CourseController extends Controller
     {
         return response()->json(Technology::orderBy('name')->get());
     }
+
+    public function leaderboard(string $slug): JsonResponse
+    {
+        $course = Course::where('slug', $slug)->firstOrFail();
+
+        $top = $course->students()
+            ->orderByPivot('progress', 'desc')
+            ->orderByPivot('completed_at', 'asc')
+            ->limit(3)
+            ->withPivot(['progress', 'status', 'completed_at'])
+            ->get()
+            ->map(function ($student, $index) {
+                $xp = \App\Models\UserXp::where('user_id', $student->id)->first();
+                return [
+                    'rank' => $index + 1,
+                    'user' => [
+                        'id' => $student->id,
+                        'name' => $student->name,
+                        'avatar' => $student->avatar,
+                    ],
+                    'progress' => $student->pivot->progress,
+                    'completed' => $student->pivot->status === 'completed',
+                    'completed_at' => $student->pivot->completed_at,
+                    'xp' => $xp ? $xp->total_xp : 0,
+                    'level' => $xp ? $xp->level : 1,
+                    'rank_icon' => $xp ? $xp->rank_icon : '🌱',
+                ];
+            });
+
+        return response()->json($top);
+    }
 }

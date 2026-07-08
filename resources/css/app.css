@@ -642,6 +642,286 @@ html.theme-calm .prose pre { background: var(--bg-tertiary); border: 1px solid v
 html.theme-calm .prose pre code { color: var(--text-primary); background: transparent; }
 
 /* ============================================
+   ADMIN PANEL - Calm Theme Overrides
+   ============================================ */
+
+/* Backgrounds */
+html.theme-calm .bg-\[\#0a0a0a\] { background-color: var(--bg-secondary) !important; }
+html.theme-calm .bg-\[\#050505\] { background-color: var(--bg-primary) !important; }
+html.theme-calm .bg-\[\#050505\]\/80 { background-color: rgba(255,255,255,0.8) !important; }
+html.theme-calm .bg-\[\#0a0a0a\]\/80 { background-color: rgba(255,255,255,0.8) !important; }
+html.theme-calm .bg-black\/70 { background-color: rgba(0,0,0,0.4) !important; }
+
+/* Text colors */
+html.theme-calm .text-\[\#00ff41\] { color: var(--text-primary) !important; }
+html.theme-calm .text-\[\#00ff41\]\/30 { color: var(--text-muted) !important; }
+html.theme-calm .text-\[\#00ff41\]\/40 { color: var(--text-muted) !important; }
+html.theme-calm .text-\[\#00ff41\]\/50 { color: var(--text-muted) !important; }
+html.theme-calm .text-\[\#00ff41\]\/60 { color: var(--text-secondary) !important; }
+html.theme-calm .text-\[\#00ff41\]\/70 { color: var(--text-secondary) !important; }
+html.theme-calm .text-\[\#00ff41\]\/80 { color: var(--text-primary) !important; }
+html.theme-calm .text-\[\#c0c0c0\] { color: var(--text-primary) !important; }
+html.theme-calm .text-\[\#00f0ff\] { color: var(--info) !important; }
+html.theme-calm .text-\[\#00f0ff\]\/30 { color: var(--text-muted) !important; }
+html.theme-calm .text-\[\#00f0ff\]\/70 { color: var(--info) !important; }
+html.theme-calm .text-\[\#bf00ff\] { color: #8b5cf6 !important; }
+html.theme-calm .text-\[\#ff0080\] { color: var(--error) !important; }
+html.theme-calm .text-\[\#ff0080\]\/60 { color: #f472b6 !important; }
+html.theme-calm .text-\[\#ff0040\] { color: var(--error) !important; }
+html.theme-calm .text-\[\#ff0040\]\/60 { color: #f87171 !important; }
+html.theme-calm .text-\[\#ffaa00\] { color: var(--warning) !important; }
+
+/* Border colors */
+html.theme-calm .border-\[\#00ff41\] { border-color: var(--accent) !important; }
+html.theme-calm .border-\[\#00ff41\]\/20 { border-color: var(--border-color) !important; }
+html.theme-calm .border-\[\#00ff41\]\/30 { border-color: var(--border-color) !important; }
+html.theme-calm .border-\[\#00ff41\]\/50 { border-color: var(--border-hover) !important; }
+html.theme-calm .border-\[\#00f0ff\]\/30 { border-color: var(--border-color) !important; }
+html.theme-calm .border-\[\#ff0040\]\/30 { border-color: #fca5a5 !important; }
+html.theme-calm .border-t-\[\#00ff41\] { border-top-color: var(--accent) !important; }
+html.theme-calm .border-t-\[\#ff0040\] { border-top-color: var(--error) !important; }
+
+/* Hover states */
+html.theme-calm .hover\:text-\[\#00ff41\]:hover { color: var(--text-primary) !important; }
+html.theme-calm .hover\:text-\[\#00ff41\]\/70:hover { color: var(--text-secondary) !important; }
+html.theme-calm .hover\:text-\[\#00ff41\]\/80:hover { color: var(--text-primary) !important; }
+html.theme-calm .hover\:text-\[\#ff0040\]:hover { color: var(--error) !important; }
+html.theme-calm .hover\:bg-\[\#00ff41\]\/5:hover { background-color: rgba(99,102,241,0.05) !important; }
+html.theme-calm .hover\:bg-\[\#00ff41\]\/10:hover { background-color: rgba(99,102,241,0.1) !important; }
+html.theme-calm .hover\:bg-\[\#ff0040\]\/10:hover { background-color: rgba(239,68,68,0.1) !important; }
+html.theme-calm .hover\:border-\[\#00ff41\]:hover { border-color: var(--accent) !important; }
+html.theme-calm .hover\:border-\[\#00ff41\]\/40:hover { border-color: var(--border-hover) !important; }
+html.theme-calm .hover\:border-\[\#00ff41\]\/50:hover { border-color: var(--border-hover) !important; }
+html.theme-calm .hover\:border-\[\#00f0ff\]:hover { border-color: var(--info) !important; }
+html.theme-calm .hover\:border-\[\#ff0040\]:hover { border-color: var(--error) !important; }
+
+/* Group hover */
+html.theme-calm .group-hover\:text-\[\#00ff41\]:hover { color: var(--text-primary) !important; }
+html.theme-calm .group-hover\:bg-\[\#00ff41\]\/5:hover { background-color: rgba(99,102,241,0.05) !important; }
+html.theme-calm .group-hover\:bg-\[\#00ff41\]\/10:hover { background-color: rgba(99,102,241,0.1) !important; }
+
+/* Shadow */
+html.theme-calm .shadow-\[\#00ff41\]\/10 { --tw-shadow-color: rgba(99,102,241,0.1) !important; }
+html.theme-calm .shadow-\[\#00ff41\]\/20 { --tw-shadow-color: rgba(99,102,241,0.2) !important; }
+html.theme-calm .shadow-\[\#ff0040\]\/10 { --tw-shadow-color: rgba(239,68,68,0.1) !important; }
+
+/* Focus states */
+html.theme-calm .focus\:border-\[\#00ff41\]:focus { border-color: var(--accent) !important; }
+html.theme-calm .focus\:border-\[\#00ff41\]\/50:focus { border-color: var(--accent) !important; }
+
+/* Select option backgrounds (for dark selects in calm theme) */
+html.theme-calm select { color: var(--text-secondary) !important; }
+html.theme-calm select option { background-color: var(--bg-primary); color: var(--text-primary); }
+
+/* Admin modal overlays */
+html.theme-calm .fixed.inset-0 { background-color: rgba(0,0,0,0.3) !important; }
+
+/* ============================================
+   DARK THEME - Clean dark (non-matrix)
+   ============================================ */
+
+.theme-dark {
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --bg-tertiary: #374151;
+    --bg-card: #1f2937;
+    --bg-card-hover: #374151;
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-muted: #6b7280;
+    --border-color: #374151;
+    --border-hover: #4b5563;
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-light: #1e1b4b;
+    --accent-glow: rgba(99, 102, 241, 0.2);
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+.theme-dark body {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Dark theme overrides for matrix utility classes */
+html.theme-dark .bg-matrix-darker { background-color: var(--bg-primary) !important; }
+html.theme-dark .bg-matrix-darker\/80 { background-color: rgba(31,41,55,0.8) !important; }
+html.theme-dark .bg-matrix-darker\/95 { background-color: rgba(31,41,55,0.95) !important; }
+html.theme-dark .bg-matrix-darker\/50 { background-color: rgba(31,41,55,0.5) !important; }
+
+html.theme-dark .text-matrix-green { color: var(--text-primary) !important; }
+html.theme-dark .text-matrix-green\/60 { color: var(--text-secondary) !important; }
+html.theme-dark .text-matrix-green\/70 { color: var(--text-secondary) !important; }
+html.theme-dark .text-matrix-green\/40 { color: var(--text-muted) !important; }
+html.theme-dark .text-matrix-green\/30 { color: var(--text-muted) !important; }
+html.theme-dark .text-matrix-green\/50 { color: var(--text-muted) !important; }
+html.theme-dark .text-matrix-green\/20 { color: var(--border-color) !important; }
+html.theme-dark .text-matrix-green\/80 { color: var(--text-primary) !important; }
+
+html.theme-dark .text-neon-blue { color: var(--info) !important; }
+html.theme-dark .text-neon-purple { color: #8b5cf6 !important; }
+html.theme-dark .text-cyber-pink { color: var(--error) !important; }
+
+html.theme-dark .bg-matrix-green\/5 { background-color: var(--accent-light) !important; }
+html.theme-dark .bg-matrix-green\/10 { background-color: var(--accent-light) !important; }
+html.theme-dark .bg-matrix-green\/20 { background-color: rgba(99,102,241,0.15) !important; }
+
+html.theme-dark .border-matrix-green { border-color: var(--accent) !important; }
+html.theme-dark .border-matrix-green\/20 { border-color: var(--border-color) !important; }
+html.theme-dark .border-matrix-green\/30 { border-color: var(--border-color) !important; }
+html.theme-dark .border-matrix-green\/50 { border-color: var(--border-hover) !important; }
+html.theme-dark .border-t-matrix-green { border-top-color: var(--accent) !important; }
+html.theme-dark .divide-matrix-green\/30 > :not(:last-child) { border-color: var(--border-color) !important; }
+
+html.theme-dark .hover\:text-matrix-green:hover { color: var(--text-primary) !important; }
+html.theme-dark .hover\:bg-matrix-green\/5:hover { background-color: rgba(99,102,241,0.05) !important; }
+html.theme-dark .hover\:bg-matrix-green\/10:hover { background-color: rgba(99,102,241,0.1) !important; }
+html.theme-dark .hover\:border-matrix-green:hover { border-color: var(--accent) !important; }
+html.theme-dark .group-hover\:text-matrix-green:hover { color: var(--text-primary) !important; }
+html.theme-dark .group-hover\:bg-matrix-green\/10:hover { background-color: rgba(99,102,241,0.1) !important; }
+
+html.theme-dark .accent-matrix-green { accent-color: var(--accent) !important; }
+html.theme-dark .shadow-matrix-green\/10 { --tw-shadow-color: rgba(99,102,241,0.1) !important; }
+html.theme-dark .shadow-matrix-green\/20 { --tw-shadow-color: rgba(99,102,241,0.2) !important; }
+
+html.theme-dark .card-matrix {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+html.theme-dark .card-matrix:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md), 0 0 0 1px var(--accent-glow);
+}
+
+html.theme-dark .btn-matrix {
+    border-color: var(--accent);
+    color: white;
+    background: var(--accent);
+    text-shadow: none;
+    box-shadow: none;
+}
+html.theme-dark .btn-matrix:hover {
+    background: var(--accent-hover);
+    box-shadow: var(--shadow-md);
+    text-shadow: none;
+}
+
+html.theme-dark .input-matrix {
+    background: var(--bg-primary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+html.theme-dark .input-matrix:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    text-shadow: none;
+}
+html.theme-dark .input-matrix::placeholder { color: var(--text-muted); }
+
+html.theme-dark .badge-matrix {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+html.theme-dark .neon-glow { text-shadow: none; }
+html.theme-dark .glitch-text::before, html.theme-dark .glitch-text::after { display: none; }
+html.theme-dark .scan-lines::after { display: none; }
+html.theme-dark .matrix-grid { background-image: none; }
+html.theme-dark .bg-matrix-green { background-color: var(--accent) !important; }
+html.theme-dark .border-matrix-green\/10 { border-color: var(--border-color) !important; }
+
+html.theme-dark ::-webkit-scrollbar-track { background: var(--bg-primary); }
+html.theme-dark ::-webkit-scrollbar-thumb { background: var(--border-hover); }
+html.theme-dark ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+html.theme-dark .progress-matrix { background: var(--border-color); }
+html.theme-dark .progress-matrix-fill { background: var(--accent); box-shadow: none; }
+html.theme-dark .terminal-effect { background: var(--bg-tertiary); border-color: var(--border-color); }
+
+html.theme-dark header {
+    background: var(--bg-primary) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: var(--shadow) !important;
+}
+html.theme-dark footer {
+    background: var(--bg-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+html.theme-dark .prose { color: var(--text-primary); }
+html.theme-dark .prose h1, html.theme-dark .prose h2, html.theme-dark .prose h3 { color: var(--text-primary); }
+html.theme-dark .prose p { color: var(--text-secondary); }
+html.theme-dark .prose a { color: var(--accent); }
+html.theme-dark .prose code { color: var(--accent); background: var(--accent-light); }
+html.theme-dark .prose pre { background: var(--bg-tertiary); border: 1px solid var(--border-color); }
+html.theme-dark .prose pre code { color: var(--text-primary); background: transparent; }
+
+/* Dark theme - Admin hardcoded color overrides */
+html.theme-dark .bg-\[\#0a0a0a\] { background-color: var(--bg-primary) !important; }
+html.theme-dark .bg-\[\#050505\] { background-color: var(--bg-primary) !important; }
+html.theme-dark .bg-\[\#050505\]\/80 { background-color: var(--bg-card) !important; }
+html.theme-dark .bg-\[\#0a0a0a\]\/80 { background-color: var(--bg-card) !important; }
+
+html.theme-dark .text-\[\#00ff41\] { color: var(--accent) !important; }
+html.theme-dark .text-\[\#00ff41\]\/30 { color: var(--text-muted) !important; }
+html.theme-dark .text-\[\#00ff41\]\/40 { color: var(--text-muted) !important; }
+html.theme-dark .text-\[\#00ff41\]\/50 { color: var(--text-muted) !important; }
+html.theme-dark .text-\[\#00ff41\]\/60 { color: var(--text-secondary) !important; }
+html.theme-dark .text-\[\#00ff41\]\/70 { color: var(--text-secondary) !important; }
+html.theme-dark .text-\[\#00ff41\]\/80 { color: var(--text-primary) !important; }
+html.theme-dark .text-\[\#c0c0c0\] { color: var(--text-primary) !important; }
+html.theme-dark .text-\[\#00f0ff\] { color: var(--info) !important; }
+html.theme-dark .text-\[\#00f0ff\]\/30 { color: var(--text-muted) !important; }
+html.theme-dark .text-\[\#00f0ff\]\/70 { color: var(--info) !important; }
+html.theme-dark .text-\[\#bf00ff\] { color: #8b5cf6 !important; }
+html.theme-dark .text-\[\#ff0080\] { color: var(--error) !important; }
+html.theme-dark .text-\[\#ff0040\] { color: var(--error) !important; }
+html.theme-dark .text-\[\#ffaa00\] { color: var(--warning) !important; }
+
+html.theme-dark .border-\[\#00ff41\] { border-color: var(--accent) !important; }
+html.theme-dark .border-\[\#00ff41\]\/20 { border-color: var(--border-color) !important; }
+html.theme-dark .border-\[\#00ff41\]\/30 { border-color: var(--border-color) !important; }
+html.theme-dark .border-\[\#00ff41\]\/50 { border-color: var(--border-hover) !important; }
+html.theme-dark .border-\[\#00f0ff\]\/30 { border-color: var(--border-color) !important; }
+html.theme-dark .border-\[\#ff0040\]\/30 { border-color: rgba(239,68,68,0.3) !important; }
+html.theme-dark .border-t-\[\#00ff41\] { border-top-color: var(--accent) !important; }
+
+html.theme-dark .hover\:text-\[\#00ff41\]:hover { color: var(--accent) !important; }
+html.theme-dark .hover\:text-\[\#00ff41\]\/70:hover { color: var(--text-secondary) !important; }
+html.theme-dark .hover\:text-\[\#00ff41\]\/80:hover { color: var(--text-primary) !important; }
+html.theme-dark .hover\:text-\[\#ff0040\]:hover { color: var(--error) !important; }
+html.theme-dark .hover\:bg-\[\#00ff41\]\/5:hover { background-color: rgba(99,102,241,0.05) !important; }
+html.theme-dark .hover\:bg-\[\#00ff41\]\/10:hover { background-color: rgba(99,102,241,0.1) !important; }
+html.theme-dark .hover\:bg-\[\#ff0040\]\/10:hover { background-color: rgba(239,68,68,0.1) !important; }
+html.theme-dark .hover\:border-\[\#00ff41\]:hover { border-color: var(--accent) !important; }
+html.theme-dark .hover\:border-\[\#00ff41\]\/40:hover { border-color: var(--border-hover) !important; }
+html.theme-dark .hover\:border-\[\#00ff41\]\/50:hover { border-color: var(--border-hover) !important; }
+html.theme-dark .hover\:border-\[\#00f0ff\]:hover { border-color: var(--info) !important; }
+html.theme-dark .hover\:border-\[\#ff0040\]:hover { border-color: var(--error) !important; }
+
+html.theme-dark .group-hover\:text-\[\#00ff41\]:hover { color: var(--accent) !important; }
+html.theme-dark .group-hover\:bg-\[\#00ff41\]\/5:hover { background-color: rgba(99,102,241,0.05) !important; }
+html.theme-dark .group-hover\:bg-\[\#00ff41\]\/10:hover { background-color: rgba(99,102,241,0.1) !important; }
+
+html.theme-dark .shadow-\[\#00ff41\]\/10 { --tw-shadow-color: rgba(99,102,241,0.1) !important; }
+html.theme-dark .shadow-\[\#00ff41\]\/20 { --tw-shadow-color: rgba(99,102,241,0.2) !important; }
+html.theme-dark .shadow-\[\#ff0040\]\/10 { --tw-shadow-color: rgba(239,68,68,0.1) !important; }
+
+html.theme-dark .focus\:border-\[\#00ff41\]:focus { border-color: var(--accent) !important; }
+
+html.theme-dark select { color: var(--text-secondary) !important; }
+html.theme-dark select option { background-color: var(--bg-primary); color: var(--text-primary); }
+
+/* ============================================
    LESSON CONTENT - Beautiful Typography
    ============================================ */
 

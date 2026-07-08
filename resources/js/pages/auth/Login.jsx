@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import GlitchText from '../../components/GlitchText';
@@ -9,14 +9,16 @@ export default function Login() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const [testAccounts, setTestAccounts] = useState([]);
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const testAccounts = [
-        { role: 'Admin', email: 'admin@devacademy.az', password: 'password', badge: 'ADMIN' },
-        { role: 'Instructor', email: 'instructor@devacademy.az', password: 'password', badge: 'INSTRUCTOR' },
-        { role: 'Student', email: 'ali@example.com', password: 'password', badge: 'STUDENT' },
-    ];
+    useEffect(() => {
+        fetch('/api/auth/test-accounts')
+            .then(res => res.json())
+            .then(setTestAccounts)
+            .catch(() => {});
+    }, []);
 
     const fillCredentials = (acc) => {
         setEmail(acc.email);
@@ -189,6 +191,9 @@ export default function Login() {
                             BÜTÜN ŞİFRƏLƏR: <span className="font-mono font-bold">password</span>
                         </span>
                     </div>
+                    {testAccounts.length === 0 && (
+                        <p className="text-[11px] text-matrix-green/30 text-center">Yüklənir...</p>
+                    )}
                     <div className="space-y-2">
                         {testAccounts.map((acc) => (
                             <button
