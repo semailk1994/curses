@@ -12,6 +12,17 @@ export default function Login() {
     const { login } = useAuth();
     const navigate = useNavigate();
 
+    const testAccounts = [
+        { role: 'Admin', email: 'admin@devacademy.az', password: 'password', badge: 'ADMIN' },
+        { role: 'Instructor', email: 'instructor@devacademy.az', password: 'password', badge: 'INSTRUCTOR' },
+        { role: 'Student', email: 'ali@example.com', password: 'password', badge: 'STUDENT' },
+    ];
+
+    const fillCredentials = (acc) => {
+        setEmail(acc.email);
+        setPassword(acc.password);
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
@@ -163,6 +174,46 @@ export default function Login() {
                             <span className="text-matrix-green/70">GitHub</span>
                         </button>
                     </div>
+                </div>
+
+                {/* Test Credentials */}
+                <div className="card-matrix mt-6 border-dashed border-matrix-green/40">
+                    <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-sm font-bold text-matrix-green/80 tracking-wider flex items-center gap-2">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                            </svg>
+                            TEST HESABLARI
+                        </h3>
+                        <span className="text-[10px] text-matrix-green/40 px-2 py-0.5 border border-matrix-green/30">
+                            BÜTÜN ŞİFRƏLƏR: <span className="font-mono font-bold">password</span>
+                        </span>
+                    </div>
+                    <div className="space-y-2">
+                        {testAccounts.map((acc) => (
+                            <button
+                                key={acc.email}
+                                type="button"
+                                onClick={() => fillCredentials(acc)}
+                                className="w-full flex items-center justify-between px-3 py-2.5 border border-matrix-green/20 hover:border-matrix-green/60 hover:bg-matrix-green/5 transition-all text-left group cursor-pointer"
+                            >
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <span className="text-[10px] font-bold tracking-widest text-matrix-green/60 px-1.5 py-0.5 border border-matrix-green/30 flex-shrink-0">
+                                        {acc.badge}
+                                    </span>
+                                    <span className="text-sm text-matrix-green/70 truncate font-mono">
+                                        {acc.email}
+                                    </span>
+                                </div>
+                                <svg className="w-4 h-4 text-matrix-green/30 group-hover:text-matrix-green/70 transition-all flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </button>
+                        ))}
+                    </div>
+                    <p className="text-[11px] text-matrix-green/30 mt-3 text-center">
+                        Təlim məqsədləri üçün — klikləyin və daxil olun
+                    </p>
                 </div>
 
                 {/* Footer */}

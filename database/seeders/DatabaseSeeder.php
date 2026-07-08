@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
             TechnologySeeder::class,
             SubscriptionPlanSeeder::class,
             AchievementSeeder::class,
-            // All 8 courses: from 0 to PRO
+            // All 9 courses: from 0 to PRO
             HtmlCourseSeeder::class,
             CssCourseSeeder::class,
             PhpCourseSeeder::class,
@@ -22,6 +22,8 @@ class DatabaseSeeder extends Seeder
             LaravelCourseSeeder::class,
             ReactCourseSeeder::class,
             PythonCourseSeeder::class,
+            SymfonyCourseSeeder::class,
+            CsharpCourseSeeder::class,
             BlogPostSeeder::class,
             ExerciseSeeder::class,
         ]);

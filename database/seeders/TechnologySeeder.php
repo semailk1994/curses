@@ -25,6 +25,8 @@ class TechnologySeeder extends Seeder
             ['name' => 'HTML/CSS', 'slug' => 'html-css', 'icon' => '🎨', 'color' => '#E34F26'],
             ['name' => 'Tailwind CSS', 'slug' => 'tailwind', 'icon' => '🌊', 'color' => '#06B6D4'],
             ['name' => 'Flutter', 'slug' => 'flutter', 'icon' => '📱', 'color' => '#02569B'],
+            ['name' => 'Symfony', 'slug' => 'symfony', 'icon' => '🎵', 'color' => '#000000'],
+            ['name' => 'C#', 'slug' => 'csharp', 'icon' => '🎯', 'color' => '#239120'],
         ];
 
         foreach ($technologies as $tech) {

@@ -3198,6 +3198,7 @@ MAIL_USERNAME=your_username
 MAIL_PASSWORD=your_password
 ```
 COURSE_DATA,
+        ],
 
         // ===================== MODULE 5: WEBSOCKETS — EXPANDED (now 4 lessons) =====================
         [
@@ -4195,7 +4196,6 @@ COURSE_DATA,
                     ['question' => 'Что такое Policy?', 'type' => 'single', 'options' => ['Класс авторизации', 'Middleware', 'Модель', 'Запрос'], 'correct_answer' => 0, 'xp' => 10, 'explanation' => 'Policy определяет права доступа к моделям.'],
                 ],
             ]),
-        ],
         ],
     ],
 ];
