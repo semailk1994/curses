@@ -43,7 +43,7 @@ class User extends Authenticatable
     public function courses()
     {
         return $this->belongsToMany(Course::class, 'user_courses')
-            ->withPivot(['status', 'progress', 'started_at', 'completed_at', 'rating', 'review'])
+            ->withPivot(['status', 'progress', 'started_at', 'completed_at', 'rating', 'review', 'last_lesson_id'])
             ->withTimestamps();
     }
 

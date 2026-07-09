@@ -63,7 +63,7 @@ COURSE_DATA,
         'students_count' => 2847,
         'reviews_count' => 342,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/laravel.webp',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

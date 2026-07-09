@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../utils/api';
 
 export default function MySubscription() {
     const { user } = useAuth();
+    const { t, i18n } = useTranslation();
     const navigate = useNavigate();
     const [subscription, setSubscription] = useState(null);
     const [plans, setPlans] = useState([]);
@@ -38,9 +40,9 @@ export default function MySubscription() {
             await api.post('/subscriptions/cancel');
             setSubscription(prev => prev ? { ...prev, status: 'canceled', canceled_at: new Date().toISOString() } : null);
             setShowCancelConfirm(false);
-            setMessage({ type: 'success', text: 'Abunelik legv edildi. Cari dovrin sonuna qeder erisiminiz qalacaq.' });
+            setMessage({ type: 'success', text: t('mySubscription.cancelSuccess', 'Abunəlik ləğv edildi. Cari dövrün sonuna qədər erişiminiz qalacaq.') });
         } catch (err) {
-            setMessage({ type: 'error', text: err.response?.data?.message || 'Xeta bas verdi' });
+            setMessage({ type: 'error', text: err.response?.data?.message || t('mySubscription.cancelError', 'Xəta baş verdi') });
         } finally {
             setCancelling(false);
         }
@@ -57,7 +59,7 @@ export default function MySubscription() {
             setSubscription(data);
             setMessage({ type: 'success', text: `Test abuneliyi yaradildi: ${data.plan?.name} (${testDays} gun)` });
         } catch (err) {
-            setMessage({ type: 'error', text: err.response?.data?.message || 'Xeta bas verdi' });
+            setMessage({ type: 'error', text: err.response?.data?.message || t('mySubscription.cancelError', 'Xəta baş verdi') });
         } finally {
             setTestLoading(false);
         }
@@ -85,8 +87,8 @@ export default function MySubscription() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 lg:py-12">
             {/* Header */}
             <div className="mb-8">
-                <h1 className="text-2xl font-bold text-matrix-green mb-1">Abuneliyim</h1>
-                <p className="text-sm text-matrix-green/40">Abuneliyinizi idare edin, plan deyisin ve ya legv edin.</p>
+                <h1 className="text-2xl font-bold text-matrix-green mb-1">{t('mySubscription.title', 'Abunəliyim')}</h1>
+                <p className="text-sm text-matrix-green/40">{t('mySubscription.desc', 'Abunəliyinizi idarə edin, plan dəyişin və ya ləğv edin.')}</p>
             </div>
 
             {/* Message */}
@@ -106,15 +108,15 @@ export default function MySubscription() {
             {/* Current Status */}
             <div className="border border-matrix-green/20 bg-[#050505]/80 p-6 mb-6">
                 <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-sm font-bold text-matrix-green tracking-wider">CARI ABUNELIK</h2>
+                    <h2 className="text-sm font-bold text-matrix-green tracking-wider">{t('mySubscription.currentPlan', 'CARI ABUNƏLİK')}</h2>
                     {isActive && (
                         <span className="px-2 py-0.5 text-[10px] font-bold tracking-widest border border-matrix-green text-matrix-green bg-matrix-green/10">
-                            AKTIV
+                            {t('mySubscription.active', 'AKTIV')}
                         </span>
                     )}
                     {!isActive && subscription && (
                         <span className="px-2 py-0.5 text-[10px] font-bold tracking-widest border border-matrix-green/30 text-matrix-green/40">
-                            {subscription.status === 'canceled' ? 'LEGV EDILIB' : 'BITIB'}
+                            {subscription.status === 'canceled' ? t('mySubscription.canceled', 'LƏĞV EDİLİB') : t('mySubscription.expired', 'BİTİB')}
                         </span>
                     )}
                 </div>
@@ -122,31 +124,31 @@ export default function MySubscription() {
                 {subscription?.plan ? (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <div className="text-[10px] text-matrix-green/30 tracking-widest mb-1">PLAN</div>
+                            <div className="text-[10px] text-matrix-green/30 tracking-widest mb-1">{t('mySubscription.plan', 'PLAN')}</div>
                             <div className="text-lg font-bold text-matrix-green">{subscription.plan.name}</div>
-                            <div className="text-xs text-matrix-green/40">{subscription.plan.price > 0 ? `${subscription.plan.price} AZN/ay` : 'Pulsuz'}</div>
+                            <div className="text-xs text-matrix-green/40">{subscription.plan.price > 0 ? `${subscription.plan.price} AZN/ay` : t('mySubscription.free', 'Pulsuz')}</div>
                         </div>
                         <div>
-                            <div className="text-[10px] text-matrix-green/30 tracking-widest mb-1">BASLAMA</div>
+                            <div className="text-[10px] text-matrix-green/30 tracking-widest mb-1">{t('mySubscription.startDate', 'BAŞLAMA')}</div>
                             <div className="text-sm text-matrix-green">
-                                {new Date(subscription.started_at).toLocaleDateString('az-AZ')}
+                                {new Date(subscription.started_at).toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : 'az-AZ')}
                             </div>
                         </div>
                         <div>
-                            <div className="text-[10px] text-matrix-green/30 tracking-widest mb-1">BITME</div>
+                            <div className="text-[10px] text-matrix-green/30 tracking-widest mb-1">{t('mySubscription.endDate', 'BİTMƏ')}</div>
                             <div className="text-sm text-matrix-green">
-                                {new Date(subscription.expires_at).toLocaleDateString('az-AZ')}
+                                {new Date(subscription.expires_at).toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : 'az-AZ')}
                             </div>
                             {isActive && (
-                                <div className="text-[10px] text-matrix-green/50 mt-0.5">{daysLeft} gun qalib</div>
+                                <div className="text-[10px] text-matrix-green/50 mt-0.5">{t('mySubscription.daysLeft', { count: daysLeft })}</div>
                             )}
                         </div>
                     </div>
                 ) : (
                     <div className="text-center py-6">
-                        <p className="text-matrix-green/40 mb-4">Henz abuneliyiniz yoxdur</p>
+                        <p className="text-matrix-green/40 mb-4">{t('mySubscription.noSubscription', 'Hələ abunəliyiniz yoxdur')}</p>
                         <Link to="/subscriptions" className="inline-block px-5 py-2 text-xs font-bold tracking-widest border border-matrix-green text-matrix-green hover:bg-matrix-green/10 transition-all">
-                            PLAN SECIN
+                            {t('mySubscription.choosePlan', 'PLAN SEÇİN')}
                         </Link>
                     </div>
                 )}
@@ -157,13 +159,13 @@ export default function MySubscription() {
                             to="/subscriptions"
                             className="px-4 py-2 text-xs font-bold tracking-widest border border-matrix-green/30 text-matrix-green/70 hover:border-matrix-green hover:text-matrix-green transition-all"
                         >
-                            PLAN DEYIS
+                            {t('mySubscription.changePlan', 'PLAN DƏYİŞ')}
                         </Link>
                         <button
                             onClick={() => setShowCancelConfirm(true)}
                             className="px-4 py-2 text-xs font-bold tracking-widest border border-[#ff0040]/30 text-[#ff0040]/70 hover:border-[#ff0040] hover:text-[#ff0040] transition-all"
                         >
-                            LEGV ET
+                            {t('mySubscription.cancel', 'LƏĞV ET')}
                         </button>
                     </div>
                 )}
@@ -174,23 +176,23 @@ export default function MySubscription() {
                 <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
                     <div className="border border-[#ff0040]/30 bg-[#0a0a0a] p-6 max-w-sm w-full mx-4">
                         <div className="text-[#ff0040] text-lg text-center mb-2">!</div>
-                        <h3 className="text-sm font-bold text-[#ff0040] text-center tracking-wider mb-2">ABUNELIGI LEGV ETMEK?</h3>
+                        <h3 className="text-sm font-bold text-[#ff0040] text-center tracking-wider mb-2">{t('mySubscription.cancelConfirm', 'ABUNƏLİĞI LƏĞV ETMƏK?')}</h3>
                         <p className="text-xs text-matrix-green/60 text-center mb-6">
-                            Cari dovrin sonuna qeder erisiminiz qalacaq. Yeni odennis olmayacaq.
+                            {t('mySubscription.cancelDesc', 'Cari dövrün sonuna qədər erişiminiz qalacaq. Yeni ödəniş olmayacaq.')}
                         </p>
                         <div className="flex gap-3">
                             <button
                                 onClick={() => setShowCancelConfirm(false)}
                                 className="flex-1 py-2 text-xs tracking-widest font-bold border border-matrix-green/30 text-matrix-green/70 hover:border-matrix-green transition-all"
                             >
-                                GECE
+                                {t('mySubscription.cancelBack', 'GERI')}
                             </button>
                             <button
                                 onClick={handleCancel}
                                 disabled={cancelling}
                                 className="flex-1 py-2 text-xs tracking-widest font-bold border border-[#ff0040] text-[#ff0040] hover:bg-[#ff0040]/10 transition-all disabled:opacity-50"
                             >
-                                {cancelling ? 'LEGV...' : 'LEGV ET'}
+                                {cancelling ? t('mySubscription.cancelLoading', 'LƏĞV...') : t('mySubscription.cancel', 'LƏĞV ET')}
                             </button>
                         </div>
                     </div>
@@ -202,7 +204,7 @@ export default function MySubscription() {
                 <div className="flex items-center gap-2 mb-3">
                     <span className="text-[10px] font-bold tracking-widest text-matrix-green/50">TEST</span>
                     <span className="text-[10px] text-matrix-green/30">-</span>
-                    <span className="text-[10px] text-matrix-green/40">Test abuneliyi yaradin</span>
+                    <span className="text-[10px] text-matrix-green/40">{t('mySubscription.testCreate', 'Test abunəliyi yaradın')}</span>
                 </div>
                 <div className="flex flex-wrap items-end gap-3">
                     <div>
@@ -212,7 +214,7 @@ export default function MySubscription() {
                             onChange={(e) => setTestPlan(e.target.value)}
                             className="bg-transparent border border-matrix-green/20 px-3 py-2 text-xs text-matrix-green outline-none focus:border-matrix-green transition-colors tracking-wider"
                         >
-                            <option value="">Secin</option>
+                            <option value="">{t('mySubscription.selectPlan', 'Seçin')}</option>
                             {plans.filter(p => p.price > 0).map(p => (
                                 <option key={p.id} value={p.id}>{p.name} ({p.price} AZN)</option>
                             ))}
@@ -234,7 +236,7 @@ export default function MySubscription() {
                         disabled={!testPlan || testLoading}
                         className="px-4 py-2 text-xs font-bold tracking-widest border border-matrix-green/30 text-matrix-green/70 hover:border-matrix-green hover:text-matrix-green transition-all disabled:opacity-30"
                     >
-                        {testLoading ? 'YUKLENIR...' : 'TETBIQ ET'}
+                        {testLoading ? t('mySubscription.testLoading', 'YÜKLƏNİR...') : t('mySubscription.testApply', 'TƏTBİQ ET')}
                     </button>
                 </div>
             </div>
@@ -242,7 +244,7 @@ export default function MySubscription() {
             {/* History */}
             {history.length > 0 && (
                 <div className="border border-matrix-green/20 bg-[#050505]/80 p-5">
-                    <h2 className="text-sm font-bold text-matrix-green tracking-wider mb-4">KECMIS</h2>
+                    <h2 className="text-sm font-bold text-matrix-green tracking-wider mb-4">{t('mySubscription.history', 'KEÇMİŞ')}</h2>
                     <div className="space-y-2">
                         {history.map((sub) => (
                             <div key={sub.id} className="flex items-center justify-between py-2 border-b border-matrix-green/5 last:border-0 text-xs">
@@ -253,11 +255,11 @@ export default function MySubscription() {
                                             ? 'border-matrix-green/30 text-matrix-green'
                                             : 'border-matrix-green/10 text-matrix-green/30'
                                     }`}>
-                                        {sub.status === 'active' ? 'AKTIV' : 'LEGV'}
+                                        {sub.status === 'active' ? t('mySubscription.active', 'AKTIV') : t('mySubscription.canceled', 'LƏĞV')}
                                     </span>
                                 </div>
                                 <div className="text-matrix-green/30">
-                                    {new Date(sub.created_at).toLocaleDateString('az-AZ')}
+                                    {new Date(sub.created_at).toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : 'az-AZ')}
                                 </div>
                             </div>
                         ))}

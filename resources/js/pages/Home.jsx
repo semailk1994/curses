@@ -9,7 +9,7 @@ export default function Home() {
     const [courses, setCourses] = useState([]);
     const [posts, setPosts] = useState([]);
     const [stats, setStats] = useState({});
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { isMatrix } = useTheme();
 
     useEffect(() => {
@@ -116,13 +116,12 @@ export default function Home() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
                         {[
-                            { value: stats.students, label: t('home.stats.students'), icon: '👨‍🎓', color: isMatrix ? 'text-matrix-green' : 'text-[var(--accent)]' },
-                            { value: stats.courses, label: t('home.stats.courses'), icon: '📚', color: isMatrix ? 'text-neon-blue' : 'text-[var(--info)]' },
-                            { value: stats.lessons, label: t('home.stats.lessons'), icon: '📝', color: isMatrix ? 'text-neon-purple' : 'text-purple-500' },
-                            { value: stats.instructors, label: t('home.stats.instructors'), icon: '👨‍🏫', color: isMatrix ? 'text-cyber-pink' : 'text-[var(--error)]' },
+                            { value: stats.students, label: t('home.stats.students'), icon: 'users', color: isMatrix ? 'text-matrix-green' : 'text-[var(--accent)]' },
+                            { value: stats.courses, label: t('home.stats.courses'), icon: 'courses', color: isMatrix ? 'text-neon-blue' : 'text-[var(--info)]' },
+                            { value: stats.lessons, label: t('home.stats.lessons'), icon: 'lessons', color: isMatrix ? 'text-neon-purple' : 'text-purple-500' },
+                            { value: stats.instructors, label: t('home.stats.instructors'), icon: 'instructors', color: isMatrix ? 'text-cyber-pink' : 'text-[var(--error)]' },
                         ].map((s, i) => (
                             <div key={i} className={`card-matrix text-center animate-matrix-fade-in`} style={{ animationDelay: `${i * 0.1}s` }}>
-                                <div className="text-3xl mb-3">{s.icon}</div>
                                 <div className={`text-3xl md:text-4xl font-bold ${s.color} ${isMatrix ? 'neon-glow' : ''}`}>
                                     {s.value}+
                                 </div>
@@ -153,9 +152,9 @@ export default function Home() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {courses.map((course, index) => (
-                            <Link key={course.id} to={`/courses/${course.slug}`} className="card-matrix group animate-matrix-fade-in overflow-hidden" style={{ animationDelay: `${index * 0.1}s` }}>
+                            <Link key={course.id} to={`/courses/${course.slug}`} className="card-matrix group animate-matrix-fade-in overflow-hidden transition-all duration-300 hover:-translate-y-1" style={{ animationDelay: `${index * 0.1}s` }}>
                                 {/* Course Thumbnail */}
-                                <div className="h-40 -mx-6 -mt-6 mb-4 relative overflow-hidden">
+                                <div className="h-52 -mx-6 -mt-6 mb-4 relative overflow-hidden">
                                     {course.featured_image ? (
                                         <img 
                                             src={course.featured_image} 
@@ -165,13 +164,15 @@ export default function Home() {
                                         />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center bg-matrix-green/5">
-                                            <span className="text-4xl">💻</span>
+                                            <span className={`text-4xl font-bold ${isMatrix ? 'text-matrix-green/20' : 'text-[var(--text-muted)]/20'}`}>
+                                                {course.title?.charAt(0)}
+                                            </span>
                                         </div>
                                     )}
                                     <div className="absolute inset-0 bg-gradient-to-t from-matrix-darker/90 via-matrix-darker/20 to-transparent"></div>
                                     {course.price === 0 && (
                                         <div className="absolute top-3 right-3">
-                                            <span className="badge-matrix text-xs">PULSUZ</span>
+                                            <span className="badge-matrix text-xs">{t('courses.free', 'PULSUZ')}</span>
                                         </div>
                                     )}
                                 </div>
@@ -222,15 +223,15 @@ export default function Home() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[
-                            { icon: '🎯', titleKey: 'home.feature1.title', descKey: 'home.feature1.desc' },
-                            { icon: '👨‍🏫', titleKey: 'home.feature2.title', descKey: 'home.feature2.desc' },
-                            { icon: '📜', titleKey: 'home.feature3.title', descKey: 'home.feature3.desc' },
+                            { titleKey: 'home.feature1.title', descKey: 'home.feature1.desc' },
+                            { titleKey: 'home.feature2.title', descKey: 'home.feature2.desc' },
+                            { titleKey: 'home.feature3.title', descKey: 'home.feature3.desc' },
                         ].map((feature, i) => (
                             <div key={i} className="card-matrix hover:animate-border-glow transition-all animate-matrix-fade-in" style={{ animationDelay: `${i * 0.15}s` }}>
                                 <div className={`w-14 h-14 flex items-center justify-center text-2xl mb-5 ${
                                     isMatrix ? 'border-2 border-matrix-green bg-matrix-green/10' : 'bg-[var(--accent-light)] rounded-2xl'
                                 }`}>
-                                    {feature.icon}
+                                    <span className={`text-lg font-bold ${isMatrix ? 'text-matrix-green' : 'text-[var(--accent)]'}`}>{String(i + 1).padStart(2, '0')}</span>
                                 </div>
                                 <h3 className={`text-lg font-bold mb-3 ${isMatrix ? 'text-matrix-green neon-glow' : 'text-[var(--text-primary)]'}`}>{t(feature.titleKey)}</h3>
                                 <p className={`text-sm leading-relaxed ${isMatrix ? 'text-matrix-green/60' : 'text-[var(--text-secondary)]'}`}>{t(feature.descKey)}</p>
@@ -278,7 +279,7 @@ export default function Home() {
                                             <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                             </svg>
-                                            {new Date(post.published_at).toLocaleDateString('az')}
+                                            {new Date(post.published_at).toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : 'az-AZ')}
                                         </span>
                                     </div>
                                 </Link>

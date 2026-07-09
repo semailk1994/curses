@@ -51,7 +51,7 @@ COURSE_DATA,
         'students_count' => 1847,
         'reviews_count' => 213,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/nodejs.png',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

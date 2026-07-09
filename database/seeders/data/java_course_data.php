@@ -52,7 +52,7 @@ COURSE_DATA,
         'students_count' => 1523,
         'reviews_count' => 187,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/java.webp',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

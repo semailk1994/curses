@@ -12,6 +12,7 @@ return [
         'price' => '0.00',
         'subscription_required' => true,
         'featured' => true,
+        'featured_image' => '/curses/git.png',
         'status' => 'published',
         'requirements' => [
             'Базовые навыки работы с командной строкой (терминал)',

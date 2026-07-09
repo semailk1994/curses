@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Course;
+use App\Models\Lesson;
 use App\Models\Technology;
 use App\Models\UserCourse;
 use Illuminate\Http\JsonResponse;
@@ -18,7 +19,10 @@ class CourseController extends Controller
         $query = Course::published()->with(['category', 'instructor', 'technologies']);
 
         if ($request->category) {
-            $query->where('category_id', $request->category);
+            $category = Category::where('slug', $request->category)->first();
+            if ($category) {
+                $query->where('category_id', $category->id);
+            }
         }
 
         if ($request->level) {
@@ -61,6 +65,36 @@ class CourseController extends Controller
             ->firstOrFail();
 
         $course->loadCount(['students']);
+
+        // If user is authenticated and enrolled, include last_lesson info
+        if (Auth::check()) {
+            $user = Auth::user();
+            $userCourse = $user->courses()
+                ->where('course_id', $course->id)
+                ->withPivot(['last_lesson_id', 'progress', 'status'])
+                ->first();
+
+            if ($userCourse) {
+                $course->enrolled = true;
+                $course->enrollment_status = $userCourse->pivot->status;
+                $course->enrollment_progress = $userCourse->pivot->progress;
+                $course->last_lesson_id = $userCourse->pivot->last_lesson_id;
+
+                if ($userCourse->pivot->last_lesson_id) {
+                    $lastLesson = Lesson::find($userCourse->pivot->last_lesson_id);
+                    $course->last_lesson = $lastLesson ? [
+                        'id' => $lastLesson->id,
+                        'slug' => $lastLesson->slug,
+                        'title' => $lastLesson->title,
+                    ] : null;
+                } else {
+                    $course->last_lesson = null;
+                }
+            } else {
+                $course->enrolled = false;
+                $course->last_lesson = null;
+            }
+        }
 
         return response()->json($course);
     }
@@ -118,8 +152,17 @@ class CourseController extends Controller
     {
         $courses = Auth::user()->courses()
             ->with(['category', 'instructor'])
-            ->withPivot(['status', 'progress', 'rating'])
+            ->withPivot(['status', 'progress', 'rating', 'last_lesson_id'])
             ->get();
+
+        // Eager load last lessons to avoid N+1
+        $lastLessonIds = $courses->pluck('pivot.last_lesson_id')->filter()->unique()->values();
+        $lastLessons = Lesson::whereIn('id', $lastLessonIds)->pluck('slug', 'id');
+
+        // Attach last lesson slug for direct navigation
+        $courses->each(function ($course) use ($lastLessons) {
+            $course->last_lesson_slug = $lastLessons->get($course->pivot->last_lesson_id);
+        });
 
         return response()->json($courses);
     }

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../context/ThemeContext';
 import api from '../utils/api';
 
-export default function QuizComponent({ quizId, onComplete, nextLessonSlug }) {
+export default function QuizComponent({ quizId, onComplete, nextLessonSlug, lessonSlug }) {
     const { t } = useTranslation();
     const { isMatrix } = useTheme();
     const navigate = useNavigate();
@@ -20,6 +20,18 @@ export default function QuizComponent({ quizId, onComplete, nextLessonSlug }) {
     useEffect(() => {
         if (!quizId) { setLoading(false); return; }
         api.get(`/quizzes/${quizId}`).then(({ data }) => {
+            // Parse questions if stored as JSON string
+            if (data && typeof data.questions === 'string') {
+                try { data.questions = JSON.parse(data.questions); } catch {}
+            }
+            // Parse each question's options and correct_answer if needed
+            if (data?.questions) {
+                data.questions = data.questions.map(q => {
+                    if (typeof q.options === 'string') { try { q.options = JSON.parse(q.options); } catch {} }
+                    if (typeof q.correct_answer === 'string') { try { q.correct_answer = JSON.parse(q.correct_answer); } catch {} }
+                    return q;
+                });
+            }
             setQuiz(data);
             setLoading(false);
         }).catch(() => setLoading(false));
@@ -49,7 +61,6 @@ export default function QuizComponent({ quizId, onComplete, nextLessonSlug }) {
         if (!quiz?.questions) return;
         setSubmitting(true);
 
-        // Calculate locally first for instant UI feedback
         let correct = 0;
         let total = quiz.questions.length;
         let xpEarned = 0;
@@ -57,7 +68,7 @@ export default function QuizComponent({ quizId, onComplete, nextLessonSlug }) {
         quiz.questions.forEach((q, i) => {
             const userAnswer = answers[i];
             const correctAnswer = typeof q.correct_answer === 'string' ? JSON.parse(q.correct_answer) : q.correct_answer;
-            if (userAnswer === correctAnswer) {
+            if (userAnswer !== undefined && userAnswer === correctAnswer) {
                 correct++;
                 xpEarned += q.score || 5;
             }
@@ -81,14 +92,12 @@ export default function QuizComponent({ quizId, onComplete, nextLessonSlug }) {
             }
 
             // Mark lesson as completed if passed
-            if (passed && quiz.lesson_id) {
-                // Find the lesson slug from the quiz's lesson relationship
+            if (passed && lessonSlug) {
                 try {
-                    const { data: lessonData } = await api.get(`/quizzes/${quizId}`);
-                    if (lessonData.lesson?.slug) {
-                        await api.post(`/lessons/${lessonData.lesson.slug}/complete`);
-                    }
-                } catch {}
+                    await api.post(`/lessons/${lessonSlug}/complete`);
+                } catch (err) {
+                    console.error('Failed to complete lesson:', err);
+                }
             }
         } catch (err) {
             console.error('Failed to submit quiz:', err);
@@ -270,9 +279,9 @@ export default function QuizComponent({ quizId, onComplete, nextLessonSlug }) {
                     <button onClick={() => setCurrentQ(q => q + 1)} className="btn-matrix text-sm">Далее →</button>
                 ) : (
                     <button onClick={handleSubmit}
-                        className={`btn-matrix text-sm ${Object.keys(answers).length < totalQuestions || submitting ? 'opacity-40 cursor-not-allowed' : ''}`}
-                        disabled={Object.keys(answers).length < totalQuestions || submitting}>
-                        {submitting ? 'Отправка...' : 'Завершить тест'}
+                        className={`btn-matrix text-sm ${submitting ? 'opacity-40 cursor-not-allowed' : ''}`}
+                        disabled={submitting}>
+                        {submitting ? 'Отправка...' : `Завершить тест (${Object.keys(answers).length}/${totalQuestions})`}
                     </button>
                 )}
             </div>

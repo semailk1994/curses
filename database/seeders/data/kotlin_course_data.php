@@ -58,7 +58,7 @@ COURSE_DATA,
         'students_count' => 2100,
         'reviews_count' => 256,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/kotlin.png',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

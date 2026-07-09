@@ -63,7 +63,7 @@ COURSE_DATA,
         'duration' => 8000,
         'lessons_count' => 20,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/css.png',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

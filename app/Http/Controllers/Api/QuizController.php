@@ -51,7 +51,7 @@ class QuizController extends Controller
             'attempt_id' => 'required|exists:quiz_attempts,id',
             'answers' => 'required|array',
             'answers.*.question_id' => 'required|exists:quiz_questions,id',
-            'answers.*.answer' => 'required',
+            'answers.*.answer' => 'nullable',
         ]);
 
         $quiz = Quiz::findOrFail($id);

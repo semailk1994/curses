@@ -11,7 +11,7 @@ class UserCourse extends Model
     protected $fillable = [
         'user_id', 'course_id', 'status', 'progress',
         'started_at', 'completed_at', 'expires_at',
-        'last_activity_at', 'rating', 'review',
+        'last_activity_at', 'last_lesson_id', 'rating', 'review',
     ];
 
     protected function casts(): array
@@ -33,5 +33,10 @@ class UserCourse extends Model
     public function course()
     {
         return $this->belongsTo(Course::class);
+    }
+
+    public function lastLesson()
+    {
+        return $this->belongsTo(Lesson::class, 'last_lesson_id');
     }
 }

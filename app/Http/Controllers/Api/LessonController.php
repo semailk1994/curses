@@ -20,8 +20,41 @@ class LessonController extends Controller
         $lesson->next = $lesson->nextLesson();
 
         if (Auth::check()) {
-            $progress = $lesson->users()->where('user_id', Auth::id())->first();
+            $user = Auth::user();
+
+            $progress = $lesson->users()->where('user_id', $user->id)->first();
             $lesson->setRelation('user_progress', $progress);
+
+            // Track last viewed lesson in course
+            $course = $lesson->course;
+            if ($course) {
+                $userCourse = $user->courses()
+                    ->where('course_id', $course->id)
+                    ->first();
+
+                if ($userCourse) {
+                    $userCourse->pivot->update([
+                        'last_lesson_id' => $lesson->id,
+                        'last_activity_at' => now(),
+                    ]);
+                }
+            }
+
+            // Track lesson access — increment attempts or create record
+            $existing = UserLesson::where('user_id', $user->id)
+                ->where('lesson_id', $lesson->id)
+                ->first();
+
+            if ($existing) {
+                $existing->increment('attempts');
+            } else {
+                UserLesson::create([
+                    'user_id' => $user->id,
+                    'lesson_id' => $lesson->id,
+                    'status' => 'in_progress',
+                    'attempts' => 1,
+                ]);
+            }
         }
 
         return response()->json($lesson);
@@ -45,6 +78,12 @@ class LessonController extends Controller
             $userLesson->increment('time_spent', $request->time_spent);
         }
 
+        // Update last_lesson_id so user returns to correct position
+        $user->courses()->updateExistingPivot($lesson->course_id, [
+            'last_lesson_id' => $lesson->id,
+            'last_activity_at' => now(),
+        ]);
+
         return response()->json(['message' => 'Progress updated.', 'time_spent' => $userLesson->fresh()->time_spent]);
     }
 
@@ -63,6 +102,12 @@ class LessonController extends Controller
             ['status' => 'completed', 'completed_at' => now()]
         );
 
+        // Update last_lesson_id so user returns to correct position
+        $user->courses()->updateExistingPivot($lesson->course_id, [
+            'last_lesson_id' => $lesson->id,
+            'last_activity_at' => now(),
+        ]);
+
         $course = $lesson->course;
         $totalLessons = $course->lessons()->count();
         $completedLessons = $user->lessons()
@@ -74,6 +119,7 @@ class LessonController extends Controller
         $status = $progress >= 100 ? 'completed' : 'in_progress';
 
         $user->courses()->updateExistingPivot($course->id, [
+            'last_lesson_id' => $lesson->id,
             'progress' => $progress,
             'status' => $status,
             'completed_at' => $status === 'completed' ? now() : null,

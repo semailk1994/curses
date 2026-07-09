@@ -23,6 +23,7 @@ class VueCourseSeeder extends Seeder
             'price' => '0.00',
             'subscription_required' => true,
             'featured' => true,
+            'featured_image' => '/curses/vue.png',
             'status' => 'published',
             'duration' => 1800,
             'requirements' => ['JavaScript ES6+', 'HTML + CSS', 'Node.js 18+'],

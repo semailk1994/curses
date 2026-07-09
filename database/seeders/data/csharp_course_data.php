@@ -46,7 +46,7 @@ C_DATA,
         'students_count' => 2105,
         'reviews_count' => 278,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/C.png',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

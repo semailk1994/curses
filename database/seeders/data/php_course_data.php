@@ -122,7 +122,7 @@ MARKER,
         'duration' => 25000,
         'lessons_count' => 55,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1597733336794-12d05021d510?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/php.png',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

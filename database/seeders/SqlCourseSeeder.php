@@ -23,6 +23,7 @@ class SqlCourseSeeder extends Seeder
             'price' => '0.00',
             'subscription_required' => true,
             'featured' => true,
+            'featured_image' => '/curses/sql.jpeg',
             'status' => 'published',
             'duration' => 2400,
             'requirements' => ['Базовые знания компьютера', 'Желание изучать базы данных'],

@@ -70,7 +70,7 @@ SYMFONY_DATA,
         'students_count' => 1823,
         'reviews_count' => 215,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1552308995-2baac1ad5490?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/symfony.jpg',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../utils/api';
 
 export default function Subscriptions() {
+    const { t } = useTranslation();
     const [plans, setPlans] = useState([]);
     const [loading, setLoading] = useState(true);
     const [period, setPeriod] = useState('monthly');
@@ -48,7 +50,7 @@ export default function Subscriptions() {
             });
             navigate('/my-subscription');
         } catch (err) {
-            alert(err.response?.data?.message || 'Xeta bas verdi');
+            alert(err.response?.data?.message || t('common.error', 'Xəta baş verdi'));
         } finally {
             setSubscribing(null);
         }
@@ -75,13 +77,13 @@ export default function Subscriptions() {
             {/* Header */}
             <div className="text-center mb-12">
                 <div className="inline-flex items-center px-3 py-1.5 border border-matrix-green/40 text-matrix-green/80 text-xs font-bold tracking-widest mb-6 bg-matrix-green/5">
-                    ABUNELIK
+                    ABUNƏLİK
                 </div>
                 <h1 className="text-3xl md:text-4xl font-bold text-matrix-green mb-3">
-                    Oz planinizi sechin
+                    {t('subscription.title', 'Öz planınızı seçin')}
                 </h1>
                 <p className="text-matrix-green/50 max-w-xl mx-auto">
-                    Her bir plan size uygun imkanlar teklif edir. Istenilen vaxt planinizi deyise bilersiniz.
+                    {t('subscription.subtitle', 'Hər bir plan sizə uyğun imkanlar təklif edir. İstənilən vaxt planınızı dəyişə bilərsiniz.')}
                 </p>
             </div>
 
@@ -96,7 +98,7 @@ export default function Subscriptions() {
                                 : 'text-matrix-green/40 hover:text-matrix-green/70 border border-transparent'
                         }`}
                     >
-                        AYLIQ
+                        {t('subscription.monthly', 'AYLIQ')}
                     </button>
                     <button
                         onClick={() => setPeriod('annual')}
@@ -106,7 +108,7 @@ export default function Subscriptions() {
                                 : 'text-matrix-green/40 hover:text-matrix-green/70 border border-transparent'
                         }`}
                     >
-                        ILLIK
+                        {t('subscription.annual', 'ILLIK')}
                         <span className="absolute -top-2 -right-2 text-[9px] bg-matrix-green text-matrix-darker px-1.5 py-0.5 font-bold">
                             -20%
                         </span>
@@ -137,7 +139,7 @@ export default function Subscriptions() {
                             {isPopular && (
                                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                                     <span className="px-3 py-1 bg-matrix-green text-matrix-darker text-[10px] font-bold tracking-widest">
-                                        POPULAR
+                                        {t('subscription.popular', 'POPULAR')}
                                     </span>
                                 </div>
                             )}
@@ -162,7 +164,7 @@ export default function Subscriptions() {
                                                 {Number(price).toFixed(2)}
                                             </span>
                                             <span className="text-sm text-matrix-green/40 ml-1">
-                                                AZN/{period === 'annual' ? 'il' : 'ay'}
+                                                AZN/{period === 'annual' ? t('subscription.year', 'il') : t('subscription.month', 'ay')}
                                             </span>
                                             {period === 'annual' && discount && (
                                                 <div className="text-[10px] text-matrix-green/60 mt-1">
@@ -193,30 +195,30 @@ export default function Subscriptions() {
                                 {/* Limits */}
                                 <div className="text-[10px] text-matrix-green/30 mb-4 space-y-1">
                                     {plan.max_courses !== null && (
-                                        <div>Kurs limiti: {plan.max_courses}</div>
+                                        <div>{t('subscription.courseLimit', 'Kurs limiti')}: {plan.max_courses}</div>
                                     )}
                                     {plan.max_projects !== null && (
-                                        <div>Layihe limiti: {plan.max_projects}</div>
+                                        <div>{t('subscription.projectLimit', 'Layihə limiti')}: {plan.max_projects}</div>
                                     )}
                                     {plan.max_courses === null && (
-                                        <div>Limitssiz kurs</div>
+                                        <div>{t('subscription.unlimitedCourses', 'Limitsiz kurs')}</div>
                                     )}
                                     {plan.priority_support && (
-                                        <div>Prioritet destek</div>
+                                        <div>{t('subscription.prioritySupport', 'Prioritet dəstək')}</div>
                                     )}
                                     {plan.certificate_access && (
-                                        <div>Sertifikat erisimi</div>
+                                        <div>{t('subscription.certificateAccess', 'Sertifikat erişimi')}</div>
                                     )}
                                 </div>
 
                                 {/* CTA */}
                                 {isCurrent ? (
                                     <div className="w-full py-3 text-center text-xs font-bold tracking-widest border border-matrix-green/30 text-matrix-green/60 bg-matrix-green/5">
-                                        AKTIV PLANINIZ
+                                        {t('subscription.activePlan', 'AKTIV PLANINIZ')}
                                     </div>
                                 ) : plan.price === 0 ? (
                                     <div className="w-full py-3 text-center text-xs font-bold tracking-widest border border-matrix-green/20 text-matrix-green/30">
-                                        PULSUZ
+                                        {t('courses.free', 'PULSUZ')}
                                     </div>
                                 ) : (
                                     <button
@@ -228,7 +230,7 @@ export default function Subscriptions() {
                                                 : 'border-matrix-green text-matrix-green hover:bg-matrix-green/10'
                                         } ${subscribing === plan.id ? 'opacity-50 cursor-not-allowed' : ''}`}
                                     >
-                                        {subscribing === plan.id ? 'YUKLENIR...' : user ? 'ABUNE OL' : 'QEYDIDDAN KEC'}
+                                        {subscribing === plan.id ? t('subscription.loading', 'YÜKLƏNİR...') : user ? t('subscription.subscribe', 'ABUNƏ OL') : t('subscription.registerFirst', 'QEYDİYYATDAN KEÇ')}
                                     </button>
                                 )}
                             </div>
@@ -240,21 +242,21 @@ export default function Subscriptions() {
             {/* FAQ */}
             <div className="mt-16">
                 <h2 className="text-xl font-bold text-matrix-green text-center mb-8">
-                    Tez-tez verilen suallar
+                    {t('subscription.faq', 'Tez-tez verilən suallar')}
                 </h2>
                 <div className="max-w-2xl mx-auto space-y-3">
                     {[
                         {
-                            q: 'Abuneliyi nece leğv ede bilerem?',
-                            a: 'Istenilen vaxt hesabinizdan abuneliyi leğv ede bilersiniz. Legv etdikden sonra cari odenis dovrinin sonuna qeder xidmetlerden istifade ede bilersiniz.'
+                            q: t('subscription.faq1.q', 'Abunəliyi necə ləğv edə bilərəm?'),
+                            a: t('subscription.faq1.a', 'İstənilən vaxt hesabınızdan abunəliyi ləğv edə bilərsiniz. Ləğv etdikdən sonra cari ödəniş dövrünün sonuna qədər xidmətlərdən istifadə edə bilərsiniz.')
                         },
                         {
-                            q: 'Pulsuz plan ne teklif edir?',
-                            a: 'Pulsuz plan secilmis kurslarin bir hissesine giris, esas videolara baxis ve icma desteyi imkanlari teklif edir.'
+                            q: t('subscription.faq2.q', 'Pulsuz plan nə təklif edir?'),
+                            a: t('subscription.faq2.a', 'Pulsuz plan seçilmiş kursların bir hissəsinə giriş, əsas videolara baxış və icma dəstəyi imkanları təklif edir.')
                         },
                         {
-                            q: 'Odennis usullari hansilardir?',
-                            a: 'Biz Visa, MasterCard ve diger esas kredit kartlarini qebul edirik. Butun odennisler SSL ile qorunur.'
+                            q: t('subscription.faq3.q', 'Ödəniş üsulları hansılardır?'),
+                            a: t('subscription.faq3.a', 'Biz Visa, MasterCard və digər əsas kredit kartlarını qəbul edirik. Bütün ödənişlər SSL ilə qorunur.')
                         }
                     ].map((faq, i) => (
                         <div key={i} className="border border-matrix-green/20 bg-[#050505]/60 p-4">

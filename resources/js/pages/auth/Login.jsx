@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import GlitchText from '../../components/GlitchText';
 
 export default function Login() {
+    const { t } = useTranslation();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -33,7 +35,7 @@ export default function Login() {
             await login(email, password);
             navigate('/dashboard');
         } catch (err) {
-            setError(err.response?.data?.message || 'Giriş zamanı xəta baş verdi');
+            setError(err.response?.data?.message || t('common.loginError', 'Giriş zamanı xəta baş verdi'));
         } finally {
             setLoading(false);
         }
@@ -50,10 +52,10 @@ export default function Login() {
                         </div>
                     </Link>
                     <h1 className="text-2xl font-bold text-matrix-green mb-2">
-                        <GlitchText>XOŞ GƏLMISİNİZ</GlitchText>
+                        <GlitchText>{t('auth.login.title', 'XOŞ GƏLMISİNİZ')}</GlitchText>
                     </h1>
                     <p className="text-matrix-green/60">
-                        Hesabınıza daxil olun
+                        {t('auth.login.subtitle', 'Hesabınıza daxil olun')}
                     </p>
                 </div>
 
@@ -71,7 +73,7 @@ export default function Login() {
                     <form onSubmit={handleSubmit} className="space-y-5">
                         <div>
                             <label className="block text-sm font-bold text-matrix-green mb-2 tracking-wider">
-                                EMAIL ÜNVANI
+                                {t('auth.login.email', 'EMAIL ÜNVANI')}
                             </label>
                             <div className="relative">
                                 <input
@@ -90,7 +92,7 @@ export default function Login() {
 
                         <div>
                             <label className="block text-sm font-bold text-matrix-green mb-2 tracking-wider">
-                                ŞİFRƏ
+                                {t('auth.login.password', 'ŞİFRƏ')}
                             </label>
                             <div className="relative">
                                 <input
@@ -126,10 +128,10 @@ export default function Login() {
                         <div className="flex items-center justify-between">
                             <label className="flex items-center">
                                 <input type="checkbox" className="w-4 h-4 border-matrix-green/50 bg-matrix-darker accent-matrix-green" />
-                                <span className="ml-2 text-sm text-matrix-green/60">Məni xatırla</span>
+                                <span className="ml-2 text-sm text-matrix-green/60">{t('auth.login.remember', 'Məni xatırla')}</span>
                             </label>
                             <a href="#" className="text-sm text-matrix-green hover:neon-glow font-bold tracking-wider">
-                                ŞİFRƏNİ UNUTDUNUZ?
+                                {t('auth.login.forgot', 'ŞİFRƏNİ UNUTDUNUZ?')}
                             </a>
                         </div>
 
@@ -140,10 +142,10 @@ export default function Login() {
                                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
-                                    DAXİL OLUR...
+                                    {t('auth.login.loading', 'DAXİL OLUR...')}
                                 </div>
                             ) : (
-                                'DAXİL OL'
+                                t('auth.login.submit', 'DAXİL OL')
                             )}
                         </button>
                     </form>
@@ -154,7 +156,7 @@ export default function Login() {
                             <div className="w-full border-t border-matrix-green/20"></div>
                         </div>
                         <div className="relative flex justify-center text-sm">
-                            <span className="px-4 bg-matrix-darker text-matrix-green/40">VƏ YA</span>
+                            <span className="px-4 bg-matrix-darker text-matrix-green/40">{t('auth.or', 'VƏ YA')}</span>
                         </div>
                     </div>
 
@@ -185,14 +187,14 @@ export default function Login() {
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
                             </svg>
-                            TEST HESABLARI
+                            {t('auth.login.testAccounts', 'TEST HESABLARI')}
                         </h3>
                         <span className="text-[10px] text-matrix-green/40 px-2 py-0.5 border border-matrix-green/30">
                             BÜTÜN ŞİFRƏLƏR: <span className="font-mono font-bold">password</span>
                         </span>
                     </div>
                     {testAccounts.length === 0 && (
-                        <p className="text-[11px] text-matrix-green/30 text-center">Yüklənir...</p>
+                        <p className="text-[11px] text-matrix-green/30 text-center">{t('common.loading', 'Yüklənir...')}</p>
                     )}
                     <div className="space-y-2">
                         {testAccounts.map((acc) => (
@@ -217,15 +219,15 @@ export default function Login() {
                         ))}
                     </div>
                     <p className="text-[11px] text-matrix-green/30 mt-3 text-center">
-                        Təlim məqsədləri üçün — klikləyin və daxil olun
+                        {t('auth.login.testHint', 'Təlim məqsədləri üçün — klikləyin və daxil olun')}
                     </p>
                 </div>
 
                 {/* Footer */}
                 <p className="text-center mt-6 text-sm text-matrix-green/60">
-                    Hesabınız yoxdur?{' '}
+                    {t('auth.login.noAccount', 'Hesabınız yoxdur?')}{' '}
                     <Link to="/register" className="text-matrix-green font-bold hover:neon-glow tracking-wider">
-                        PULSUZ QEYDİYYATDAN KEÇİN
+                        {t('auth.login.register', 'PULSUZ QEYDİYYATDAN KEÇİN')}
                     </Link>
                 </p>
             </div>

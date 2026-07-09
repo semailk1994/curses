@@ -23,6 +23,7 @@ class PythonAiCourseSeeder extends Seeder
             'price' => '0.00',
             'subscription_required' => true,
             'featured' => true,
+            'featured_image' => '/curses/python-ai.png',
             'status' => 'published',
             'duration' => 3600,
             'requirements' => ['Базовые знания Python', 'Математика на уровне школы', 'Желание изучать AI/ML'],

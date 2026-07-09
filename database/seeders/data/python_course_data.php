@@ -58,7 +58,7 @@ COURSE_DATA,
         'duration' => 12000,
         'lessons_count' => 15,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/python.png',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

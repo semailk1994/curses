@@ -40,8 +40,8 @@ export default function CourseDetail() {
     const { isMatrix } = useTheme();
     const { t } = useTranslation();
     const [course, setCourse] = useState(null);
-    const [loading, setLoading] = useState(true);
     const [enrolled, setEnrolled] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState('overview');
     const [reviews, setReviews] = useState([]);
     const [leaderboard, setLeaderboard] = useState([]);
@@ -50,17 +50,25 @@ export default function CourseDetail() {
         setLoading(true);
         api.get(`/courses/${slug}`).then(({ data }) => {
             setCourse(data);
+            // Use enrolled from API, fallback to separate check
+            if (data.enrolled !== undefined) {
+                setEnrolled(data.enrolled);
+            }
             setLoading(false);
         }).catch(() => setLoading(false));
     }, [slug]);
 
+    // Fallback: check my-courses to confirm enrollment
     useEffect(() => {
-        if (user) {
+        if (user && course) {
             api.get('/my-courses').then(({ data }) => {
-                setEnrolled(data.some(c => c.slug === slug));
+                const isEnrolled = data.some(c => c.slug === slug);
+                if (isEnrolled) {
+                    setEnrolled(true);
+                }
             }).catch(() => {});
         }
-    }, [user, slug]);
+    }, [user, course?.id, slug]);
 
     useEffect(() => {
         if (course?.id) {
@@ -77,8 +85,11 @@ export default function CourseDetail() {
         try {
             await api.post(`/courses/${slug}/enroll`);
             setEnrolled(true);
+            setCourse(prev => prev ? { ...prev, last_lesson: prev.lessons?.[0] ? { slug: prev.lessons[0].slug } : null } : prev);
         } catch (err) {
-            if (err.response?.status === 409) setEnrolled(true);
+            if (err.response?.status === 409) {
+                setEnrolled(true);
+            }
         }
     };
 
@@ -172,20 +183,20 @@ export default function CourseDetail() {
                                         {course.level === 'beginner' ? t('course.level.beginner', 'Başlanğıc') : course.level === 'intermediate' ? t('course.level.intermediate', 'Orta') : t('course.level.advanced', 'Qabaqcıl')}
                                     </span>
                                     <span className={isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'}>
-                                        ⭐ {Number(course.rating || 0).toFixed(1)}
+                                        {Number(course.rating || 0).toFixed(1)}
                                     </span>
                                     <span className={isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'}>
-                                        👤 {course.students_count || 0} {t('course.students', 'tələbə')}
+                                        {course.students_count || 0} {t('course.students', 'tələbə')}
                                     </span>
                                     <span className={isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'}>
-                                        📚 {course.lessons_count || 0} {t('course.lessons', 'dərs')}
+                                        {course.lessons_count || 0} {t('course.lessons', 'dərs')}
                                     </span>
                                     <span className={isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'}>
-                                        ⏱️ {Math.floor(totalDuration / 60)} {t('course.hours', 'saat')}
+                                        {Math.floor(totalDuration / 60)} {t('course.hours', 'saat')}
                                     </span>
                                     {course.language && (
                                         <span className={isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'}>
-                                            🌐 {course.language === 'az' ? 'Azərbaycan' : course.language === 'ru' ? 'Русский' : 'English'}
+                                            {course.language === 'az' ? 'Azərbaycan' : course.language === 'ru' ? 'Русский' : 'English'}
                                         </span>
                                     )}
                                 </div>
@@ -262,9 +273,9 @@ export default function CourseDetail() {
                                                 <div key={i} className={`flex items-start gap-2 text-sm ${
                                                     isMatrix ? 'text-matrix-green/70' : 'text-[var(--text-secondary)]'
                                                 }`}>
-                                                    <span className={`mt-0.5 flex-shrink-0 ${
-                                                        isMatrix ? 'text-neon-blue' : 'text-[var(--info)]'
-                                                    }`}>👤</span>
+                                                    <span className={`mt-0.5 flex-shrink-0 w-1.5 h-1.5 rounded-full ${
+                                                        isMatrix ? 'bg-neon-blue' : 'bg-[var(--info)]'
+                                                    }`}></span>
                                                     <span>{item}</span>
                                                 </div>
                                             ))}
@@ -300,7 +311,7 @@ export default function CourseDetail() {
                                                         <span className={`text-xs ${
                                                             isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'
                                                         }`}>
-                                                            {lesson.type === 'video' ? '🎬 Video' : lesson.type === 'text' ? '📝 Mətn' : lesson.type === 'coding' ? '💻 Kod' : '📝 Test'}
+                                                            {lesson.type === 'video' ? t('course.lessonType.video', 'Video') : lesson.type === 'text' ? t('course.lessonType.text', 'Mətn') : lesson.type === 'coding' ? t('course.lessonType.coding', 'Kod') : t('course.lessonType.quiz', 'Test')}
                                                         </span>
                                                         {lesson.video_duration > 0 && (
                                                             <span className={`text-xs ${
@@ -349,9 +360,9 @@ export default function CourseDetail() {
                                                 <div key={i} className={`flex items-start gap-2 text-sm ${
                                                     isMatrix ? 'text-matrix-green/70' : 'text-[var(--text-secondary)]'
                                                 }`}>
-                                                    <span className={`mt-0.5 flex-shrink-0 ${
-                                                        isMatrix ? 'text-neon-purple' : 'text-[var(--warning)]'
-                                                    }`}>📌</span>
+                                                    <span className={`mt-0.5 flex-shrink-0 w-1.5 h-1.5 rounded-full ${
+                                                        isMatrix ? 'bg-neon-purple' : 'bg-[var(--warning)]'
+                                                    }`}></span>
                                                     <span>{item}</span>
                                                 </div>
                                             ))}
@@ -472,7 +483,7 @@ export default function CourseDetail() {
                                     {t('course.enroll', 'KURSA YAZIL')}
                                 </button>
                             ) : (
-                                <Link to={`/lessons/${course.lessons?.[0]?.slug}`} className={`block text-center py-3 font-bold tracking-wider transition-all ${
+                                <Link to={course.last_lesson ? `/lessons/${course.last_lesson.slug}` : `/lessons/${course.lessons?.[0]?.slug}`} className={`block text-center py-3 font-bold tracking-wider transition-all ${
                                     isMatrix
                                         ? 'bg-matrix-green text-matrix-darker hover:bg-matrix-green/90 border border-matrix-green'
                                         : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] rounded-lg'
@@ -543,7 +554,7 @@ export default function CourseDetail() {
                                     <h3 className={`text-xs font-mono tracking-widest uppercase mb-3 ${
                                         isMatrix ? 'text-matrix-green/50' : 'text-[var(--text-muted)]'
                                     }`}>
-                                        🏆 TOP-3 TƏLƏBƏ
+                                        {t('course.leaderboard', 'TOP-3 TƏLƏBƏ')}
                                     </h3>
                                     <div className="space-y-2">
                                         {leaderboard.map((entry) => (

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import GlitchText from '../../components/GlitchText';
 
 export default function Register() {
+    const { t } = useTranslation();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -21,7 +23,7 @@ export default function Register() {
             await register(name, email, password);
             navigate('/dashboard');
         } catch (err) {
-            setError(err.response?.data?.message || 'Qeydiyyat zamanı xəta baş verdi');
+            setError(err.response?.data?.message || t('common.registerError', 'Qeydiyyat zamanı xəta baş verdi'));
         } finally {
             setLoading(false);
         }
@@ -38,10 +40,10 @@ export default function Register() {
                         </div>
                     </Link>
                     <h1 className="text-2xl font-bold text-matrix-green mb-2">
-                        <GlitchText>PULSUZ QEYDİYYAT</GlitchText>
+                        <GlitchText>{t('auth.register.title', 'PULSUZ QEYDİYYAT')}</GlitchText>
                     </h1>
                     <p className="text-matrix-green/60">
-                        Karyeranıza ilk addımı atın
+                        {t('auth.register.subtitle', 'Karyeranıza ilk addımı atın')}
                     </p>
                 </div>
 
@@ -59,7 +61,7 @@ export default function Register() {
                     <form onSubmit={handleSubmit} className="space-y-5">
                         <div>
                             <label className="block text-sm font-bold text-matrix-green mb-2 tracking-wider">
-                                AD SOYAD
+                                {t('auth.register.name', 'AD SOYAD')}
                             </label>
                             <div className="relative">
                                 <input
@@ -68,7 +70,7 @@ export default function Register() {
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     required
-                                    placeholder="Adınız Soyadınız"
+                                    placeholder={t('auth.register.namePlaceholder', 'Adınız Soyadınız')}
                                 />
                                 <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-matrix-green/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -78,7 +80,7 @@ export default function Register() {
 
                         <div>
                             <label className="block text-sm font-bold text-matrix-green mb-2 tracking-wider">
-                                EMAIL ÜNVANI
+                                {t('auth.register.email', 'EMAIL ÜNVANI')}
                             </label>
                             <div className="relative">
                                 <input
@@ -97,7 +99,7 @@ export default function Register() {
 
                         <div>
                             <label className="block text-sm font-bold text-matrix-green mb-2 tracking-wider">
-                                ŞİFRƏ
+                                {t('auth.register.password', 'ŞİFRƏ')}
                             </label>
                             <div className="relative">
                                 <input
@@ -130,15 +132,15 @@ export default function Register() {
                                 </button>
                             </div>
                             <p className="mt-1.5 text-xs text-matrix-green/40">
-                                ən azı 8 simvol olmalıdır
+                                {t('auth.register.passwordHelp', 'ən azı 8 simvol olmalıdır')}
                             </p>
                         </div>
 
                         <div className="flex items-start">
                             <input type="checkbox" required className="w-4 h-4 mt-0.5 border-matrix-green/50 bg-matrix-darker accent-matrix-green" />
                             <span className="ml-2 text-sm text-matrix-green/60">
-                                <a href="#" className="text-matrix-green hover:neon-glow">İstifadə şərtləri</a> və{' '}
-                                <a href="#" className="text-matrix-green hover:neon-glow">məxfilik siyasəti</a> ilə razıyam
+                                <a href="#" className="text-matrix-green hover:neon-glow">{t('auth.register.terms', 'İstifadə şərtləri')}</a> {t('auth.register.and', 'və')}{' '}
+                                <a href="#" className="text-matrix-green hover:neon-glow">{t('auth.register.privacy', 'məxfilik siyasəti')}</a> {t('auth.register.agree', 'ilə razıyam')}
                             </span>
                         </div>
 
@@ -149,10 +151,10 @@ export default function Register() {
                                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
-                                    QEYDİYYAT GEDİR...
+                                    {t('auth.register.loading', 'QEYDİYYAT GEDİR...')}
                                 </div>
                             ) : (
-                                'QEYDİYYATDAN KEÇ'
+                                t('auth.register.submit', 'QEYDİYYATDAN KEÇ')
                             )}
                         </button>
                     </form>
@@ -163,7 +165,7 @@ export default function Register() {
                             <div className="w-full border-t border-matrix-green/20"></div>
                         </div>
                         <div className="relative flex justify-center text-sm">
-                            <span className="px-4 bg-matrix-darker text-matrix-green/40">VƏ YA</span>
+                            <span className="px-4 bg-matrix-darker text-matrix-green/40">{t('auth.or', 'VƏ YA')}</span>
                         </div>
                     </div>
 
@@ -189,9 +191,9 @@ export default function Register() {
 
                 {/* Footer */}
                 <p className="text-center mt-6 text-sm text-matrix-green/60">
-                    Hesabınız var?{' '}
+                    {t('auth.register.hasAccount', 'Hesabınız var?')}{' '}
                     <Link to="/login" className="text-matrix-green font-bold hover:neon-glow tracking-wider">
-                        DAXİL OLUN
+                        {t('auth.register.login', 'DAXİL OLUN')}
                     </Link>
                 </p>
             </div>

@@ -1012,33 +1012,33 @@ html.theme-dark select option { background-color: var(--bg-primary); color: var(
 
 /* Calm code block */
 .lesson-content-calm pre code {
-    color: #1e293b;
+    color: var(--text-primary);
 }
 
 .lesson-content-calm .token.keyword,
 .lesson-content-calm .token.builtin {
-    color: #7c3aed;
+    color: var(--accent);
 }
 
 .lesson-content-calm .token.string {
-    color: #059669;
+    color: var(--success);
 }
 
 .lesson-content-calm .token.number {
-    color: #dc2626;
+    color: var(--error);
 }
 
 .lesson-content-calm .token.comment {
-    color: #94a3b8;
+    color: var(--text-muted);
     font-style: italic;
 }
 
 .lesson-content-calm .token.function {
-    color: #2563eb;
+    color: var(--info);
 }
 
 .lesson-content-calm .token.operator {
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 /* Table styles */
@@ -1154,4 +1154,26 @@ html.theme-dark select option { background-color: var(--bg-primary); color: var(
 
 .lesson-content-calm tbody tr:nth-child(even) {
     background: rgba(0, 0, 0, 0.02);
+}
+
+/* Isotope grid items */
+.iso-item {
+    width: calc(33.333% - 16px);
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+    .iso-item {
+        width: calc(50% - 12px);
+    }
+}
+
+@media (max-width: 768px) {
+    .iso-item {
+        width: 100%;
+    }
+}
+
+.iso-item.iso-hidden {
+    display: none;
 }

@@ -55,7 +55,7 @@ COURSE_DATA,
         'students_count' => 2156,
         'reviews_count' => 278,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/linux.jpg',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

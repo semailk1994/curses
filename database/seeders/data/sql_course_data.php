@@ -24,6 +24,7 @@ return [
         'price' => '0.00',
         'subscription_required' => true,
         'featured' => true,
+        'featured_image' => '/curses/sql.jpeg',
         'status' => 'published',
         'duration' => 3600,
         'requirements' => ['Базовые знания компьютера', 'Желание изучать базы данных'],

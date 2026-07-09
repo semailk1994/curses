@@ -92,7 +92,7 @@ COURSE_DATA,
         'students_count' => 2156,
         'reviews_count' => 312,
         'featured' => true,
-        'featured_image' => 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=450&fit=crop',
+        'featured_image' => '/curses/Mobile-App-developer.png',
         'status' => 'published',
         'published_at' => 'now',
         'requirements' => json_encode([

@@ -36,7 +36,9 @@ class DatabaseSeeder extends Seeder
             NodejsCourseSeeder::class,
             LinuxCourseSeeder::class,
             KotlinCourseSeeder::class,
-            Yii3CourseSeeder::class
+            Yii3CourseSeeder::class,
+            AngularCourseSeeder::class,
+            GitCourseSeeder::class
         ]);
     }
 }
