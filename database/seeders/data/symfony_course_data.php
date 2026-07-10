@@ -79,7 +79,7 @@ SYMFONY_DATA,
             'Базовое знание SQL и реляционных БД',
             'Composer и Git установлены',
             'VS Code / PhpStorm с плагинами Symfony',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'what_you_will_learn' => json_encode([
             'Symfony 7: Routing, Controllers, Event Dispatcher, DI Container',
             'Doctrine ORM: Entities, Migrations, Relations, QueryBuilder, DQL',
@@ -94,13 +94,13 @@ SYMFONY_DATA,
             'Console: CLI Commands, Input/Output, Progress Bar',
             'Performance: Cache, PHP-FPM, Blackfire, Profiling',
             'Deploy: Docker, Kubernetes, CI/CD, ENV Management',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'target_audience' => json_encode([
             'PHP-разработчики с опытом ООП (1+ год)',
             'Junior Laravel-разработчики для расширения кругозора',
             'Middle-разработчики для систематизации',
             'Фрилансеры для работы над enterprise-проектами',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'technologies' => ['php', 'symfony', 'mysql', 'docker'],
     ],
 
@@ -1039,7 +1039,7 @@ SYMFONY_DATA,
                     ['question' => 'Что такое Flex-рецепт?', 'type' => 'single', 'options' => ['Документация по API', 'Автоматическая конфигурация бандла', 'Схема БД', 'Шаблон письма'], 'correct_answer' => 1, 'explanation' => 'Flex-рецепт автоматически конфигурирует бандл при установке.', 'xp' => 15],
                     ['question' => 'Как получить параметр конфигурации в контроллере?', 'type' => 'single', 'options' => ['$this->config()', '$this->getParameter()', 'config()->get()', 'env()'], 'correct_answer' => 1, 'explanation' => '$this->getParameter() получает параметр из контейнера.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 2: HTTP KERNEL, DI, EVENT DISPATCHER (5 lessons + quiz) =====================
@@ -1645,7 +1645,7 @@ SYMFONY_DATA,
                     ['question' => 'Для чего нужны tags сервисов?', 'type' => 'single', 'options' => ['Для безопасности', 'Для маркировки и авто-обнаружения', 'Для кэширования', 'Для логирования'], 'correct_answer' => 1, 'explanation' => 'Tags маркируют сервисы, чтобы они находились по интерфейсу.', 'xp' => 15],
                     ['question' => 'Какой приоритет у обработчиков событий по умолчанию?', 'type' => 'single', 'options' => ['0', '10', '-10', '100'], 'correct_answer' => 0, 'explanation' => 'Приоритет по умолчанию = 0. Выше приоритет = раньше выполнение.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 3: DOCTRINE ORM (7 lessons + quiz) =====================
@@ -2407,7 +2407,7 @@ SYMFONY_DATA,
                     ['question' => 'Что такое Embeddable?', 'type' => 'single', 'options' => ['Трейт', 'Value Object в сущности', 'Миграция', 'Связь'], 'correct_answer' => 1, 'explanation' => 'Embeddable — встраиваемый объект (value object).', 'xp' => 15],
                     ['question' => 'Как получить сырые данные без гидрации?', 'type' => 'single', 'options' => ['getResult()', 'getArrayResult()', 'getScalarResult()', 'executeQuery()'], 'correct_answer' => 1, 'explanation' => 'getArrayResult() возвращает массивы вместо объектов.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 4: ФОРМЫ И ВАЛИДАЦИЯ (5 lessons + quiz) =====================
@@ -2985,7 +2985,7 @@ SYMFONY_DATA,
                     ['question' => 'Какая функция для рендеринга поля в Twig?', 'type' => 'single', 'options' => ['form_field()', 'form_row()', 'form_input()', 'form_control()'], 'correct_answer' => 1, 'explanation' => 'form_row() рендерит всё: label, widget, errors, help.', 'xp' => 10],
                     ['question' => 'Что делает CSRF-токен?', 'type' => 'single', 'options' => ['Шифрует данные', 'Защищает от межсайтовой подделки', 'Авторизует запрос', 'Валидирует email'], 'correct_answer' => 1, 'explanation' => 'CSRF защищает от Cross-Site Request Forgery.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 5: БЕЗОПАСНОСТЬ (6 lessons + quiz) =====================
@@ -3676,7 +3676,7 @@ SYMFONY_DATA,
                     ['question' => 'Какой алгоритм хеширования по умолчанию?', 'type' => 'single', 'options' => ['MD5', 'SHA1', 'auto (bcrypt/sodium)', 'plain text'], 'correct_answer' => 2, 'explanation' => 'auto выбирает лучший алгоритм (сейчас sodium).', 'xp' => 10],
                     ['question' => 'Как создать аутентификацию за 1 команду?', 'type' => 'single', 'options' => ['make:auth', 'create:auth', 'generate:security', 'install:auth'], 'correct_answer' => 0, 'explanation' => 'php bin/console make:auth создаёт полную аутентификацию.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 6: REST API + API PLATFORM (6 lessons + quiz) =====================
@@ -4266,7 +4266,7 @@ SYMFONY_DATA,
                     ['question' => 'Какая команда генерирует документацию?', 'type' => 'single', 'options' => ['api:doc', 'nelmio:apidoc:dump', 'doc:generate', 'swagger:export'], 'correct_answer' => 1, 'explanation' => 'nelmio:apidoc:dump генерирует OpenAPI spec.', 'xp' => 10],
                     ['question' => 'Какой endpoint для GraphQL в API Platform?', 'type' => 'single', 'options' => ['/api/graphql', '/graphql', '/api/gql', '/api/ql'], 'correct_answer' => 0, 'explanation' => '/api/graphql — стандартный GraphQL endpoint.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 7: ПРОДВИНУТЫЕ КОМПОНЕНТЫ (6 lessons + quiz) =====================
@@ -5124,7 +5124,7 @@ SYMFONY_DATA,
                     ['question' => 'Как указать множественное число в переводе?', 'type' => 'single', 'options' => ['{0}...|{1}...', '[0,Inf]', 'plural()', 'Все варианты'], 'correct_answer' => 0, 'explanation' => 'ICU формат: {0} ... | {1} ... | [2,Inf] ...', 'xp' => 15],
                     ['question' => 'Что делает serializer?', 'type' => 'single', 'options' => ['ORM', 'Преобразует объекты в JSON/XML', 'Отправляет письма', 'Кэширует'], 'correct_answer' => 1, 'explanation' => 'Serializer преобразует объекты в разные форматы и обратно.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 8: ТЕСТИРОВАНИЕ (5 lessons + quiz) =====================
@@ -5458,7 +5458,7 @@ class ApiTest extends WebTestCase
         ], json_encode([
             'email' => 'user@example.com',
             'password' => 'password',
-        ]));
+        ], JSON_UNESCAPED_UNICODE));
 
         $this->assertResponseIsSuccessful();
         $data = json_decode($client->getResponse()->getContent(), true);
@@ -5679,7 +5679,7 @@ SYMFONY_DATA,
                     ['question' => 'Как аутентифицировать пользователя в тесте?', 'type' => 'single', 'options' => ['$client->loginUser()', 'auth()->login()', '$this->login()', 'Authentication::login()'], 'correct_answer' => 0, 'explanation' => 'loginUser() аутентифицирует в тестовом клиенте.', 'xp' => 15],
                     ['question' => 'Для чего @dataProvider?', 'type' => 'single', 'options' => ['Для моков', 'Для повторения теста с разными данными', 'Для фикстур', 'Для логирования'], 'correct_answer' => 1, 'explanation' => 'DataProvider предоставляет набор данных для теста.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 9: ПРОИЗВОДИТЕЛЬНОСТЬ И ДЕПЛОЙ (5 lessons + quiz) =====================
@@ -6303,7 +6303,7 @@ SYMFONY_DATA,
                     ['question' => 'Что делает `--classmap-authoritative`?', 'type' => 'single', 'options' => ['Создаёт карту классов', 'Отключает автозагрузку', 'Быстрая автозагрузка без проверки', 'Чистит вендоры'], 'correct_answer' => 2, 'explanation' => 'Classmap authoritative не проверяет существование файла — быстрее.', 'xp' => 15],
                     ['question' => 'Какой флаг у composer для прода?', 'type' => 'single', 'options' => ['--prod', '--no-dev', '--production', '--optimize'], 'correct_answer' => 1, 'explanation' => 'composer install --no-dev не устанавливает dev-зависимости.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 10: ФИНАЛЬНЫЙ ПРОЕКТ — TASK MANAGER (6 lessons + final quiz) =====================
@@ -7071,7 +7071,7 @@ SYMFONY_DATA,
                     ['question' => 'Какой тег для маршрутов в Symfony?', 'type' => 'single', 'options' => ['#[Route]', '/* @Route */', '#route', '#[Mapping]'], 'correct_answer' => 0, 'explanation' => 'Атрибут #[Route] — современный способ задания маршрутов.', 'xp' => 5],
                     ['question' => 'Какой инструмент для браузерного тестирования?', 'type' => 'single', 'options' => ['Panther', 'PHPUnit', 'Cypress', 'Selenium'], 'correct_answer' => 0, 'explanation' => 'Symfony Panther для браузерных тестов с Chrome.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
     ],
 ];

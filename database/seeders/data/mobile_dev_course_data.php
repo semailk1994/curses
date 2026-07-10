@@ -101,7 +101,7 @@ COURSE_DATA,
             'macOS рекомендуется для iOS-разработки (или облачные CI/CD)',
             'Node.js 18+ и npm/yarn',
             'Android Studio эмулятор или физическое устройство для тестов',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'what_you_will_learn' => json_encode([
             'React Native: компоненты, навигация, анимации, native modules',
             'Flutter: виджеты, BLoC, платформенные каналы, Dart',
@@ -117,14 +117,14 @@ COURSE_DATA,
             'ASO: оптимизация метаданных, A/B тесты, аналитика',
             'Performance: профилирование, оптимизация, memory leaks',
             'Security: SSL pinning, data encryption, secure storage',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'target_audience' => json_encode([
             'Веб-разработчики, переходящие на мобильную разработку',
             'Junior-разработчики, готовые стать Middle/Senior',
             'Flutter/React Native разработчики для расширения стека',
             'Все, кто хочет создавать приложения под iOS и Android',
             'Фрилансеры и инди-разработчики для коммерческих проектов',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'technologies' => [
             'flutter', 'react', 'react-native', 'kotlin', 'swift',
             'typescript', 'javascript', 'firebase', 'expo', 'docker',
@@ -225,6 +225,15 @@ Owner/CTO           → $10000+     → Продукт, бизнес, найм, 
 ### Заключение
 
 Мобильная разработка — это огромный и растущий рынок. Этот курс даст вам фундамент во всех ключевых технологиях, чтобы вы могли выбрать свою специализацию и начать зарабатывать.
+### 🏠 Домашнее задание
+
+1. **Изучите рынок** — найдите 3 вакансии мобильного разработчика и запишите требования
+2. **Выбор стека** — решите, какую технологию вы будете изучать в первую очередь (RN/Flutter/Native)
+3. **Установка** — установите Node.js, npm, Watchman (или Android Studio)
+4. **Инструменты** — установите VS Code с расширениями для мобильной разработки
+
+📤 **Формат сдачи**: Список изученных вакансий + скриншот установленных инструментов.
+
 COURSE_DATA,
         ],
         [
@@ -418,6 +427,15 @@ echo "Android SDK: $(echo $ANDROID_HOME)"
 echo "CocoaPods: $(pod --version 2>&1)"
 echo "=============================="
 ```
+### 🏠 Домашнее задание
+
+1. **Node.js** — установите через nvm последнюю LTS версию
+2. **Android Studio** — установите и настройте SDK, создайте эмулятор Pixel 8
+3. **Expo CLI** — установите и создайте первый проект через npx create-expo-app
+4. **Проверка** — выполните скрипт проверки окружения из урока
+
+📤 **Формат сдачи**: Скриншот работающего эмулятора и проекта.
+
 COURSE_DATA,
         ],
         [
@@ -587,6 +605,15 @@ git config --global alias.lg "log --graph --oneline --all --decorate"
 - Экран избранного
 - Поиск по товарам
 ```
+### 🏠 Домашнее задание
+
+1. **Git Flow** — настройте Git Flow для своего проекта
+2. **Conventional Commits** — сделайте 5 коммитов в формате conventional commits
+3. **.gitignore** — создайте .gitignore для мобильного проекта
+4. **CHANGELOG** — напишите CHANGELOG.md с последними изменениями
+
+📤 **Формат сдачи**: Git log с conventional commits + файлы.
+
 COURSE_DATA,
         ],
         [
@@ -608,7 +635,7 @@ COURSE_DATA,
                     ['question' => 'Какой язык используется для нативной Android-разработки?', 'type' => 'single', 'options' => ['Swift', 'Kotlin', 'Dart', 'Objective-C'], 'correct_answer' => 1, 'explanation' => 'Kotlin — основной язык для нативной Android-разработки (с 2019).', 'xp' => 5],
                     ['question' => 'Что такое versionCode в Android?', 'type' => 'single', 'options' => ['Версия для пользователя', 'Внутренний номер сборки', 'Код страны', 'Версия API'], 'correct_answer' => 1, 'explanation' => 'versionCode — внутренний числовой идентификатор версии (должен увеличиваться с каждой сборкой).', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 2: REACT NATIVE + EXPO =====================
@@ -907,6 +934,15 @@ const dynamicStyles = (isActive: boolean) => ({
   color: isActive ? '#fff' : '#333',
 });
 ```
+### 🏠 Домашнее задание
+
+1. **Создайте проект** — создайте новый проект React Native через Expo
+2. **Компоненты** — создайте экран с View, Text, Image, TouchableOpacity, TextInput
+3. **Стили** — используйте StyleSheet.create и Flexbox для вёрстки
+4. **FlatList** — отобразите список товаров с карточками
+
+📤 **Формат сдачи**: Код экрана со списком + скриншот.
+
 COURSE_DATA,
         ],
         [
@@ -1166,6 +1202,15 @@ export default function App() {
 // https://myapp.com/cart
 // myapp://profile/42
 ```
+### 🏠 Домашнее задание
+
+1. **Stack** — создайте Stack Navigator с Home и Profile экранами
+2. **Tab** — добавьте Bottom Tab Navigator с 3 вкладками
+3. **Параметры** — передайте параметры через navigation.navigate
+4. **Deep link** — настройте Deep Linking для экрана товара
+
+📤 **Формат сдачи**: Код навигации + скриншот.
+
 COURSE_DATA,
         ],
         [
@@ -1502,6 +1547,15 @@ export function useTheme() {
   return context;
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Redux Toolkit** — настройте store с slice для корзины
+2. **Actions** — реализуйте addToCart, removeFromCart, clearCart
+3. **Использование** — используйте useAppDispatch и useAppSelector в компонентах
+4. **Zustand** — создайте store для авторизации через Zustand с persist
+
+📤 **Формат сдачи**: Код store + компоненты с использованием.
+
 COURSE_DATA,
         ],
         [
@@ -1523,7 +1577,7 @@ COURSE_DATA,
                     ['question' => 'Что делает StyleSheet.create()?', 'type' => 'single', 'options' => ['Создает CSS', 'Оптимизирует стили', 'Добавляет inline стили', 'Анимирует стили'], 'correct_answer' => 1, 'explanation' => 'StyleSheet.create() оптимизирует производительность стилей, создавая их один раз.', 'xp' => 10],
                     ['question' => 'Какое преимущество Zustand перед Redux?', 'type' => 'single', 'options' => ['Больше фич', 'Меньше boilerplate', 'Лучше производительность', 'Поддержка TypeScript'], 'correct_answer' => 1, 'explanation' => 'Zustand имеет минимальный boilerplate по сравнению с Redux.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 3: FLUTTER =====================
@@ -1849,6 +1903,15 @@ MaterialApp(
   home: HomeScreen(),
 );
 ```
+### 🏠 Домашнее задание
+
+1. **Dart** — напишите программу на Dart с разными типами данных и функциями
+2. **StatelessWidget** — создайте виджет ProductCard с пропсами
+3. **StatefulWidget** — создайте счётчик с setState()
+4. **ListView** — отобразите список продуктов
+
+📤 **Формат сдачи**: Код приложения на Flutter + скриншот.
+
 COURSE_DATA,
         ],
         [
@@ -2198,6 +2261,15 @@ class ApiService {
   }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **GoRouter** — настройте маршрутизацию с GoRouter
+2. **Riverpod** — создайте провайдер для корзины товаров
+3. **Параметры** — передайте id товара через path параметры
+4. **Shell route** — создайте BottomNavigationBar через ShellRoute
+
+📤 **Формат сдачи**: Код навигации и Riverpod провайдеров.
+
 COURSE_DATA,
         ],
         [
@@ -2219,7 +2291,7 @@ COURSE_DATA,
                     ['question' => 'Какой виджет используется для скроллящегося списка?', 'type' => 'single', 'options' => ['Column', 'ListView', 'Stack', 'Row'], 'correct_answer' => 1, 'explanation' => 'ListView — скроллящийся список виджетов.', 'xp' => 5],
                     ['question' => 'Что такое @freezed в Dart?', 'type' => 'single', 'options' => ['UI компонент', 'Генератор кода для моделей', 'Стейт менеджмент', 'HTTP клиент'], 'correct_answer' => 1, 'explanation' => 'Freezed — кодогенератор для Dart классов (copyWith, ==, hashCode, JSON).', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 4: iOS NATIVE (SWIFT) =====================
@@ -2541,6 +2613,15 @@ extension ProductListViewController: UITableViewDelegate, UITableViewDataSource 
     }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Swift** — напишите код с переменными, функциями, опционалами и struct
+2. **SwiftUI** — создайте View с Text, Image, Button, List
+3. **@State** — добавьте кнопку, меняющую состояние через @State
+4. **ViewModel** — создайте ObservableObject с @Published свойствами
+
+📤 **Формат сдачи**: Код SwiftUI приложения + скриншот.
+
 COURSE_DATA,
         ],
         [
@@ -2871,6 +2952,15 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Core Data** — настройте PersistenceController и модель Product
+2. **CRUD** — реализуйте ProductRepository с CRUD операциями
+3. **URLSession** — создайте NetworkService для работы с API
+4. **Push** — настройте регистрацию на push-уведомления
+
+📤 **Формат сдачи**: Код Core Data и NetworkService.
+
 COURSE_DATA,
         ],
         [
@@ -2892,7 +2982,7 @@ COURSE_DATA,
                     ['question' => 'Что такое @escaping closure?', 'type' => 'single', 'options' => ['Замыкание, которое выполняется после возврата функции', 'Обычное замыкание', 'Тип данных', 'Ошибка'], 'correct_answer' => 0, 'explanation' => '@escaping — замыкание, которое может быть выполнено после возврата из функции.', 'xp' => 15],
                     ['question' => 'Какой протокол нужен для Codable?', 'type' => 'single', 'options' => ['Encodable + Decodable', 'Codable', 'Serializable', 'JSONable'], 'correct_answer' => 0, 'explanation' => 'Codable — typealias для Encodable & Decodable.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 5: ANDROID NATIVE (KOTLIN) =====================
@@ -3227,6 +3317,15 @@ class ProductViewModel(
     }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Kotlin** — напишите код с data class, sealed class, extension functions
+2. **Jetpack Compose** — создайте Composable функцию ProductCard
+3. **State** — используйте remember + mutableStateOf для состояния
+4. **LazyVerticalGrid** — отобразите список товаров в сетке
+
+📤 **Формат сдачи**: Код Compose экрана + скриншот.
+
 COURSE_DATA,
         ],
         [
@@ -3558,7 +3657,7 @@ COURSE_DATA,
                     ['question' => 'Какая аннотация используется для DAO в Room?', 'type' => 'single', 'options' => ['@Dao', '@Repository', '@Database', '@Entity'], 'correct_answer' => 0, 'explanation' => '@Dao — аннотация для Data Access Object в Room.', 'xp' => 10],
                     ['question' => 'Что такое sealed class в Kotlin?', 'type' => 'single', 'options' => ['Финальный класс', 'Класс с ограниченной иерархией', 'Абстрактный класс', 'Enum класс'], 'correct_answer' => 1, 'explanation' => 'Sealed class — класс с фиксированным набором подклассов (часто для UI состояний).', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 6: UI/UX И АНИМАЦИИ =====================
@@ -3771,7 +3870,7 @@ COURSE_DATA,
                     ['question' => 'Что такое withSpring в Reanimated?', 'type' => 'single', 'options' => ['Весенняя анимация', 'Линейная анимация', 'Анимация с пружиной', 'Анимация с задержкой'], 'correct_answer' => 2, 'explanation' => 'withSpring создаёт анимацию с эффектом пружины (bounce effect).', 'xp' => 10],
                     ['question' => 'Какой принцип НЕ относится к HIG?', 'type' => 'single', 'options' => ['Clarity', 'Deference', 'Depth', 'Complexity'], 'correct_answer' => 3, 'explanation' => 'HIG принципы: Clarity, Deference, Depth. Complexity — не принцип Apple.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 7: API И РАБОТА С ДАННЫМИ =====================
@@ -4177,7 +4276,7 @@ COURSE_DATA,
                     ['question' => 'Какой интерсептор используется для добавления токена?', 'type' => 'single', 'options' => ['Response interceptor', 'Request interceptor', 'Error interceptor', 'Auth interceptor'], 'correct_answer' => 1, 'explanation' => 'Request interceptor добавляет заголовки (токен) к запросу перед отправкой.', 'xp' => 10],
                     ['question' => 'Что делает socket.io?', 'type' => 'single', 'options' => ['HTTP запросы', 'WebSocket с fallback', 'Базза данных', 'Кэширование'], 'correct_answer' => 1, 'explanation' => 'Socket.io — библиотека для real-time с автоматическим fallback на polling.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 8: FIREBASE И ОБЛАЧНЫЕ СЕРВИСЫ =====================
@@ -4478,7 +4577,7 @@ COURSE_DATA,
                     ['question' => 'Как обновить профиль пользователя в Firebase?', 'type' => 'single', 'options' => ['updateProfile()', 'updateUser()', 'setProfile()', 'modifyUser()'], 'correct_answer' => 0, 'explanation' => 'updateProfile() обновляет displayName и photoURL пользователя.', 'xp' => 10],
                     ['question' => 'Какой метод для сортировки в Firestore?', 'type' => 'single', 'options' => ['sortBy()', 'orderBy()', 'arrangeBy()', 'sort()'], 'correct_answer' => 1, 'explanation' => 'orderBy() сортирует результаты запроса в Firestore.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 9: ТЕСТИРОВАНИЕ =====================
@@ -4779,7 +4878,7 @@ COURSE_DATA,
                     ['question' => 'Какой метод Detox для проверки видимости элемента?', 'type' => 'single', 'options' => ['toBeVisible()', 'toBePresent()', 'toExist()', 'toBeDisplayed()'], 'correct_answer' => 0, 'explanation' => 'toBeVisible() в Detox проверяет, что элемент видим на экране.', 'xp' => 10],
                     ['question' => 'Что такое кодогенерация Mock в Dart?', 'type' => 'single', 'options' => ['Ручные моки', 'Автоматическая генерация mock объектов', 'Типизация', 'JSON сериализация'], 'correct_answer' => 1, 'explanation' => 'Mockito с build_runner генерирует mock-объекты автоматически.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 10: CI/CD И АВТОМАТИЗАЦИЯ =====================
@@ -5085,7 +5184,7 @@ COURSE_DATA,
                     ['question' => 'Какой macOS раннер используется для iOS сборки в GitHub Actions?', 'type' => 'single', 'options' => ['ubuntu-latest', 'macos-latest', 'windows-latest', 'ios-latest'], 'correct_answer' => 1, 'explanation' => 'macos-latest — единственный раннер с Xcode для iOS сборок.', 'xp' => 10],
                     ['question' => 'Что такое App Center?', 'type' => 'single', 'options' => ['Microsoft сервис для CI/CD мобильных приложений', 'Центр управления Android', 'iOS CI сервис', 'Аналитика'], 'correct_answer' => 0, 'explanation' => 'App Center (Microsoft) — CI/CD, тестирование и аналитика для мобильных приложений.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 11: ПУБЛИКАЦИЯ И МОНЕТИЗАЦИЯ =====================
@@ -5302,7 +5401,7 @@ COURSE_DATA,
                     ['question' => 'Что такое Google Play App Signing?', 'type' => 'single', 'options' => ['Подпись приложения Google', 'Сертификат разработчика', 'Система рекомендаций', 'Аналитика'], 'correct_answer' => 0, 'explanation' => 'Google Play App Signing — управление ключами подписи приложений Google.', 'xp' => 15],
                     ['question' => 'Что такое ATT в iOS?', 'type' => 'single', 'options' => ['App Tracking Transparency', 'Apple Test Tool', 'Auto Tracking System', 'App Transfer Tool'], 'correct_answer' => 0, 'explanation' => 'ATT — App Tracking Transparency, запрос на отслеживание в iOS 14.5+.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 12: ФИНАЛЬНЫЙ ПРОЕКТ =====================
@@ -5939,7 +6038,7 @@ COURSE_DATA,
                     ['question' => 'Что такое App Tracking Transparency (ATT)?', 'type' => 'single', 'options' => ['Система аналитики', 'Запрос на отслеживание в iOS', 'Инструмент дебаггинга', 'Сборщик приложений'], 'correct_answer' => 1, 'explanation' => 'ATT — запрос разрешения на отслеживание пользователя в iOS 14.5+.', 'xp' => 15],
                     ['question' => 'Какой формат сборки для Google Play с 2021 года?', 'type' => 'single', 'options' => ['APK', 'AAB', 'IPA', 'XCFramework'], 'correct_answer' => 1, 'explanation' => 'AAB (Android App Bundle) — обязательный формат для Google Play с августа 2021.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
     ],
 ];

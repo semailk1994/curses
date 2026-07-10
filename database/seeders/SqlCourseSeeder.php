@@ -562,7 +562,7 @@ CONTENT
                     ['question' => 'Как посмотреть структуру таблицы?', 'type' => 'single', 'options' => ['SHOW TABLE', 'DESCRIBE table_name', 'STRUCT table_name', 'INFO table_name'], 'correct_answer' => 1, 'explanation' => 'DESCRIBE (или SHOW COLUMNS) показывает структуру таблицы.', 'xp' => 5],
                     ['question' => 'Что такое DDL?', 'type' => 'single', 'options' => ['Язык манипуляции данными', 'Язык определения данных', 'Язык запросов', 'Язык транзакций'], 'correct_answer' => 1, 'explanation' => 'DDL — Data Definition Language: CREATE, ALTER, DROP.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ];
 
         // ═══════════════════════════════════════════════════════
@@ -1184,7 +1184,7 @@ CONTENT
                     ['question' => 'Как ограничить 10 записей, начиная с 5-й?', 'type' => 'single', 'options' => ['LIMIT 5, 10', 'LIMIT 10 OFFSET 5', 'Оба варианта верны', 'Ни один'], 'correct_answer' => 2, 'explanation' => 'LIMIT 5,10 и LIMIT 10 OFFSET 5 — оба способа работают.', 'xp' => 10],
                     ['question' => 'Что делает ORDER BY ... DESC?', 'type' => 'single', 'options' => ['Сортировка по возрастанию', 'Сортировка по убыванию', 'Сортировка по алфавиту', 'Без сортировки'], 'correct_answer' => 1, 'explanation' => 'DESC — descending (по убыванию), ASC — ascending (по возрастанию).', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ];
 
         // ═══════════════════════════════════════════════════════
@@ -3387,7 +3387,7 @@ CONTENT
                     ['question' => 'Как форматировать дату в MySQL?', 'type' => 'single', 'options' => ['FORMAT()', 'DATE_FORMAT()', 'TO_CHAR()', 'CONVERT()'], 'correct_answer' => 1, 'explanation' => 'DATE_FORMAT(date, format) форматирует дату в MySQL.', 'xp' => 5],
                     ['question' => 'Что делает COALESCE?', 'type' => 'single', 'options' => ['Сортирует', 'Возвращает первое не-NULL значение', 'Группирует', 'Фильтрует'], 'correct_answer' => 1, 'explanation' => 'COALESCE возвращает первое не-NULL значение из списка.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ];
 
         // ═══════════════════════════════════════════════════════
@@ -3639,7 +3639,7 @@ CONTENT
                     ['question' => 'Как реализовать пагинацию в SQL?', 'type' => 'single', 'options' => ['ORDER BY', 'LIMIT ... OFFSET', 'GROUP BY', 'HAVING'], 'correct_answer' => 1, 'explanation' => 'LIMIT количество OFFSET пропустить.', 'xp' => 5],
                     ['question' => 'Какая оконная функция возвращает предыдущую строку?', 'type' => 'single', 'options' => ['LEAD()', 'LAG()', 'FIRST_VALUE()', 'NTH_VALUE()'], 'correct_answer' => 1, 'explanation' => 'LAG() обращается к предыдущей строке, LEAD() — к следующей.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ];
 
         // ═══════════════════════════════════════════════════════

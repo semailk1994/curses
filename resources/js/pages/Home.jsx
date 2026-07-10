@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../context/ThemeContext';
 import api from '../utils/api';
 import GlitchText from '../components/GlitchText';
+import CodeTypingAnimation from '../components/CodeTypingAnimation';
 
 export default function Home() {
     const [courses, setCourses] = useState([]);
@@ -36,65 +37,73 @@ export default function Home() {
                     </>
                 )}
 
-                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-                    <div className="text-center max-w-4xl mx-auto">
-                        <div className={`inline-flex items-center px-4 py-2 text-sm font-bold mb-8 ${
-                            isMatrix
-                                ? 'border border-matrix-green/50 text-matrix-green bg-matrix-green/5 animate-matrix-flicker'
-                                : 'bg-white/20 text-white rounded-full backdrop-blur-sm'
-                        }`}>
-                            <span className={`w-2 h-2 rounded-full mr-2 animate-pulse ${isMatrix ? 'bg-matrix-green' : 'bg-white'}`}></span>
-                            {t('home.badge')}
-                        </div>
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-32">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                        {/* Left: Text content */}
+                        <div className="text-center lg:text-left">
+                            <div className={`inline-flex items-center px-4 py-2 text-sm font-bold mb-8 ${
+                                isMatrix
+                                    ? 'border border-matrix-green/50 text-matrix-green bg-matrix-green/5 animate-matrix-flicker'
+                                    : 'bg-white/20 text-white rounded-full backdrop-blur-sm'
+                            }`}>
+                                <span className={`w-2 h-2 rounded-full mr-2 animate-pulse ${isMatrix ? 'bg-matrix-green' : 'bg-white'}`}></span>
+                                {t('home.badge')}
+                            </div>
 
-                        <h1 className={`text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight ${
-                            isMatrix ? 'text-matrix-green' : 'text-white'
-                        }`}>
-                            {isMatrix ? (
-                                <>
-                                    <GlitchText tag="span">{t('home.hero.title1')}</GlitchText>{' '}
-                                    <span className="neon-glow">{t('home.hero.title2')}</span>,<br />
-                                    <span className="text-neon-blue neon-glow">{t('home.hero.title3')}</span>
-                                </>
-                            ) : (
-                                <>
-                                    {t('home.hero.title1')}{' '}
-                                    <span className="text-cyan-200">{t('home.hero.title2')}</span>,<br />
-                                    <span className="text-amber-200">{t('home.hero.title3')}</span>
-                                </>
-                            )}
-                        </h1>
+                            <h1 className={`text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight ${
+                                isMatrix ? 'text-matrix-green' : 'text-white'
+                            }`}>
+                                {isMatrix ? (
+                                    <>
+                                        <GlitchText tag="span">{t('home.hero.title1')}</GlitchText>{' '}
+                                        <span className="neon-glow">{t('home.hero.title2')}</span>,<br />
+                                        <span className="text-neon-blue neon-glow">{t('home.hero.title3')}</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        {t('home.hero.title1')}{' '}
+                                        <span className="text-cyan-200">{t('home.hero.title2')}</span>,<br />
+                                        <span className="text-amber-200">{t('home.hero.title3')}</span>
+                                    </>
+                                )}
+                            </h1>
 
-                        <p className={`text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed ${
-                            isMatrix ? 'text-matrix-green/70' : 'text-white/80'
-                        }`}>
-                            {t('home.hero.subtitle')}
-                        </p>
+                            <p className={`text-lg md:text-xl mb-10 max-w-xl leading-relaxed ${
+                                isMatrix ? 'text-matrix-green/70' : 'text-white/80'
+                            }`}>
+                                {t('home.hero.subtitle')}
+                            </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link to="/courses" className="btn-matrix group">
-                                {t('home.hero.start')}
-                                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                </svg>
-                            </Link>
-                            <Link to="/register" className="btn-matrix group">
-                                {t('home.hero.register')}
-                            </Link>
-                        </div>
-
-                        {/* Trust badges */}
-                        <div className={`mt-12 flex flex-wrap items-center justify-center gap-6 text-sm ${
-                            isMatrix ? 'text-matrix-green/60' : 'text-white/70'
-                        }`}>
-                            {[t('home.trust.free'), t('home.trust.cert'), t('home.trust.support')].map((text, i) => (
-                                <div key={i} className="flex items-center">
-                                    <svg className={`w-5 h-5 mr-2 ${isMatrix ? 'text-matrix-green' : 'text-cyan-300'}`} fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                                <Link to="/courses" className="btn-matrix group">
+                                    {t('home.hero.start')}
+                                    <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                     </svg>
-                                    {text}
-                                </div>
-                            ))}
+                                </Link>
+                                <Link to="/register" className="btn-matrix group">
+                                    {t('home.hero.register')}
+                                </Link>
+                            </div>
+
+                            {/* Trust badges */}
+                            <div className={`mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-sm ${
+                                isMatrix ? 'text-matrix-green/60' : 'text-white/70'
+                            }`}>
+                                {[t('home.trust.free'), t('home.trust.cert'), t('home.trust.support')].map((text, i) => (
+                                    <div key={i} className="flex items-center">
+                                        <svg className={`w-5 h-5 mr-2 ${isMatrix ? 'text-matrix-green' : 'text-cyan-300'}`} fill="currentColor" viewBox="0 0 20 20">
+                                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                        </svg>
+                                        {text}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Right: Code animation */}
+                        <div className="hidden lg:flex justify-center">
+                            <CodeTypingAnimation className="animate-matrix-fade-in" style={{ animationDelay: '0.3s' }} />
                         </div>
                     </div>
                 </div>

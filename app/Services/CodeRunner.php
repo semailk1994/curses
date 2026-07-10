@@ -11,12 +11,68 @@ class CodeRunner
 
     public function run(string $language, string $code, array $testCases): array
     {
+        // For languages that can't be executed directly, use string-based checking
+        if (in_array($language, ['html', 'css', 'jsx', 'sql', 'bash', 'xml', 'json', 'yaml', 'markdown', 'text'])) {
+            return $this->runCheckOnly($code, $testCases);
+        }
+
         return match ($language) {
             'php' => $this->runPhp($code, $testCases),
             'javascript', 'js', 'node' => $this->runJs($code, $testCases),
             'python', 'python3' => $this->runPython($code, $testCases),
             default => throw new RuntimeException("Unsupported language: {$language}"),
         };
+    }
+
+    /**
+     * Run string-based checks for languages that can't be executed
+     * (html, css, sql, bash, jsx, etc.)
+     */
+    private function runCheckOnly(string $code, array $testCases): array
+    {
+        $results = [];
+        $allPassed = true;
+
+        foreach ($testCases as $index => $test) {
+            $function = $test['function'] ?? 'check';
+            $args = $test['args'] ?? [];
+            $expected = $test['expected'] ?? false;
+            $passed = false;
+
+            if ($function === 'check') {
+                // Check if the code contains the expected string
+                $searchString = $args[0] ?? '';
+                $found = $searchString !== '' && stripos($code, $searchString) !== false;
+                $passed = $found === (bool)$expected;
+
+                $error = null;
+                if (!$passed) {
+                    $error = $found
+                        ? "Code contains unexpected pattern: {$searchString}"
+                        : "Code does not contain expected pattern: {$searchString}";
+                }
+
+                $results[] = [
+                    'test' => $test['name'] ?? 'Test ' . ($index + 1),
+                    'passed' => $passed,
+                    'expected' => $expected,
+                    'actual' => $passed ? $expected : null,
+                    'error' => $error,
+                ];
+            } else {
+                $results[] = [
+                    'test' => $test['name'] ?? 'Test ' . ($index + 1),
+                    'passed' => false,
+                    'expected' => $expected,
+                    'actual' => null,
+                    'error' => "Unknown check function: {$function}",
+                ];
+            }
+
+            if (!$passed) $allPassed = false;
+        }
+
+        return ['passed' => $allPassed, 'tests' => $results];
     }
 
     private function runPhp(string $code, array $testCases): array

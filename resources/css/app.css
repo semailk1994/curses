@@ -1041,61 +1041,192 @@ html.theme-dark select option { background-color: var(--bg-primary); color: var(
     color: var(--text-muted);
 }
 
-/* Table styles */
+/* ============================================
+   TABLE STYLES - Beautiful & Responsive
+   ============================================ */
+
 .lesson-content table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
     overflow: hidden;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
 }
 
 .lesson-content-matrix table {
     border: 1px solid rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.05);
 }
 
 .lesson-content-calm table {
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
 }
 
-.lesson-content th,
-.lesson-content td {
-    padding: 0.75rem 1rem;
+.lesson-content-matrix table thead {
+    background: linear-gradient(135deg, rgba(0, 255, 65, 0.12) 0%, rgba(0, 255, 65, 0.04) 100%);
+}
+
+.lesson-content th {
+    padding: 0.85rem 1rem;
     text-align: left;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
 .lesson-content-matrix th {
-    background: rgba(0, 255, 65, 0.08);
     color: #00ff41;
-    font-weight: 700;
-    font-size: 0.8125rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
     border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+    background: linear-gradient(180deg, rgba(0, 255, 65, 0.1) 0%, rgba(0, 255, 65, 0.03) 100%);
 }
 
 .lesson-content-calm th {
-    background: var(--bg-tertiary);
     color: var(--text-primary);
-    font-weight: 600;
-    font-size: 0.8125rem;
     border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(180deg, var(--bg-tertiary) 0%, rgba(0,0,0,0.02) 100%);
+}
+
+.lesson-content td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    transition: background-color 0.2s ease;
 }
 
 .lesson-content-matrix td {
     border-bottom: 1px solid rgba(0, 255, 65, 0.08);
+    color: rgba(0, 255, 65, 0.8);
+}
+
+.lesson-content-calm td {
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
 }
 
 .lesson-content tr:last-child td {
     border-bottom: none;
 }
 
-.lesson-content-matrix tr:hover td {
-    background: rgba(0, 255, 65, 0.03);
+/* 🌟 Alternating rows */
+.lesson-content-matrix tbody tr:nth-child(even) {
+    background: rgba(0, 255, 65, 0.02);
 }
 
-.lesson-content-calm tr:hover td {
+.lesson-content-calm tbody tr:nth-child(even) {
+    background: rgba(0, 0, 0, 0.015);
+}
+
+/* 🌟 Hover effects */
+.lesson-content-matrix tbody tr:nth-child(even):hover,
+.lesson-content-matrix tbody tr:nth-child(odd):hover {
+    background: rgba(0, 255, 65, 0.06);
+    transition: background 0.2s ease;
+}
+
+.lesson-content-matrix tbody tr:hover td {
+    color: #00ff41;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+}
+
+.lesson-content-calm tbody tr:nth-child(even):hover,
+.lesson-content-calm tbody tr:nth-child(odd):hover {
     background: var(--bg-tertiary);
+    transition: background 0.2s ease;
+}
+
+.lesson-content-calm tbody tr:hover td {
+    color: var(--text-primary);
+}
+
+/* 🌟 First column emphasis */
+.lesson-content tbody td:first-child {
+    font-weight: 600;
+}
+
+.lesson-content-matrix tbody td:first-child {
+    color: rgba(0, 255, 65, 0.95);
+}
+
+.lesson-content-calm tbody td:first-child {
+    color: var(--text-primary);
+}
+
+/* 🌟 Responsive tables */
+.lesson-content .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.lesson-content .overflow-x-auto::-webkit-scrollbar {
+    height: 6px;
+}
+
+.lesson-content .overflow-x-auto::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.lesson-content-matrix .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 65, 0.3);
+    border-radius: 3px;
+}
+
+.lesson-content-calm .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+/* 🌟 Matrix theme: neon glow on first/last cells */
+.lesson-content-matrix table th:first-child,
+.lesson-content-matrix table td:first-child {
+    padding-left: 1.25rem;
+}
+
+.lesson-content-matrix table th:last-child,
+.lesson-content-matrix table td:last-child {
+    padding-right: 1.25rem;
+}
+
+.lesson-content-matrix table thead th:first-child {
+    border-top-left-radius: 0;
+}
+
+.lesson-content-matrix table thead th:last-child {
+    border-top-right-radius: 0;
+}
+
+.lesson-content-calm table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.lesson-content-calm table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* 🌟 Compact table variant for comparison tables */
+.lesson-content table.compact th,
+.lesson-content table.compact td {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.8rem;
+}
+
+/* 🌟 Table caption */
+.lesson-content table caption {
+    caption-side: bottom;
+    padding: 0.75rem 0 0;
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+.lesson-content-matrix table caption {
+    color: rgba(0, 255, 65, 0.4);
+}
+
+.lesson-content-calm table caption {
+    color: var(--text-muted);
 }
 
 /* Callout blocks */
@@ -1176,4 +1307,153 @@ html.theme-dark select option { background-color: var(--bg-primary); color: var(
 
 .iso-item.iso-hidden {
     display: none;
+}
+
+/* ============================================
+   CODE TYPING ANIMATION
+   ============================================ */
+
+.code-typing-container {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 0;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+.code-typing-header {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid;
+}
+
+.code-header-matrix {
+    background: rgba(0, 20, 0, 0.9);
+    border-color: rgba(0, 255, 65, 0.2);
+}
+
+.code-header-calm {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.code-typing-body {
+    max-height: 360px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    padding: 0.75rem 0;
+}
+
+.code-typing-body::-webkit-scrollbar { width: 4px; }
+.code-typing-body::-webkit-scrollbar-track { background: transparent; }
+.code-typing-body::-webkit-scrollbar-thumb { border-radius: 2px; }
+
+.code-body-matrix {
+    background: rgba(0, 10, 0, 0.85);
+}
+.code-body-matrix::-webkit-scrollbar-thumb { background: rgba(0, 255, 65, 0.3); }
+
+.code-body-calm {
+    background: #0f172a;
+}
+.code-body-calm::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); }
+
+.code-typing-line {
+    display: flex;
+    align-items: flex-start;
+    padding: 0 1rem 0 0;
+    min-height: 1.65em;
+    transition: background-color 0.2s ease;
+}
+
+.line-active {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.line-matrix.line-active {
+    background: rgba(0, 255, 65, 0.06);
+}
+
+.line-calm.line-active {
+    background: rgba(99, 102, 241, 0.06);
+}
+
+.line-num {
+    display: inline-block;
+    width: 3rem;
+    min-width: 3rem;
+    text-align: right;
+    padding-right: 1rem;
+    user-select: none;
+    font-size: 0.7rem;
+}
+
+.line-num-matrix {
+    color: rgba(0, 255, 65, 0.25);
+}
+
+.line-num-calm {
+    color: rgba(148, 163, 184, 0.35);
+}
+
+.line-active .line-num-matrix { color: rgba(0, 255, 65, 0.5); }
+.line-active .line-num-calm { color: rgba(148, 163, 184, 0.6); }
+
+.line-content {
+    flex: 1;
+    white-space: pre;
+    min-width: 0;
+}
+
+/* Syntax highlighting tokens — Matrix */
+.code-body-matrix .tok-kw { color: #ff0080; font-weight: 600; }
+.code-body-matrix .tok-str { color: #ffaa00; }
+.code-body-matrix .tok-cmt { color: rgba(0, 255, 65, 0.35); font-style: italic; }
+.code-body-matrix .tok-fn { color: #39ff14; }
+.code-body-matrix .tok-num { color: #00f0ff; }
+.code-body-matrix .tok-op { color: #ff0080; }
+.code-body-matrix .tok-ty { color: #00f0ff; }
+.code-body-matrix .tok-pr { color: #ffaa00; }
+
+/* Syntax highlighting tokens — Calm / Dark */
+.code-body-calm .tok-kw { color: #c084fc; font-weight: 600; }
+.code-body-calm .tok-str { color: #86efac; }
+.code-body-calm .tok-cmt { color: #64748b; font-style: italic; }
+.code-body-calm .tok-fn { color: #67e8f9; }
+.code-body-calm .tok-num { color: #fbbf24; }
+.code-body-calm .tok-op { color: #f472b6; }
+.code-body-calm .tok-ty { color: #67e8f9; }
+.code-body-calm .tok-pr { color: #fb923c; }
+
+/* Typing cursor */
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    border-radius: 1px;
+}
+
+.cursor-matrix {
+    background: #00ff41;
+    box-shadow: 0 0 6px #00ff41, 0 0 12px rgba(0, 255, 65, 0.4);
+}
+
+.cursor-calm {
+    background: #818cf8;
+    box-shadow: 0 0 6px rgba(129, 140, 248, 0.5), 0 0 12px rgba(129, 140, 248, 0.25);
+}
+
+.cursor-on { opacity: 1; }
+.cursor-off { opacity: 0; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .typing-cursor { animation: none !important; }
 }

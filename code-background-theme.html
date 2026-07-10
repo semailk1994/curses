@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Theme — Dark & Light</title>
+  <style>
+    /* ─── TOKEN SYSTEM ─── */
+    :root {
+      --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+      --font-display: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+      --line-height: 1.7;
+      --transition-speed: 0.4s;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0a0e17;
+      --bg-secondary: #111827;
+      --bg-code-bg: rgba(17, 24, 39, 0.6);
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-dim: rgba(148, 163, 184, 0.35);
+      --code-keyword: #c084fc;
+      --code-string: #86efac;
+      --code-comment: #475569;
+      --code-func: #67e8f9;
+      --code-number: #fbbf24;
+      --code-operator: #f472b6;
+      --code-type: #facc15;
+      --code-param: #fb923c;
+      --code-line-num: #334155;
+      --code-line-active: #1e293b;
+      --cursor-color: #22d3ee;
+      --cursor-glow: rgba(34, 211, 238, 0.4);
+      --scrollbar-track: #111827;
+      --scrollbar-thumb: #1e293b;
+      --selection-bg: rgba(34, 211, 238, 0.15);
+      --overlay-gradient: linear-gradient(180deg, #0a0e17 0%, transparent 15%, transparent 85%, #0a0e17 100%);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-code-bg: rgba(241, 245, 249, 0.5);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-dim: rgba(100, 116, 139, 0.25);
+      --code-keyword: #7c3aed;
+      --code-string: #059669;
+      --code-comment: #94a3b8;
+      --code-func: #0891b2;
+      --code-number: #d97706;
+      --code-operator: #db2777;
+      --code-type: #ca8a04;
+      --code-param: #ea580c;
+      --code-line-num: #cbd5e1;
+      --code-line-active: #e2e8f0;
+      --cursor-color: #0891b2;
+      --cursor-glow: rgba(8, 145, 178, 0.3);
+      --scrollbar-track: #f1f5f9;
+      --scrollbar-thumb: #cbd5e1;
+      --selection-bg: rgba(8, 145, 178, 0.12);
+      --overlay-gradient: linear-gradient(180deg, #f8fafc 0%, transparent 15%, transparent 85%, #f8fafc 100%);
+    }
+
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: var(--font-mono);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow: hidden;
+      transition: background var(--transition-speed), color var(--transition-speed);
+    }
+
+    ::selection {
+      background: var(--selection-bg);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+
+    /* ─── THEME TOGGLE ─── */
+    .theme-toggle {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 100;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--text-dim);
+      background: var(--bg-code-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--cursor-color);
+      box-shadow: 0 0 20px var(--cursor-glow);
+      transform: scale(1.05);
+    }
+
+    .theme-toggle .icon-sun,
+    .theme-toggle .icon-moon {
+      transition: opacity 0.3s, transform 0.3s;
+      position: absolute;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(0deg); }
+    [data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg); }
+    [data-theme="light"] .theme-toggle .icon-sun { opacity: 0; transform: rotate(90deg); }
+    [data-theme="light"] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg); }
+
+    /* ─── CODE BACKGROUND ─── */
+    .code-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .code-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--overlay-gradient);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .code-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .code-layer.active {
+      opacity: 1;
+    }
+
+    .code-line {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: var(--line-height);
+      white-space: pre;
+      padding: 0 24px 0 0;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      min-height: 24.8px;
+      transition: color 0.6s ease;
+    }
+
+    .code-line.typing {
+      color: var(--text-secondary);
+    }
+
+    .code-line.active {
+      background: var(--code-line-active);
+      color: var(--text-primary);
+    }
+
+    .line-number {
+      display: inline-block;
+      width: 48px;
+      min-width: 48px;
+      text-align: right;
+      padding-right: 16px;
+      color: var(--code-line-num);
+      user-select: none;
+      font-size: 13px;
+      transition: color 0.6s ease;
+    }
+
+    .code-line.active .line-number {
+      color: var(--text-secondary);
+    }
+
+    .line-content {
+      flex: 1;
+      position: relative;
+    }
+
+    .line-content .typed-text {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .code-line.typing .typed-text,
+    .code-line.active .typed-text {
+      opacity: 1;
+    }
+
+    /* ─── CURSOR ─── */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 18px;
+      background: var(--cursor-color);
+      margin-left: 1px;
+      vertical-align: middle;
+      box-shadow: 0 0 8px var(--cursor-glow), 0 0 16px var(--cursor-glow);
+      animation: cursorBlink 1s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* ─── SYNTAX HIGHLIGHTING ─── */
+    .kw { color: var(--code-keyword); font-weight: 600; }
+    .str { color: var(--code-string); }
+    .cmt { color: var(--code-comment); font-style: italic; }
+    .fn { color: var(--code-func); }
+    .num { color: var(--code-number); }
+    .op { color: var(--code-operator); }
+    .ty { color: var(--code-type); }
+    .pr { color: var(--code-param); }
+
+    /* ─── CENTER CONTENT ─── */
+    .center-content {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .center-content > * {
+      pointer-events: auto;
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    .subtitle {
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--text-dim);
+      background: var(--bg-code-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--code-string);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* ─── REDUCED MOTION ─── */
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; opacity: 0.7; }
+      .badge .dot { animation: none; }
+      .title, .subtitle, .badge { animation: none; opacity: 1; transform: none; }
+      .code-layer { transition: none; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .code-line { font-size: 12px; }
+      .line-number { width: 36px; min-width: 36px; padding-right: 10px; font-size: 11px; }
+      .theme-toggle { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- THEME TOGGLE -->
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span class="icon-sun">&#9728;</span>
+    <span class="icon-moon">&#9790;</span>
+  </button>
+
+  <!-- CODE BACKGROUND LAYERS -->
+  <div class="code-bg">
+    <div class="code-overlay"></div>
+    <div class="code-layer active" id="layer-1"></div>
+    <div class="code-layer" id="layer-2"></div>
+  </div>
+
+  <!-- CENTER CONTENT -->
+  <div class="center-content">
+    <div class="title">Code in Motion</div>
+    <div class="subtitle">watch the code write itself</div>
+    <div class="badge">
+      <span class="dot"></span>
+      <span>live coding session</span>
+    </div>
+  </div>
+
+  <script>
+    // ─── THEME ───
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    }
+
+    // ─── CODE FRAGMENTS ───
+    const codeSnippets = [
+      // React component
+      `import { useState, useEffect } from 'react';`,
+      `import { motion, AnimatePresence } from 'framer-motion';`,
+      ``,
+      `interface User {`,
+      `  id: string;`,
+      `  name: string;`,
+      `  role: 'admin' | 'user' | 'guest';`,
+      `}`,
+      ``,
+      `export function Dashboard() {`,
+      `  const [users, setUsers] = useState<User[]>([]);`,
+      `  const [loading, setLoading] = useState(true);`,
+      `  const [filter, setFilter] = useState<string>('all');`,
+      ``,
+      `  useEffect(() => {`,
+      `    async function fetchUsers() {`,
+      `      try {`,
+      `        const res = await fetch('/api/users');`,
+      `        const data = await res.json();`,
+      `        setUsers(data);`,
+      `      } catch (err) {`,
+      `        console.error('Failed to load:', err);`,
+      `      } finally {`,
+      `        setLoading(false);`,
+      `      }`,
+      `    }`,
+      `    fetchUsers();`,
+      `  }, []);`,
+      ``,
+      `  const filtered = users.filter(u =>`,
+      `    filter === 'all' || u.role === filter`,
+      `  );`,
+      ``,
+      `  return (`,
+      `    <div className="grid gap-4">`,
+      `      <header className="flex items-center gap-3">`,
+      `        <h1>Team Dashboard</h1>`,
+      `        <span className="badge">{filtered.length}</span>`,
+      `      </header>`,
+      `      {loading ? (`,
+      `        <Skeleton count={5} />`,
+      `      ) : (`,
+      `        <AnimatePresence>`,
+      `          {filtered.map(user => (`,
+      `            <motion.div`,
+      `              key={user.id}`,
+      `              initial={{ opacity: 0, y: 8 }}`,
+      `              animate={{ opacity: 1, y: 0 }}`,
+      `              exit={{ opacity: 0, scale: 0.95 }}`,
+      `              transition={{ duration: 0.25 }}`,
+      `            >`,
+      `              <UserCard user={user} />`,
+      `            </motion.div>`,
+      `          ))}`,
+      `        </AnimatePresence>`,
+      `      )}`,
+      `    </div>`,
+      `  );`,
+      `}`,
+      ``,
+      `// Custom hook for real-time updates`,
+      `function useRealtime(channel: string) {`,
+      `  const [event, setEvent] = useState(null);`,
+      ``,
+      `  useEffect(() => {`,
+      `    const ws = new WebSocket(`,
+      `      \`wss://api.example.com/\${channel}\``,
+      `    );`,
+      ``,
+      `    ws.onmessage = (msg) => {`,
+      `      setEvent(JSON.parse(msg.data));`,
+      `    };`,
+      ``,
+      `    return () => ws.close();`,
+      `  }, [channel]);`,
+      ``,
+      `  return event;`,
+      `}`,
+    ];
+
+    const pythonSnippets = [
+      `from dataclasses import dataclass, field`,
+      `from typing import Optional, List, AsyncIterator`,
+      `import asyncio`,
+      ``,
+      `@dataclass`,
+      `class Task:`,
+      `    id: str`,
+      `    title: str`,
+      `    priority: int = 0`,
+      `    completed: bool = False`,
+      `    tags: List[str] = field(default_factory=list)`,
+      ``,
+      `@dataclass`,
+      `class TaskBoard:`,
+      `    name: str`,
+      `    tasks: List[Task] = field(default_factory=list)`,
+      ``,
+      `    def add_task(self, task: Task) -> None:`,
+      `        self.tasks.append(task)`,
+      `        self.tasks.sort(key=lambda t: -t.priority)`,
+      ``,
+      `    def complete(self, task_id: str) -> Optional[Task]:`,
+      `        for task in self.tasks:`,
+      `            if task.id == task_id:`,
+      `                task.completed = True`,
+      `                return task`,
+      `        return None`,
+      ``,
+      `    async def process_queue(self) -> AsyncIterator[Task]:`,
+      `        pending = [t for t in self.tasks if not t.completed]`,
+      `        for task in sorted(pending, key=lambda t: -t.priority):`,
+      `            await asyncio.sleep(0.1)  # simulate work`,
+      `            yield task`,
+      ``,
+      `async def main() -> None:`,
+      `    board = TaskBoard(name="Sprint 42")`,
+      `    board.add_task(Task("T-101", "Fix auth bug", priority=10))`,
+      `    board.add_task(Task("T-102", "Add dark mode", priority=7))`,
+      `    board.add_task(Task("T-103", "Write tests", priority=5))`,
+      ``,
+      `    async for task in board.process_queue():`,
+      `        print(f"Processing: {task.title}")`,
+      `        board.complete(task.id)`,
+      ``,
+      `if __name__ == "__main__":`,
+      `    asyncio.run(main())`,
+    ];
+
+    const rustSnippets = [
+      `use std::collections::HashMap;`,
+      `use std::sync::{Arc, Mutex};`,
+      ``,
+      `#[derive(Debug, Clone)]`,
+      `struct Cache<V: Clone> {`,
+      `    store: Arc<Mutex<HashMap<String, V>>>`,
+      `}`,
+      ``,
+      `impl<V: Clone> Cache<V> {`,
+      `    fn new() -> Self {`,
+      `        Self {`,
+      `            store: Arc::new(Mutex::new(HashMap::new())),`,
+      `        }`,
+      `    }`,
+      ``,
+      `    fn get(&self, key: &str) -> Option<V> {`,
+      `        let store = self.store.lock().unwrap();`,
+      `        store.get(key).cloned()`,
+      `    }`,
+      ``,
+      `    fn insert(&self, key: String, value: V) {`,
+      `        let mut store = self.store.lock().unwrap();`,
+      `        store.insert(key, value);`,
+      `    }`,
+      ``,
+      `    fn get_or_insert_with<F>(`,
+      `        &self,`,
+      `        key: String,`,
+      `        f: F`,
+      `    ) -> V`,
+      `    where`,
+      `        F: FnOnce() -> V,`,
+      `    {`,
+      `        let mut store = self.store.lock().unwrap();`,
+      `        store.entry(key).or_insert_with(f).clone()`,
+      `    }`,
+      `}`,
+      ``,
+      `fn main() {`,
+      `    let cache: Cache<String> = Cache::new();`,
+      `    cache.insert("key".into(), "value".into());`,
+      `    assert_eq!(cache.get("key"), Some("value".into()));`,
+      `}`,
+    ];
+
+    const allSnippets = [codeSnippets, pythonSnippets, rustSnippets];
+
+    // ─── TOKENIZER ───
+    function tokenize(line) {
+      if (!line) return '';
+      // Escape HTML first
+      let escaped = line
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      // Apply syntax highlighting
+      escaped = escaped
+        // Strings (double and single quotes, template literals)
+        .replace(/(&#39;[^&#39;]*&#39;|&quot;[^&quot;]*&quot;|`[^`]*`|'[^']*'|"[^"]*")/g, '<span class="str">$1</span>')
+        // Comments
+        .replace(/(\/\/.*$|#.*$)/gm, '<span class="cmt">$1</span>')
+        // Keywords
+        .replace(/\b(import|from|export|default|function|const|let|var|return|if|else|for|while|do|switch|case|break|continue|try|catch|finally|throw|new|delete|typeof|instanceof|in|of|async|await|yield|class|extends|super|this|static|get|set|interface|type|enum|implements|public|private|protected|readonly|abstract|as|is|keyof|declare|module|namespace|require|def|with|match|fn|mut|use|mod|pub|struct|impl|trait|self|move|ref|where|async|await|loop|true|false|null|undefined|None|True|False|print|raise|lambda|pass|nonlocal|global|assert|del|except|finally|try|elif|and|or|not|is|in|async|await|for|while|if|elif|else|return|break|continue|class|def|yield|from|import)\b/g, '<span class="kw">$1</span>')
+        // Types
+        .replace(/\b(string|number|boolean|void|any|null|undefined|never|unknown|Promise|Array|Map|Set|Option|Result|Vec|String|Box|Rc|Arc|Mutex|HashMap|List|Dict|Optional|AsyncIterator|DataClass)\b/g, '<span class="ty">$1</span>')
+        // Numbers
+        .replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>')
+        // Operators
+        .replace(/(===|!==|==|!=|&lt;=|&gt;=|=&gt;|=&amp;&amp;|\|\||\.\.\.|\?\?|\?\.|::|-&gt;)/g, '<span class="op">$1</span>')
+        // Decorators / decorators
+        .replace(/(@\w+)/g, '<span class="op">$1</span>');
+
+      return escaped;
+    }
+
+    // ─── CODE WRITER ENGINE ───
+    class CodeWriter {
+      constructor(layerId, snippets) {
+        this.layer = document.getElementById(layerId);
+        this.snippets = snippets;
+        this.lines = [];
+        this.currentSnippet = 0;
+        this.currentLine = 0;
+        this.currentChar = 0;
+        this.activeLineEl = null;
+        this.cursorEl = null;
+        this.isDeleting = false;
+        this.deleteTarget = 0;
+        this.linesVisible = 0;
+        this.maxLines = 24;
+        this.paused = false;
+        this.init();
+      }
+
+      init() {
+        // Pre-create line elements
+        for (let i = 0; i < this.maxLines; i++) {
+          const lineEl = document.createElement('div');
+          lineEl.className = 'code-line';
+          lineEl.innerHTML = `<span class="line-number">${i + 1}</span><span class="line-content"><span class="typed-text"></span></span>`;
+          this.layer.appendChild(lineEl);
+          this.lines.push({
+            el: lineEl,
+            contentEl: lineEl.querySelector('.typed-text'),
+            text: '',
+            rendered: false
+          });
+        }
+      }
+
+      async start() {
+        this.layer.classList.add('active');
+        await this.sleep(300);
+        this.typeLoop();
+      }
+
+      async typeLoop() {
+        const snippet = this.snippets[this.currentSnippet % this.snippets.length];
+
+        for (let i = 0; i < snippet.length && !this.paused; i++) {
+          const line = snippet[i];
+          this.currentLine = i;
+
+          // Get or create line element
+          const lineData = this.lines[this.linesVisible % this.maxLines];
+
+          // Show cursor on current line
+          this.showCursor(lineData);
+
+          // Simulate typing with occasional pauses and corrections
+          await this.typeLine(lineData, line);
+
+          // Small pause between lines
+          await this.sleep(this.randomBetween(40, 120));
+
+          this.linesVisible++;
+
+          // Add some natural variation
+          if (Math.random() < 0.08) {
+            await this.sleep(this.randomBetween(200, 600)); // thinking pause
+          }
+        }
+
+        // Pause after completing a snippet
+        await this.sleep(this.randomBetween(1500, 3000));
+
+        // Simulate deleting some lines (like a developer rewriting)
+        if (Math.random() < 0.4) {
+          await this.deleteLines(this.randomBetween(3, 8));
+        }
+
+        // Move to next snippet
+        this.currentSnippet++;
+        await this.sleep(this.randomBetween(500, 1200));
+        this.typeLoop();
+      }
+
+      async typeLine(lineData, text) {
+        lineData.el.classList.add('typing');
+        lineData.el.classList.add('active');
+
+        // Remove active from previous
+        this.lines.forEach(l => {
+          if (l !== lineData) l.el.classList.remove('active');
+        });
+
+        // Type character by character with variable speed
+        let displayed = '';
+        for (let c = 0; c < text.length; c++) {
+          if (this.paused) return;
+
+          // Occasional "mistake" then backspace
+          if (Math.random() < 0.03 && c > 0 && c < text.length - 2) {
+            const wrongChar = this.getRandomChar();
+            displayed += wrongChar;
+            lineData.contentEl.innerHTML = tokenize(displayed) + '<span class="cursor"></span>';
+            await this.sleep(this.randomBetween(80, 200));
+
+            // Backspace the mistake
+            displayed = displayed.slice(0, -1);
+            lineData.contentEl.innerHTML = tokenize(displayed) + '<span class="cursor"></span>';
+            await this.sleep(this.randomBetween(60, 120));
+          }
+
+          displayed += text[c];
+          lineData.contentEl.innerHTML = tokenize(displayed) + '<span class="cursor"></span>';
+
+          // Variable typing speed
+          let delay;
+          if (text[c] === ' ') delay = this.randomBetween(20, 50);
+          else if (text[c] === '(' || text[c] === ')' || text[c] === '{' || text[c] === '}' || text[c] === ';' || text[c] === ',') delay = this.randomBetween(30, 70);
+          else delay = this.randomBetween(35, 85);
+
+          // Occasional longer pause for "thinking"
+          if (Math.random() < 0.05) delay += this.randomBetween(100, 400);
+
+          await this.sleep(delay);
+        }
+
+        // Finalize the line — remove cursor, set final content
+        lineData.contentEl.innerHTML = tokenize(text);
+        lineData.text = text;
+        lineData.rendered = true;
+        lineData.el.classList.remove('typing');
+      }
+
+      async deleteLines(count) {
+        for (let i = 0; i < count && this.linesVisible > 0; i++) {
+          const idx = (this.linesVisible - 1) % this.maxLines;
+          const lineData = this.lines[idx];
+
+          // Show deletion animation
+          lineData.el.classList.add('typing');
+          this.showCursor(lineData);
+
+          // Delete character by character (faster than typing)
+          let text = lineData.text;
+          for (let c = text.length; c >= 0; c--) {
+            if (this.paused) return;
+            text = text.slice(0, -1);
+            lineData.contentEl.innerHTML = tokenize(text) + '<span class="cursor"></span>';
+            await this.sleep(this.randomBetween(8, 25));
+          }
+
+          lineData.contentEl.innerHTML = '';
+          lineData.el.classList.remove('typing');
+          lineData.el.classList.remove('active');
+          lineData.text = '';
+          lineData.rendered = false;
+          this.linesVisible--;
+
+          await this.sleep(this.randomBetween(30, 80));
+        }
+      }
+
+      showCursor(lineData) {
+        // Remove old cursors
+        this.layer.querySelectorAll('.cursor').forEach(c => c.remove());
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        lineData.contentEl.appendChild(cursor);
+      }
+
+      getRandomChar() {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        return chars[Math.floor(Math.random() * chars.length)];
+      }
+
+      randomBetween(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
+      stop() {
+        this.paused = true;
+      }
+    }
+
+    // ─── INIT ───
+    document.addEventListener('DOMContentLoaded', () => {
+      // Start two layers with offset for depth
+      const writer1 = new CodeWriter('layer-1', allSnippets[Math.floor(Math.random() * allSnippets.length)]);
+      const writer2 = new CodeWriter('layer-2', allSnippets[Math.floor(Math.random() * allSnippets.length)]);
+
+      // Add subtle opacity to second layer for depth
+      document.getElementById('layer-2').style.opacity = '0';
+
+      writer1.start();
+
+      // Layer 2 starts slightly delayed and is dimmer
+      setTimeout(() => {
+        document.getElementById('layer-2').style.opacity = '';
+        writer2.start();
+      }, 800);
+
+      // Handle reduced motion preference
+      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (mediaQuery.matches) {
+        writer1.stop();
+        writer2.stop();
+        // Show a few lines statically
+        const staticSnippet = allSnippets[0].slice(0, 8);
+        const layer = document.getElementById('layer-1');
+        staticSnippet.forEach((line, i) => {
+          const lineEl = layer.children[i];
+          if (lineEl) {
+            lineEl.classList.add('typing');
+            lineEl.classList.add('active');
+            lineEl.querySelector('.typed-text').innerHTML = tokenize(line);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

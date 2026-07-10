@@ -55,7 +55,7 @@ C_DATA,
             'VS Code или Visual Studio 2022',
             '.NET 8 SDK (бесплатно)',
             'Желание учиться каждый день',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'what_you_will_learn' => json_encode([
             'C# 12: records, pattern matching, primary constructors, collection expressions',
             'ООП: классы, наследование, интерфейсы, generics, extension methods',
@@ -68,14 +68,14 @@ C_DATA,
             'Тестирование: xUnit, Moq, FluentAssertions, Testcontainers',
             'Docker: контейнеризация .NET приложений',
             'CI/CD: GitHub Actions для .NET, деплой в Azure/Docker',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'target_audience' => json_encode([
             'Начинающие разработчики, желающие изучить C# с нуля',
             'Java/JavaScript разработчики для перехода в .NET',
             'Junior .NET разработчики для систематизации знаний',
             'Unity-разработчики для изучения backend на C#',
             'Все, кто хочет создавать enterprise-приложения',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'technologies' => ['csharp', 'mysql', 'docker', 'git'],
     ],
 
@@ -178,6 +178,15 @@ Console.WriteLine($"Возраст: {age}, Цена: {price:C}, Активен: 
 - `dotnet new` создаёт проекты, `dotnet run` запускает
 - C# 12 — последняя стабильная версия
 - Top-level statements — минимальный код для Program.cs
+### 🏠 Домашнее задание
+
+1. **Установите .NET SDK** — скачайте .NET 8 SDK и проверьте: dotnet --version
+2. **Создайте проект** — выполните dotnet new console -n MyApp и dotnet run
+3. **Измените программу** — добавьте вывод вашего имени и текущего года
+4. **Top-level statements** — используйте var, интерполяцию строк $ и разные типы данных
+
+📤 **Формат сдачи**: Скриншот работы dotnet run с вашим кодом.
+
 C_DATA,
         ],
         [
@@ -291,6 +300,15 @@ if (decimal.TryParse(input, out decimal price)) {
 - `is` pattern matching — безопасное приведение
 - `TryParse` — безопасный разбор строк (без исключений)
 - `decimal` для денежных расчётов (не float/double!)
+### 🏠 Домашнее задание
+
+1. **Все типы** — объявите переменную каждого встроенного типа (int, long, float, double, decimal, bool, char)
+2. **Конвертация** — преобразуйте строку "123.45" в decimal, int и double, обработайте ошибки
+3. **Nullable** — используйте int? и продемонстрируйте работу с ?? и ?.
+4. **TryParse** — создайте цикл, который просит ввести число, пока пользователь не введёт корректное значение
+
+📤 **Формат сдачи**: Файл `Program.cs` со всеми примерами.
+
 C_DATA,
         ],
         [
@@ -432,6 +450,15 @@ if (int.TryParse(Console.ReadLine(), out int age)) {
 - `_` — discard (wildcard) в pattern matching
 - Тернарный оператор `?:` для коротких условий
 - `&&` и `||` — ленивые (short-circuit) вычисления
+### 🏠 Домашнее задание
+
+1. **Калькулятор** — напишите калькулятор с базовыми операциями и обработкой деления на ноль
+2. **Switch expression** — перепишите if/else для оценок на switch expression (C# 8+)
+3. **Тернарный оператор** — используйте ?: для проверки чётности числа
+4. **Pattern matching** — используйте switch с pattern matching для определения квадранта точки
+
+📤 **Формат сдачи**: Файл `Program.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -578,6 +605,15 @@ var dict = numbers.ToDictionary(n => n, n => n * n);
 - `do-while` — гарантированно хотя бы одна итерация
 - `break` — выход, `continue` — пропуск итерации
 - LINQ заменяет 80% циклов (Where, Select, Sum)
+### 🏠 Домашнее задание
+
+1. **Таблица умножения** — выведите таблицу умножения 10x10 вложенными циклами
+2. **Угадай число** — создайте игру "угадай число" с do-while
+3. **foreach** — создайте список имён и выведите приветствие для каждого
+4. **LINQ** — используйте Where и Select вместо циклов для фильтрации и преобразования
+
+📤 **Формат сдачи**: Файл `Program.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -720,6 +756,15 @@ slice[0] = 99;  // меняет исходный массив!
 - `List<T>`, `Dictionary<K,V>`, `HashSet<T>` — основные коллекции
 - `Queue<T>` (FIFO) и `Stack<T>` (LIFO)
 - `Span<T>` для zero-allocation мемори
+### 🏠 Домашнее задание
+
+1. **Массивы** — создайте массив чисел, найдите min, max, sum, average
+2. **List<T>** — создайте список, добавьте 5 элементов, удалите 2, отсортируйте
+3. **Dictionary** — создайте телефонную книгу (имя → номер) с поиском по имени
+4. **StringBuilder** — сравните производительность StringBuilder и обычной конкатенации строк
+
+📤 **Формат сдачи**: Файл `Program.cs` со всеми коллекциями.
+
 C_DATA,
         ],
         [
@@ -810,6 +855,15 @@ int Fibonacci(int n) {
 - `out` — возврат дополнительного значения
 - `in` — только чтение (без копирования)
 - Local functions для инкапсуляции внутри метода
+### 🏠 Домашнее задание
+
+1. **Методы** — создайте методы для базовых математических операций
+2. **ref/out** — используйте out для возврата нескольких значений (TryDivide)
+3. **params** — создайте метод, принимающий любое количество чисел
+4. **Локальные функции** — реализуйте рекурсивный факториал через локальную функцию
+
+📤 **Формат сдачи**: Файл `Program.cs` с кодом.
+
 C_DATA,
         ],
 
@@ -835,7 +889,7 @@ C_DATA,
                     ['question' => 'Какой метод создаёт проект .NET?', 'type' => 'single', 'options' => ['dotnet create', 'dotnet new', 'dotnet init', 'dotnet start'], 'correct_answer' => 1, 'explanation' => 'dotnet new console/webapi создаёт проект.', 'xp' => 5],
                     ['question' => 'Что делает оператор is?', 'type' => 'single', 'options' => ['Присваивает', 'Проверяет тип с pattern matching', 'Сравнивает ссылки', 'Приводит тип'], 'correct_answer' => 1, 'explanation' => 'is — pattern matching: if (obj is string s) { }', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 2: ООП В C# (6 lessons + quiz) =====================
@@ -928,6 +982,15 @@ public class Configuration
 - Comouted properties (`=>`) — без backing field
 - Constructor chaining — `this()`
 - Static factory — `FromFile()`, `CreateDefault()`
+### 🏠 Домашнее задание
+
+1. **Класс Car** — создайте класс с полями Brand, Model, Year, Price
+2. **Primary constructor** (C# 12) — используйте primary constructor для класса
+3. **init** — используйте init-only сеттеры для обязательных полей
+4. **Статический метод** — добавьте статический метод CreateDefault()
+
+📤 **Формат сдачи**: Файл `Car.cs` с кодом класса.
+
 C_DATA,
         ],
         [
@@ -1019,6 +1082,15 @@ public sealed class FinalClass { }
 - `sealed` — запрет наследования/переопределения
 - Полиморфизм — работа с производными через базовый тип
 - `base.Method()` — вызов базовой реализации
+### 🏠 Домашнее задание
+
+1. **Иерархия** — создайте абстрактный класс Employee и наследников Manager, Developer, Intern
+2. **Виртуальные методы** — добавьте виртуальный метод CalculateSalary() с переопределением
+3. **Полиморфизм** — создайте массив Employee и вызовите CalculateSalary() для каждого
+4. **sealed** — создайте sealed класс FinalClass и попробуйте наследовать (должна быть ошибка)
+
+📤 **Формат сдачи**: Файл с иерархией классов.
+
 C_DATA,
         ],
         [
@@ -1116,6 +1188,15 @@ public class Document : ISerializable, IValidatable
 - Default interface methods — реализация по умолчанию (C# 8+)
 - Класс может реализовать много интерфейсов
 - Интерфейсы — основа DI и тестирования
+### 🏠 Домашнее задание
+
+1. **IRepository<T>** — создайте интерфейс IRepository<T> и реализуйте его
+2. **Множественное наследование** — реализуйте два интерфейса в одном классе
+3. **Default methods** — добавьте метод по умолчанию в интерфейс
+4. **Generic constraints** — добавьте ограничение where T : class, new()
+
+📤 **Формат сдачи**: Файл с интерфейсами и реализацией.
+
 C_DATA,
         ],
         [
@@ -1217,6 +1298,15 @@ string address = customer.ShippingAddress?.City ?? "Unknown";  // OK
 - `readonly record struct` — максимальная производительность
 - Nullable reference types — защита от NullReferenceException
 - `required` — обязательные свойства при инициализации
+### 🏠 Домашнее задание
+
+1. **Record Person** — создайте record Person с именем, возрастом и email
+2. **with** — создайте копию с изменённым возрастом через with
+3. **Деструктуризация** — разложите record на отдельные переменные
+4. **Record struct** — создайте readonly record struct Point
+
+📤 **Формат сдачи**: Файл `Records.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -1311,6 +1401,15 @@ public interface IWriteOnlyRepository<in T> { void Add(T item); }
 - Contravariance `in` — только параметры
 - Generic методы — `TResult? FindMax<T>(IEnumerable<T>)`
 - Result<T> — типичный паттерн в современном C#
+### 🏠 Домашнее задание
+
+1. **Result<T>** — создайте generic-класс Result<T> с Success и Failure
+2. **Generic метод** — создайте метод, принимающий IEnumerable<T> и возвращающий T?
+3. **Ограничения** — добавьте where T : IComparable<T> для поиска максимума
+4. **Covariance** — продемонстрируйте IEnumerable<Dog> как IEnumerable<Animal>
+
+📤 **Формат сдачи**: Файл `Generics.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -1393,6 +1492,15 @@ public partial class Product
 - Partial classes — разделение класса на файлы
 - Partial methods — объявление + реализация в разных файлах
 - Extension должны быть в static class
+### 🏠 Домашнее задание
+
+1. **String extensions** — добавьте методы IsEmail(), IsPhone(), Truncate() для string
+2. **Enumerable extensions** — создайте Paginate<T>() для IEnumerable
+3. **Int extensions** — добавьте IsEven(), IsPrime() для int
+4. **Partial class** — разделите класс на два файла (поля и методы)
+
+📤 **Формат сдачи**: Файлы с extension-методами.
+
 C_DATA,
         ],
 
@@ -1416,7 +1524,7 @@ C_DATA,
                     ['question' => 'Где хранятся structs?', 'type' => 'single', 'options' => ['Heap', 'Stack', 'Register', 'Disk'], 'correct_answer' => 1, 'explanation' => 'Structs — value types, хранятся на стеке.', 'xp' => 10],
                     ['question' => 'Может ли класс реализовать два интерфейса?', 'type' => 'single', 'options' => ['Да', 'Нет', 'Только если один default', 'Только abstract'], 'correct_answer' => 0, 'explanation' => 'C# поддерживает множественную реализацию интерфейсов.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 3: ПРОДВИНУТЫЙ C# (6 lessons + quiz) =====================
@@ -1493,6 +1601,15 @@ void OnOrderCreated(object? sender, OrderEventArgs args)
 - Events — делегаты с protected invoke
 - `?.Invoke()` — безопасный вызов события
 - EventHandler<TEventArgs> — стандартный паттерн
+### 🏠 Домашнее задание
+
+1. **Делегат** — объявите свой делегат и используйте его
+2. **Func/Action** — используйте встроенные делегаты Func<T, R> и Action<T>
+3. **Multicast** — добавьте несколько методов в один делегат
+4. **Событие** — создайте класс с event и подпишитесь на него
+
+📤 **Формат сдачи**: Файл `Delegates.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -1598,6 +1715,15 @@ var dict = products.ToDictionary(p => p.Id);
 - Deferred execution — запрос выполняется при итерации
 - Immediate: `ToList()`, `ToArray()`, `Count()`
 - `IQueryable` — для БД, `IEnumerable` — для памяти
+### 🏠 Домашнее задание
+
+1. **Фильтрация** — из списка чисел оставьте только чётные и отсортируйте по убыванию
+2. **Проекция** — преобразуйте список объектов Product в список строк (название + цена)
+3. **Группировка** — сгруппируйте продукты по категории с подсчётом количества
+4. **Join** — используйте join для объединения двух коллекций
+
+📤 **Формат сдачи**: Файл `Linq.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -1691,6 +1817,15 @@ catch (OperationCanceledException)
 - `IAsyncEnumerable<T>` для асинхронных последовательностей
 - `CancellationToken` для отмены операций
 - `Parallel.ForEach` / `AsParallel()` для параллелизма
+### 🏠 Домашнее задание
+
+1. **Async метод** — создайте асинхронный метод, имитирующий загрузку данных
+2. **Task.Run** — выполните CPU-bound задачу в фоновом потоке
+3. **CancellationToken** — добавьте возможность отмены операции через CancellationToken
+4. **IAsyncEnumerable** — создайте асинхронный генератор чисел
+
+📤 **Формат сдачи**: Файл `Async.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -1786,6 +1921,15 @@ else
 - Кастомные исключения — наследуйте от Exception
 - Result Pattern — альтернатива для ожидаемых ошибок
 - `throw;` — проброс с сохранением stack trace
+### 🏠 Домашнее задание
+
+1. **try-catch** — обработайте деление на ноль и FileNotFoundException
+2. **when** — используйте фильтр when для разных типов исключений
+3. **Пользовательское исключение** — создайте класс InsufficientFundsException
+4. **Result Pattern** — реализуйте Result<T> для обработки ошибок без исключений
+
+📤 **Формат сдачи**: Файл `Exceptions.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -1871,6 +2015,15 @@ var matches = NumbersRegex().Matches("123 abc 456");  // ["123", "456"]
 - `[GeneratedRegex]` — ускорение регулярных выражений
 - Reflection — медленный, избегайте в hot path
 - Source Generators — быстрее Reflection
+### 🏠 Домашнее задание
+
+1. **Атрибут** — создайте кастомный атрибут [Author] с именем и версией
+2. **Reflection** — получите все методы класса через рефлексию
+3. **Атрибуты** — прочитайте кастомные атрибуты методов через рефлексию
+4. **Динамическое создание** — создайте объект через Activator.CreateInstance
+
+📤 **Формат сдачи**: Файл `Reflection.cs` с кодом.
+
 C_DATA,
         ],
         [
@@ -1931,6 +2084,15 @@ var shipping = order switch
 - Nested patterns для сложных объектов
 - Pattern matching в switch expressions
 - Positional pattern для records/tuples
+### 🏠 Домашнее задание
+
+1. **Type pattern** — используйте switch с проверкой типа (int, string, decimal, null)
+2. **Property pattern** — проверьте свойства объекта в switch (Price, Category)
+3. **Nested pattern** — используйте вложенный property pattern для сложной проверки
+4. **Tuple pattern** — используйте switch с кортежами для определения квадранта
+
+📤 **Формат сдачи**: Файл `PatternMatching.cs` с кодом.
+
 C_DATA,
         ],
 
@@ -1954,7 +2116,7 @@ C_DATA,
                     ['question' => 'Что делает throw;?', 'type' => 'single', 'options' => ['Выбрасывает новое исключение', 'Пробрасывает с сохранением стека', 'Ничего', 'Создаёт исключение'], 'correct_answer' => 1, 'explanation' => 'throw; пробрасывает исключение с сохранением stack trace.', 'xp' => 10],
                     ['question' => 'Что такое Source Generator?', 'type' => 'single', 'options' => ['Генератор классов', 'Кодогенерация на этапе компиляции', 'ORM', 'Фреймворк тестов'], 'correct_answer' => 1, 'explanation' => 'Source Generators генерируют C# код на этапе компиляции.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 4: ENTITY FRAMEWORK CORE (5 lessons + quiz) =====================
@@ -2030,6 +2192,15 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 - `DbSet<T>` — коллекция сущностей
 - `OnModelCreating` — Fluent API конфигурация
 - Регистрация в DI через `AddDbContext`
+### 🏠 Домашнее задание
+
+1. **Установка** — создайте новый проект и установите EF Core + SQLite провайдер
+2. **DbContext** — создайте класс контекста с DbSet<Product>
+3. **Регистрация** — зарегистрируйте DbContext в DI через AddDbContext
+4. **Подключение** — настройте строку подключения в appsettings.json
+
+📤 **Формат сдачи**: Настроенный проект с DbContext.
+
 C_DATA,
         ],
         [
@@ -2110,6 +2281,15 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 - `[NotMapped]` — свойства не в БД
 - `[ForeignKey]`, `[InverseProperty]` для связей
 - Fluent API приоритетнее Data Annotations
+### 🏠 Домашнее задание
+
+1. **Data Annotations** — создайте модель Product с атрибутами [Key], [Required], [MaxLength], [Column]
+2. **Fluent API** — настройте ту же модель через OnModelCreating (Fluent API)
+3. **NotMapped** — добавьте вычисляемое свойство с [NotMapped]
+4. **Сравнение** — напишите, какой подход вам больше нравится и почему
+
+📤 **Формат сдачи**: Файлы моделей с конфигурацией.
+
 C_DATA,
         ],
         [
@@ -2236,6 +2416,15 @@ public async Task PlaceOrderAsync(Order order)
 - `IQueryable` — построение запросов
 - Транзакции через `BeginTransactionAsync()`
 - Всегда используйте асинхронные методы
+### 🏠 Домашнее задание
+
+1. **Миграция** — создайте миграцию для модели Product через dotnet ef migrations add
+2. **CRUD** — реализуйте полный CRUD через ProductService с async методами
+3. **Поиск** — добавьте метод SearchAsync с фильтрацией по названию и цене
+4. **Транзакция** — реализуйте PlaceOrderAsync с транзакцией
+
+📤 **Формат сдачи**: Код сервиса с CRUD и поиском.
+
 C_DATA,
         ],
         [
@@ -2324,6 +2513,15 @@ var orders = await db.Orders
 - ManyToMany — автоматическая join table (EF Core 5+)
 - Navigation properties — `Category`, `Products`
 - `ForeignKey` — внешний ключ
+### 🏠 Домашнее задание
+
+1. **OneToMany** — создайте модель Category и свяжите с Product через CategoryId
+2. **ManyToMany** — создайте модели Student и Course с ManyToMany связью
+3. **Eager loading** — используйте Include() + ThenInclude() для загрузки связанных данных
+4. **Запросы** — напишите запрос для получения всех товаров определённой категории
+
+📤 **Формат сдачи**: Файлы моделей со связями.
+
 C_DATA,
         ],
         [
@@ -2402,6 +2600,15 @@ var orders = await db.Orders
 - `ExecuteUpdate/Delete` — batch операции без загрузки
 - `AsSplitQuery` — несколько запросов для больших связей
 - Всегда используйте параметры — никакой конкатенации!
+### 🏠 Домашнее задание
+
+1. **Raw SQL** — выполните сырой SQL запрос через FromSql
+2. **AsNoTracking** — сравните производительность с и без AsNoTracking
+3. **Проекция** — используйте Select для проекции только нужных полей
+4. **Batch update** — используйте ExecuteUpdate для массового обновления
+
+📤 **Формат сдачи**: Код с оптимизацией запросов.
+
 C_DATA,
         ],
 
@@ -2425,7 +2632,7 @@ C_DATA,
                     ['question' => 'Что делает ExecuteUpdate?', 'type' => 'single', 'options' => ['Вставляет запись', 'Массовое обновление', 'Удаляет запись', 'Создаёт таблицу'], 'correct_answer' => 1, 'explanation' => 'ExecuteUpdate — массовое обновление без загрузки сущностей.', 'xp' => 15],
                     ['question' => 'Какой Fluent API метод для связи OneToMany?', 'type' => 'single', 'options' => ['HasOne-WithMany', 'HasMany-WithOne', 'HasMany-WithMany', 'Оба А и Б'], 'correct_answer' => 3, 'explanation' => 'HasOne.WithMany или HasMany.WithOne — одно и то же.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 5: ASP.NET CORE WEB API (6 lessons + quiz) =====================
@@ -2507,6 +2714,15 @@ app.UseMiddleware<RequestLoggingMiddleware>();
 - Кастомные middleware для cross-cutting concerns
 - `UseAuthentication/Authorization` — для JWT
 - `MapControllers` — маршрутизация контроллеров
+### 🏠 Домашнее задание
+
+1. **Новый проект** — создайте ASP.NET Core Web API проект
+2. **Структура** — изучите структуру Program.cs, настройте Swagger
+3. **Middleware** — создайте кастомный middleware для логирования времени запроса
+4. **DI** — зарегистрируйте сервисы через AddScoped/AddTransient/AddSingleton
+
+📤 **Формат сдачи**: Проект с настроенным middleware.
+
 C_DATA,
         ],
         [
@@ -2621,6 +2837,15 @@ public record UpdateProductDto
 - `ActionResult<T>` — типизированный ответ
 - `CreatedAtAction()` — 201 + Location header
 - DTOs — разделение API и domain моделей
+### 🏠 Домашнее задание
+
+1. **Контроллер** — создайте ProductsController с CRUD эндпоинтами
+2. **DTO** — создайте CreateProductDto и UpdateProductDto с валидацией
+3. **Search** — добавьте GET /api/products/search с query-параметрами
+4. **Статус-коды** — используйте правильные HTTP статусы в ответах
+
+📤 **Формат сдачи**: Полный контроллер с DTO.
+
 C_DATA,
         ],
         [
@@ -2670,6 +2895,15 @@ public class ProductsController(
 - Singleton — для кэша, конфигурации
 - DI встроен в ASP.NET Core
 - Constructor injection — стандартный способ
+### 🏠 Домашнее задание
+
+1. **Сервис** — создайте IProductService и ProductService
+2. **Регистрация** — зарегистрируйте сервис через DI с нужным lifetime
+3. **Использование** — используйте сервис в контроллере через конструктор
+4. **Несколько реализаций** — создайте две реализации интерфейса (Mock и реальная)
+
+📤 **Формат сдачи**: Код сервиса и контроллера с DI.
+
 C_DATA,
         ],
         [
@@ -2733,6 +2967,15 @@ public record CreateProductDto
 - `RuleFor().NotEmpty().MaximumLength()`
 - Кастомные валидаторы через `Must()`, `Custom()`
 - `AddValidatorsFromAssemblyContaining` — авторегистрация
+### 🏠 Домашнее задание
+
+1. **FluentValidation** — создайте валидатор для CreateProductDto
+2. **Правила** — добавьте правила: Name не пустой, Price больше 0, CategoryId обязателен
+3. **Регистрация** — зарегистрируйте валидатор через AddValidatorsFromAssemblyContaining
+4. **Кастомный валидатор** — создайте кастомное правило с Must()
+
+📤 **Формат сдачи**: Код валидатора и тесты.
+
 C_DATA,
         ],
         [
@@ -2821,6 +3064,15 @@ public class ProductsController : ControllerBase
 - XML комментарии — описание эндпоинтов
 - `ProducesResponseType` — типы ответов
 - Swagger UI по `/swagger`
+### 🏠 Домашнее задание
+
+1. **Swagger** — настройте Swagger с описанием API (Title, Version, Description)
+2. **JWT** — добавьте SecurityDefinition для Bearer токена
+3. **Аннотации** — добавьте XML-комментарии к эндпоинтам
+4. **ProducesResponseType** — укажите возможные ответы для каждого эндпоинта
+
+📤 **Формат сдачи**: Скриншот Swagger UI с документацией.
+
 C_DATA,
         ],
         [
@@ -2923,6 +3175,15 @@ public async Task<ActionResult> Manage() { ... }
 - Claims — данные в токене (Id, Email, Role)
 - Политики для сложной авторизации
 - Refresh tokens для долгосрочных сессий
+### 🏠 Домашнее задание
+
+1. **JWT Setup** — настройте аутентификацию через AddJwtBearer
+2. **Генерация токена** — создайте сервис для генерации JWT токенов
+3. **Защита** — добавьте [Authorize] и [Authorize(Roles = "Admin")] на эндпоинты
+4. **Политики** — создайте кастомную политику авторизации
+
+📤 **Формат сдачи**: Код аутентификации + авторизации.
+
 C_DATA,
         ],
 
@@ -2946,7 +3207,7 @@ C_DATA,
                     ['question' => 'Как получить параметр из URL?', 'type' => 'single', 'options' => ['[FromQuery]', '[FromBody]', '[FromRoute]', '[FromHeader]'], 'correct_answer' => 2, 'explanation' => '[FromRoute] — параметр из маршрута.', 'xp' => 10],
                     ['question' => 'Что такое Claim в JWT?', 'type' => 'single', 'options' => ['Заголовок', 'Утверждение о пользователе', 'Тип токена', 'Алгоритм'], 'correct_answer' => 1, 'explanation' => 'Claim — данные о пользователе в токене.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 6: БАЗЫ ДАННЫХ И DAPPER (4 lessons + quiz) =====================
@@ -3006,6 +3267,15 @@ public class ProductRepository(string connectionString)
 - `ExecuteAsync` — команды (INSERT, UPDATE, DELETE)
 - Анонимные объекты для параметров
 - Высокая производительность (близко к ADO.NET)
+### 🏠 Домашнее задание
+
+1. **Dapper** — установите Dapper и создайте ProductRepository с CRUD
+2. **QueryAsync** — используйте QueryAsync<T> для получения списка
+3. **QueryFirstOrDefault** — используйте для получения одной записи
+4. **ExecuteAsync** — используйте для INSERT/UPDATE/DELETE
+
+📤 **Формат сдачи**: Репозиторий с Dapper.
+
 C_DATA,
         ],
         [
@@ -3071,6 +3341,15 @@ public async Task<IEnumerable<Product>> SearchProductsAsync(
 - Stored Procedures через `commandType`
 - Dictionary для дедупликации при OneToMany
 - Dapper + raw SQL = максимальная производительность
+### 🏠 Домашнее задание
+
+1. **Multi-mapping** — загрузите Order с OrderItems через QueryAsync<Order, OrderItem, Order>
+2. **splitOn** — используйте splitOn для разделения колонок
+3. **Dictionary** — используйте Dictionary для дедупликации при OneToMany
+4. **Stored Procedure** — вызовите хранимую процедуру через Dapper
+
+📤 **Формат сдачи**: Код с multi-mapping.
+
 C_DATA,
         ],
         [
@@ -3112,6 +3391,15 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 - Оба поддерживаются EF Core и Dapper
 - Выбор зависит от бюджета и требований
 - PostgreSQL лучше для JSON/GIS/open-source
+### 🏠 Домашнее задание
+
+1. **Сравнение** — запишите 5 ключевых отличий SQL Server от PostgreSQL
+2. **Настройка** — настройте EF Core для работы с PostgreSQL
+3. **Миграция** — выполните миграцию с PostgreSQL
+4. **Выбор** — напишите, какую БД вы бы выбрали для нового проекта и почему
+
+📤 **Формат сдачи**: Сравнительная таблица + настроенный EF Core с PostgreSQL.
+
 C_DATA,
         ],
         [
@@ -3162,6 +3450,15 @@ WHERE Name = 'Laptop';
 - `HasIndex().IsUnique()` — уникальный индекс
 - `EXPLAIN` / `SET STATISTICS IO ON` — анализ запросов
 - Индексы на FOREIGN KEY — обязательно!
+### 🏠 Домашнее задание
+
+1. **Индекс** — создайте индекс для поля Name в EF Core
+2. **Составной индекс** — создайте составной индекс для (CategoryId, Price)
+3. **Уникальный** — создайте уникальный индекс для Email
+4. **EXPLAIN** — выполните EXPLAIN для запроса и проанализируйте план
+
+📤 **Формат сдачи**: Код индексов + анализ EXPLAIN.
+
 C_DATA,
         ],
 
@@ -3182,7 +3479,7 @@ C_DATA,
                     ['question' => 'Какой параметр для splitOn?', 'type' => 'single', 'options' => ['splitOn', 'split', 'separate', 'column'], 'correct_answer' => 0, 'explanation' => 'splitOn указывает колонку разделения типов.', 'xp' => 15],
                     ['question' => 'Какой индекс лучше для поиска по email?', 'type' => 'single', 'options' => ['Clustered', 'Unique', 'Non-clustered', 'Full-text'], 'correct_answer' => 1, 'explanation' => 'Unique index для email (уникальный + быстрый поиск).', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 7: ПРОДВИНУТЫЙ ASP.NET CORE (6 lessons + quiz) =====================
@@ -3645,7 +3942,7 @@ C_DATA,
                     ['question' => 'Что такое Health Check?', 'type' => 'single', 'options' => ['Проверка здоровья', 'Аудит', 'Логирование', 'Авторизация'], 'correct_answer' => 0, 'explanation' => 'Health Check — мониторинг состояния сервисов.', 'xp' => 5],
                     ['question' => 'Как добавить Output Cache?', 'type' => 'single', 'options' => ['AddMemoryCache', 'AddOutputCache', 'AddDistributedCache', 'AddResponseCache'], 'correct_answer' => 1, 'explanation' => 'AddOutputCache (ASP.NET Core 7+) — кэш HTTP ответов.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 8: ТЕСТИРОВАНИЕ (5 lessons + quiz) =====================
@@ -3993,7 +4290,7 @@ C_DATA,
                     ['question' => 'Что такое AAA в тестах?', 'type' => 'single', 'options' => ['Arrange-Act-Assert', 'Arrange-Apply-Assert', 'Action-Attribute-Assert', 'Arrange-Act-Attribute'], 'correct_answer' => 0, 'explanation' => 'Arrange (подготовка) → Act (действие) → Assert (проверка).', 'xp' => 5],
                     ['question' => 'Какую БД использовать в интеграционных тестах?', 'type' => 'single', 'options' => ['InMemory', 'Реальную БД', 'Testcontainer', 'Любой из вариантов'], 'correct_answer' => 3, 'explanation' => 'InMemory — быстро, Testcontainers — точно как в продакшене.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 9: АРХИТЕКТУРА И ПАТТЕРНЫ (5 lessons + quiz) =====================
@@ -4476,7 +4773,7 @@ C_DATA,
                     ['question' => 'Какой брокер сообщений популярен с .NET?', 'type' => 'single', 'options' => ['RabbitMQ', 'Kafka', 'ActiveMQ', 'Все перечисленные'], 'correct_answer' => 3, 'explanation' => 'RabbitMQ, Kafka, ActiveMQ — все поддерживаются .NET.', 'xp' => 10],
                     ['question' => 'Что такое Pipeline Behavior в MediatR?', 'type' => 'single', 'options' => ['Сквозная функциональность', 'Маршрутизация', 'Авторизация', 'Валидация'], 'correct_answer' => 0, 'explanation' => 'Pipeline Behaviors — cross-cutting (логирование, валидация, кэш).', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 10: ФИНАЛЬНЫЙ ПРОЕКТ (6 lessons + final quiz) =====================
@@ -4954,7 +5251,7 @@ C_DATA,
                     ['question' => 'Какой инструмент для интеграционных тестов с реальной БД?', 'type' => 'single', 'options' => ['InMemory', 'Testcontainers', 'SQLite', 'Mock'], 'correct_answer' => 1, 'explanation' => 'Testcontainers — Docker-контейнеры в тестах.', 'xp' => 15],
                     ['question' => 'Что такое BackgroundService?', 'type' => 'single', 'options' => ['HTTP запросы', 'Фоновые задачи', 'WebSocket', 'Кэш'], 'correct_answer' => 1, 'explanation' => 'BackgroundService — фоновые задачи в ASP.NET Core.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
     ],
 ];

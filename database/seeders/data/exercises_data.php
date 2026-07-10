@@ -24,7 +24,7 @@ return [
     <p>Это моя первая страница.</p>
 </body>
 </html>',
-        'test_cases' => [['name' => 'DOCTYPE', 'function' => 'check', 'args' => ['doctype'], 'expected' => true]],
+        'test_cases' => [['name' => 'Есть h1', 'function' => 'check', 'args' => ['<h1>'], 'expected' => true]],
         'difficulty' => 'easy',
         'hints' => ['Начните с DOCTYPE html', 'Используйте title внутри head'],
     ],
@@ -44,7 +44,7 @@ return [
     <input type="password" id="password" name="password" required>
     <button type="submit">Зарегистрироваться</button>
 </form>',
-        'test_cases' => [['name' => 'Есть form', 'function' => 'check', 'args' => ['form'], 'expected' => true]],
+        'test_cases' => [['name' => 'Есть type=email', 'function' => 'check', 'args' => ['type="email"'], 'expected' => true]],
         'difficulty' => 'easy',
         'hints' => ['Используйте form с action и method', 'Для email используйте type="email"'],
     ],
@@ -185,7 +185,7 @@ function filterEven($arr) {
         getCount: () => count,
     };
 }',
-        'test_cases' => [['name' => 'OK', 'function' => 'test', 'args' => [], 'expected' => true]],
+        'test_cases' => [['name' => 'Есть increment', 'function' => 'check', 'args' => ['increment:'], 'expected' => true]],
         'difficulty' => 'medium',
         'hints' => ['Замыкание для хранения count', 'Локальная переменная'],
     ],
@@ -274,7 +274,7 @@ async function countdown(n) {
     );
     return responses;
 }',
-        'test_cases' => [['name' => 'OK', 'function' => 'check', 'args' => ['async'], 'expected' => true]],
+        'test_cases' => [['name' => 'Есть Promise.all', 'function' => 'check', 'args' => ['Promise.all'], 'expected' => true]],
         'difficulty' => 'medium',
         'hints' => ['Promise.all принимает массив промисов', 'map для создания промисов'],
     ],
@@ -312,7 +312,7 @@ return new class extends Migration {
         Schema::dropIfExists("posts");
     }
 };',
-        'test_cases' => [['name' => 'OK', 'function' => 'check', 'args' => ['create'], 'expected' => true]],
+        'test_cases' => [['name' => 'Есть поля таблицы', 'function' => 'check', 'args' => ['$table->string'], 'expected' => true]],
         'difficulty' => 'easy',
         'hints' => ['Schema::create()', '$table->string()', '$table->timestamps()'],
     ],
@@ -342,7 +342,7 @@ function Counter() {
 }
 
 export default Counter;',
-        'test_cases' => [['name' => 'OK', 'function' => 'check', 'args' => ['useState'], 'expected' => true]],
+        'test_cases' => [['name' => 'Есть state', 'function' => 'check', 'args' => ['useState(0)'], 'expected' => true]],
         'difficulty' => 'easy',
         'hints' => ['useState для хранения значения', 'onClick для обработки клика'],
     ],
@@ -369,7 +369,7 @@ export default Counter;',
         'initial_code' => 'SELECT * FROM 
 WHERE ',
         'solution_code' => 'SELECT * FROM users WHERE age > 18 ORDER BY name;',
-        'test_cases' => [['name' => 'OK', 'function' => 'check', 'args' => ['SELECT'], 'expected' => true]],
+        'test_cases' => [['name' => 'Есть ORDER BY', 'function' => 'check', 'args' => ['ORDER BY'], 'expected' => true]],
         'difficulty' => 'easy',
         'hints' => ['SELECT * FROM table', 'WHERE', 'ORDER BY'],
     ],

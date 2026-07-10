@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useTranslation } from 'react-i18next';
@@ -234,10 +236,69 @@ export default function CourseDetail() {
                                     <h2 className={`text-xl font-bold mb-3 ${
                                         isMatrix ? 'text-matrix-green' : 'text-[var(--text-primary)]'
                                     }`}>{t('course.about', 'KURS HAQQINDA')}</h2>
-                                    <div className={`text-sm leading-relaxed whitespace-pre-wrap ${
-                                        isMatrix ? 'text-matrix-green/70' : 'text-[var(--text-secondary)]'
+                                    <div className={`text-sm leading-relaxed lesson-content ${
+                                        isMatrix ? 'lesson-content-matrix' : 'lesson-content-calm'
                                     }`}>
-                                        {course.full_description || course.description}
+                                        <ReactMarkdown
+                                            remarkPlugins={[remarkGfm]}
+                                            components={{
+                                                h2({ children }) {
+                                                    return <h2 className={`text-xl font-bold mt-8 mb-4 pb-2 border-b-2 ${isMatrix ? 'text-matrix-green border-matrix-green/20' : 'text-[var(--text-primary)] border-[var(--border-color)]'}`}>{children}</h2>;
+                                                },
+                                                h3({ children }) {
+                                                    return <h3 className={`text-lg font-bold mt-6 mb-3 ${isMatrix ? 'text-matrix-green/90' : 'text-[var(--text-primary)]'}`}>{children}</h3>;
+                                                },
+                                                h4({ children }) {
+                                                    return <h4 className={`font-bold mt-4 mb-2 ${isMatrix ? 'text-matrix-green/80' : 'text-[var(--text-primary)]'}`}>{children}</h4>;
+                                                },
+                                                p({ children }) {
+                                                    return <p className={`mb-4 leading-relaxed ${isMatrix ? 'text-matrix-green/70' : 'text-[var(--text-secondary)]'}`}>{children}</p>;
+                                                },
+                                                ul({ children }) {
+                                                    return <ul className={`space-y-2 mb-4 ${isMatrix ? 'text-matrix-green/70' : 'text-[var(--text-secondary)]'}`}>{children}</ul>;
+                                                },
+                                                li({ children }) {
+                                                    return <li className={`flex items-start gap-2 ${isMatrix ? 'text-matrix-green/70' : 'text-[var(--text-secondary)]'}`}><span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${isMatrix ? 'bg-matrix-green' : 'bg-[var(--accent)]'}`}></span><span>{children}</span></li>;
+                                                },
+                                                strong({ children }) {
+                                                    return <strong className={`font-bold ${isMatrix ? 'text-matrix-green' : 'text-[var(--text-primary)]'}`}>{children}</strong>;
+                                                },
+                                                table({ children }) {
+                                                    return (
+                                                        <div className="overflow-x-auto my-6">
+                                                            <table className={`w-full text-sm border-collapse ${isMatrix ? 'border border-matrix-green/20' : 'border border-[var(--border-color)] rounded-lg overflow-hidden'}`}>
+                                                                {children}
+                                                            </table>
+                                                        </div>
+                                                    );
+                                                },
+                                                thead({ children }) {
+                                                    return <thead className={isMatrix ? 'bg-matrix-green/10' : 'bg-[var(--bg-tertiary)]'}>{children}</thead>;
+                                                },
+                                                th({ children }) {
+                                                    return <th className={`p-3 text-left font-bold whitespace-nowrap text-xs uppercase tracking-wider ${isMatrix ? 'text-matrix-green border-b border-matrix-green/20' : 'text-[var(--text-primary)] border-b border-[var(--border-color)]'}`}>{children}</th>;
+                                                },
+                                                td({ children }) {
+                                                    return <td className={`p-3 ${isMatrix ? 'text-matrix-green/70 border-b border-matrix-green/10' : 'text-[var(--text-secondary)] border-b border-[var(--border-color)]'}`}>{children}</td>;
+                                                },
+                                                code({ node, className, children, ...props }) {
+                                                    const match = /language-(\w+)/.exec(className || '');
+                                                    if (match || String(children).includes('\n')) {
+                                                        return <pre className={`p-4 overflow-x-auto text-sm ${isMatrix ? 'bg-matrix-darker border border-matrix-green/20 text-matrix-green' : 'bg-[var(--bg-tertiary)] border border-[var(--border-color)] rounded-lg text-[var(--text-primary)]'}`}><code className={`font-mono ${match ? `language-${match[1]}` : ''}`}>{children}</code></pre>;
+                                                    }
+                                                    return <code className={`px-1.5 py-0.5 text-sm font-mono rounded ${isMatrix ? 'bg-matrix-green/10 text-sky-300' : 'bg-[var(--accent-light)] text-[var(--accent)]'}`} {...props}>{children}</code>;
+                                                },
+                                                pre({ children }) { return children; },
+                                                hr() {
+                                                    return <div className={`my-8 border-t-2 ${isMatrix ? 'border-matrix-green/15' : 'border-[var(--border-color)]'}`}></div>;
+                                                },
+                                                blockquote({ children }) {
+                                                    return <blockquote className={`my-6 pl-4 py-3 border-l-4 ${isMatrix ? 'border-matrix-green bg-matrix-green/5 text-matrix-green/80' : 'border-[var(--accent)] bg-[var(--accent-light)] text-[var(--text-secondary)]'}`}>{children}</blockquote>;
+                                                },
+                                            }}
+                                        >
+                                            {course.full_description || course.description}
+                                        </ReactMarkdown>
                                     </div>
                                 </div>
 

@@ -19,23 +19,20 @@ class ExerciseSeeder extends Seeder
                 continue;
             }
 
-            if (CodingExercise::where('lesson_id', $lesson->id)->where('title', $data['title'])->exists()) {
-                continue;
-            }
+            CodingExercise::updateOrCreate(
+                ['lesson_id' => $lesson->id, 'title' => $data['title']],
+                [
+                    'description' => $data['description'],
+                    'initial_code' => $data['initial_code'],
+                    'solution_code' => $data['solution_code'],
+                    'test_cases' => $data['test_cases'],
+                    'language' => $data['language'],
+                    'difficulty' => $data['difficulty'],
+                    'hints' => $data['hints'],
+                ]
+            );
 
-            CodingExercise::create([
-                'lesson_id' => $lesson->id,
-                'title' => $data['title'],
-                'description' => $data['description'],
-                'initial_code' => $data['initial_code'],
-                'solution_code' => $data['solution_code'],
-                'test_cases' => $data['test_cases'],
-                'language' => $data['language'],
-                'difficulty' => $data['difficulty'],
-                'hints' => $data['hints'],
-            ]);
-
-            $this->command?->info("Создано: {$data['title']} → {$lesson->title}");
+            $this->command?->info("✅ {$data['title']} → {$lesson->title}");
         }
     }
 }

@@ -142,7 +142,7 @@ MARKER,
             'Установленный Node.js 18+ и npm',
             'Современный браузер (Chrome DevTools)',
             'Желание учиться и практиковаться каждый день',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'what_you_will_learn' => json_encode([
             'Писать Angular-приложения с TypeScript (строгая типизация)',
             'Использовать Dependency Injection и иерархию инжекторов',
@@ -156,13 +156,13 @@ MARKER,
             'Создавать кастомные директивы, пайпы и структурные директивы',
             'Работать с Angular CLI: генерация, сборка, деплой',
             'Понимать архитектуру корпоративных Angular-приложений',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'target_audience' => json_encode([
             'Начинающие frontend-разработчики с базой JS',
             'React/Vue разработчики, желающие освоить Angular',
             'Все, кто хочет систематизировать знания Angular',
             'Разработчики, готовящиеся к техническому собеседованию',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'technologies' => ['angular', 'typescript', 'html-css', 'javascript', 'rx'],
     ],
 
@@ -201,19 +201,16 @@ Angular — это **фреймворк** (не библиотека!) для с
 
 ### Angular vs Другие фреймворки
 
-```
-                   React                  Angular                 Vue
-┌─────────────────────────────────────────────────────────────────────┐
-│ Архитектура  │  Библиотека        │  Полный фреймворк  │  Прогрессивный  │
-│ Роутинг      │  React Router      │  Встроенный        │  Vue Router     │
-│ HTTP         │  fetch/Axios       │  HttpClient        │  Axios           │
-│ Формы        │  Библиотеки        │  Template/Reactive │  v-model         │
-│ DI           │  Нет               │  Встроенный        │  Нет             │
-│ RxJS         │  Опционально       │  Встроенный        │  Опционально     │
-│ CLI          │  create-react-app  │  Angular CLI       │  Vue CLI         │
-│ Мобильные    │  React Native      │  Ionic             │  NativeScript    │
-└─────────────────────────────────────────────────────────────────────┘
-```
+| Критерий | React | Angular | Vue |
+|----------|-------|---------|-----|
+| **Архитектура** | Библиотека | **Полный фреймворк** ✅ | Прогрессивный фреймворк |
+| **Роутинг** | React Router | **Встроенный** ✅ | Vue Router |
+| **HTTP** | fetch/Axios | **HttpClient** ✅ | Axios |
+| **Формы** | Библиотеки | **Template/Reactive** ✅ | v-model |
+| **DI** | Нет | **Встроенный** ✅ | Нет |
+| **RxJS** | Опционально | **Встроенный** ✅ | Опционально |
+| **CLI** | create-react-app | **Angular CLI** ✅ | Vue CLI |
+| **Мобильные** | React Native | **Ionic** ✅ | NativeScript |
 
 ### Ключевые особенности Angular
 
@@ -238,6 +235,19 @@ Angular — это **фреймворк** (не библиотека!) для с
 - Версии выходят каждые 6 месяцев (semver)
 - Angular 16+ — современный стек: Signals, Standalone, Vite
 - Идеален для корпоративных и сложных приложений
+
+### 🏠 Домашнее задание
+
+1. **Установите Angular CLI** на свой компьютер: `npm install -g @angular/cli`
+2. **Создайте новый проект**: `ng new my-first-app --routing --style=scss --standalone`
+3. **Запустите сервер**: `ng serve` и откройте http://localhost:4200
+4. **Исследуйте структуру**: откройте файлы в `src/app/` и найдите компонент, модуль, маршруты
+5. **Ответьте на вопросы**:
+   - Чем Angular отличается от React и Vue?
+   - Какая последняя стабильная версия Angular?
+   - Почему Angular называют "фреймворком", а React — "библиотекой"?
+
+📤 **Формат сдачи**: Создайте проект, сделайте скриншот работающего `ng serve` и отправьте вместе с ответами на вопросы.
 MARKER,
         ],
         [
@@ -413,6 +423,18 @@ Error: NG8001: 'app-hello-world' is not a known element
 - `ng serve` для разработки с HMR
 - `ng g` для генерации кода (сокращения)
 - Angular CLI — незаменимый инструмент
+
+### 🏠 Домашнее задание
+
+1. **Установите Node.js** (18.19+ или 20.11+ LTS), если ещё не установлен
+2. **Установите Angular CLI**: `npm install -g @angular/cli`
+3. **Создайте проект** с флагами: `ng new my-app --routing --style=scss --standalone --ssr=false`
+4. **Сгенерируйте компонент**: `ng g c components/hello-world`
+5. **Практика**:
+   - Измените заголовок в `hello-world.component.ts` на своё имя
+   - Отобразите заголовок в шаблоне `{{ title }}`
+
+📤 **Формат сдачи**: Покажите скриншот работающего приложения с вашим компонентом на странице.
 MARKER,
         ],
         [
@@ -554,6 +576,18 @@ bootstrapApplication(AppComponent, appConfig)
 - Standalone Components — современный подход (без NgModules)
 - Компоненты образуют дерево с корнем AppComponent
 - Dependency Injection связывает все части приложения
+
+### 🏠 Домашнее задание
+
+1. **Нарисуйте диаграмму архитектуры** Angular-приложения от руки или в Figma
+2. **В вашем проекте** (из урока 1.2) найдите следующие файлы и опишите их назначение:
+   - `main.ts`
+   - `app/app.config.ts`
+   - `app/app.routes.ts`
+   - `app/app.component.ts`
+3. **Создайте новый компонент** `user-profile` с полями: имя, email, аватар
+
+📤 **Формат сдачи**: Файл с описанием архитектуры (markdown или PDF) + скриншот компонента.
 MARKER,
         ],
         [
@@ -748,6 +782,19 @@ updateUser(newUser: User): void {
 - `ngOnChanges` — реакция на @Input изменения
 - Всегда реализуйте `OnDestroy` если есть подписки
 - `@Input` для данных от родителя, `@Output` для событий к родителю
+
+### 🏠 Домашнее задание
+
+1. **Создайте компонент-таймер** как в примере урока:
+   - Используйте `ngOnInit` для запуска интервала
+   - Используйте `ngOnDestroy` для очистки
+2. **Добавьте @Input** `startSeconds` для начального значения
+3. **Добавьте @Output** `timeUp`, который срабатывает когда таймер доходит до 0
+4. **Ответьте**:
+   - Почему нельзя делать HTTP-запросы в `constructor`?
+   - В каком порядке вызываются хуки жизненного цикла?
+
+📤 **Формат сдачи**: Код компонента + скриншот работающего таймера.
 MARKER,
         ],
         [
@@ -896,6 +943,17 @@ export class AppComponent {
 - `[( )]` — two-way binding (ngModel)
 - `?.` — безопасная навигация
 - Избегайте сложных выражений в шаблонах
+
+### 🏠 Домашнее задание
+
+1. **Создайте компонент** `user-card`, который отображает:
+   - Имя пользователя через интерполяцию
+   - Аватар через property binding `[src]`
+   - Кнопку "Подробнее" с event binding `(click)`
+2. **Добавьте two-way binding** с `[(ngModel)]` для поля ввода имени
+3. **Эксперимент**: попробуйте написать в шаблоне `{{ window.location.href }}` — что произойдёт? Почему?
+
+📤 **Формат сдачи**: Полный код компонента + скриншот с демонстрацией всех 4 видов binding.
 MARKER,
         ],
         [
@@ -1046,6 +1104,20 @@ ng generate @angular/core:standalone
 - `bootstrapApplication` вместо `platformBrowserDynamic`
 - Lazy Loading: `loadComponent()` для standalone
 - Все новые проекты создавайте со `--standalone`
+
+### 🏠 Домашнее задание
+
+1. **Мигрируйте один из своих старых Angular-компонентов** на Standalone (или создайте новый)
+2. **Сравните**: создайте один и тот же компонент в NgModule и Standalone стиле
+3. **Практика**:
+   - Создайте standalone-компонент `app-header`
+   - Импортируйте в него `CommonModule` и `RouterLink`
+   - Используйте его в `app.component.ts`
+4. **Ответьте**:
+   - В чём преимущества Standalone перед NgModule?
+   - Когда всё ещё нужно использовать NgModule?
+
+📤 **Формат сдачи**: Код обоих вариантов + скриншот работающего standalone-компонента.
 MARKER,
         ],
 
@@ -1071,7 +1143,7 @@ MARKER,
                     ['question' => 'Как запустить Angular-приложение в режиме разработки?', 'type' => 'single', 'options' => ['ng start', 'ng serve', 'npm run start', 'ng dev'], 'correct_answer' => 1, 'explanation' => 'ng serve запускает сервер разработки с HMR.', 'xp' => 5],
                     ['question' => 'Какая команда создаёт проект с роутингом и SCSS?', 'type' => 'single', 'options' => ['ng new app', 'ng new app --routing --style=scss', 'ng create app --routing', 'npm init angular'], 'correct_answer' => 1, 'explanation' => '--routing добавляет роутинг, --style=scss — SCSS.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 2: TYPESCRIPT ДЛЯ ANGULAR (4 lessons) =====================
@@ -1199,6 +1271,18 @@ type Animal = { name: string };
 - `type` для Union, Utility типов, сложных комбинаций
 - Используйте `Readonly`, `Partial`, `Omit`, `Pick` — они повсюду в Angular
 - `Enum` для фиксированных наборов значений
+
+### 🏠 Домашнее задание
+
+1. **Создайте интерфейс** `Product` с полями: id, name, price, category, inStock
+2. **Создайте тип** `ProductStatus = 'available' | 'out_of_stock' | 'discontinued'`
+3. **Используйте Utility типы**:
+   - `Partial<Product>` для формы обновления
+   - `Pick<Product, 'id' | 'name'>` для списка
+   - `Omit<Product, 'id'>` для создания нового товара
+4. **Создайте enum** `ProductCategory` с 3-4 категориями
+
+📤 **Формат сдачи**: Файл `types.ts` со всеми типами и интерфейсами.
 MARKER,
         ],
         [
@@ -1303,6 +1387,17 @@ calc.add(2, 3); // [LOG] add called with: [2, 3]
 - @Input, @Output, @ViewChild — для взаимодействия
 - providedIn: 'root' — синглтон сервис
 - Кастомные декораторы — продвинутая техника
+
+### 🏠 Домашнее задание
+
+1. **Создайте сервис** с декоратором `@Injectable({ providedIn: 'root' })`
+2. **Используйте декораторы** в компоненте:
+   - `@Input()` для получения данных
+   - `@Output()` с `EventEmitter` для отправки событий
+   - `@HostListener('click')` для обработки клика
+3. **Практика**: создайте кастомный декоратор `@Log` для логирования вызовов методов
+
+📤 **Формат сдачи**: Код сервиса, компонента и кастомного декоратора.
 MARKER,
         ],
         [
@@ -1448,6 +1543,17 @@ class Service<T extends HasId & { name: string }> { }
 - Создавайте типизированные сервисы и компоненты
 - Используйте extends для ограничений
 - Utility типы (Partial, Omit, Pick) — тоже дженерики
+
+### 🏠 Домашнее задание
+
+1. **Создайте типизированный HTTP-сервис** `ApiService<T>` с методами CRUD
+2. **Создайте интерфейс** `User` и используйте его с вашим сервисом
+3. **Добавьте ограничения**: создайте `Repository<T extends HasId>`
+4. **Ответьте**:
+   - Почему дженерики называются "стираемыми" в TypeScript?
+   - Как `Partial<T>` отличается от `Omit<T, K>`?
+
+📤 **Формат сдачи**: Полный код `ApiService<T>` и пример использования с `User`.
 MARKER,
         ],
         [
@@ -1595,6 +1701,15 @@ function handleResult<T>(result: ApiResult<T>): void {
 - Union типы для API ответов
 - Type Guards для сужения типов
 - EventEmitter всегда типизирован
+
+### 🏠 Домашнее задание
+
+1. **Создайте Union тип** `ApiResult<T>` как в уроке
+2. **Напишите Type Guard** `isApiResponse<T>()` который проверяет наличие поля `data`
+3. **Создайте типизированную форму** `LoginForm` и `FormGroup<Form<LoginForm>>`
+4. **Эксперимент**: попробуйте `ReturnType<typeof fetch>` — что вы получите?
+
+📤 **Формат сдачи**: Файл `utility-types.ts` со всеми типами, guards и примерами.
 MARKER,
         ],
 
@@ -1618,7 +1733,7 @@ MARKER,
                     ['question' => 'Какой utility тип создаёт тип из нескольких полей?', 'type' => 'single', 'options' => ['Pick', 'Omit', 'Partial', 'Extract'], 'correct_answer' => 0, 'explanation' => 'Pick<T, K> выбирает указанные поля K из T.', 'xp' => 10],
                     ['question' => 'Что такое type guard?', 'type' => 'single', 'options' => ['Тип для Guard', 'Функция сужения типа', 'Тип защиты', 'Декоратор'], 'correct_answer' => 1, 'explanation' => 'Type guard — функция, которая сужает тип в условном блоке.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 3: КОМПОНЕНТЫ И ШАБЛОНЫ (6 lessons) =====================
@@ -1833,6 +1948,18 @@ export class CounterComponent {
 - `( )` — event binding (HTML → TS, для событий)
 - `[( )]` — two-way binding (ngModel)
 - `$event` — объект события в обработчике
+
+### 🏠 Домашнее задание
+
+1. **Создайте компонент** со всеми 4 видами binding:
+   - `{{ }}` — интерполяция для заголовка
+   - `[src]` — property binding для картинки
+   - `(click)` — event binding для кнопки
+   - `[(ngModel)]` — two-way binding для input
+2. **Добавьте кнопку** которая показывает/скрывает блок через `*ngIf`
+3. **Эксперимент**: что произойдёт если написать `<img src="{{ url }}">` вместо `[src]="url"`?
+
+📤 **Формат сдачи**: Полный код компонента + скриншот.
 MARKER,
         ],
         [
@@ -2010,6 +2137,17 @@ export class HasPermissionDirective {
 - `*ngSwitch` — переключатель по значению
 - `ng-container` — логический контейнер без DOM-узла
 - `ng-template` — фрагмент шаблона
+
+### 🏠 Домашнее задание
+
+1. **Создайте список задач (Todo list)** используя `*ngFor`:
+   - Массив задач с названием и статусом
+   - Отображайте только активные задачи через `*ngIf`
+   - Используйте `trackBy` для оптимизации
+2. **Добавьте переключатель** ролей через `*ngSwitch`
+3. **Создайте ng-container** для группировки элементов без лишних div
+
+📤 **Формат сдачи**: Полный код компонента со списком задач.
 MARKER,
         ],
         [
@@ -2187,6 +2325,19 @@ export class UserDetailComponent implements OnInit {
 - Content Projection для гибких компонентов
 - Service + Subject для сложной коммуникации
 - Не злоупотребляйте @Input/@Output (максимум 5-6)
+
+### 🏠 Домашнее задание
+
+1. **Создайте компонент** `product-card`:
+   - `@Input({ required: true }) product!: Product`
+   - `@Output() addToCart = new EventEmitter<Product>()`
+   - `@Output() viewDetails = new EventEmitter<number>()`
+2. **Создайте родительский компонент** который:
+   - Передаёт товары в `product-card`
+   - Обрабатывает события `(addToCart)` и `(viewDetails)`
+3. **Используйте Service + Subject** для коммуникации между несвязанными компонентами
+
+📤 **Формат сдачи**: Код всех компонентов + сервиса.
 MARKER,
         ],
         [
@@ -2359,6 +2510,19 @@ export class TabComponent {
 - `@ContentChild` / `@ContentChildren` — доступ к проецированному контенту
 - `ngProjectAs` — смена селектора при структурных директивах
 - Content Projection — основа для компонентов-обёрток (карточки, модалки, табы)
+
+### 🏠 Домашнее задание
+
+1. **Создайте компонент-обёртку** `app-card` с мульти-слот проекцией:
+   - `[cardHeader]` — заголовок
+   - `[cardBody]` — основной контент
+   - `[cardFooter]` — подвал
+2. **Создайте компонент табов** `app-tabs` с `@ContentChildren`:
+   - Каждый таб — отдельный `app-tab` компонент
+   - Клик по заголовку переключает содержимое
+3. **Используйте** эти компоненты на странице профиля
+
+📤 **Формат сдачи**: Код всех компонентов + пример использования.
 MARKER,
         ],
         [
@@ -2525,6 +2689,19 @@ export class ExampleComponent {
 - `{ static: true }` — доступен в ngOnInit
 - `{ static: false }` — доступен в ngAfterViewInit
 - `changes` — Observable на QueryList для отслеживания изменений
+
+### 🏠 Домашнее задание
+
+1. **Создайте форму логина** с `@ViewChild`:
+   - `@ViewChild('emailInput')` для установки фокуса
+   - `@ViewChild('submitBtn', { read: ElementRef })`
+2. **Добавьте @ViewChildren** для списка элементов с QueryList
+3. **Эксперимент**: попробуйте получить доступ к ViewChild в `ngOnInit()` — что будет?
+4. **Ответьте**:
+   - В чём разница между `{ static: true }` и `{ static: false }`?
+   - Когда использовать `@ContentChild` вместо `@ViewChild`?
+
+📤 **Формат сдачи**: Код компонента с демонстрацией всех декораторов.
 MARKER,
         ],
         [
@@ -2701,6 +2878,19 @@ if (environment.production) {
 - `AsyncPipe` — автоматическая интеграция с OnPush
 - `trackBy` — обязателен для производительности списков
 - Иммутабельность — ключ к OnPush
+
+### 🏠 Домашнее задание
+
+1. **Создайте два компонента** — один с `Default`, другой с `OnPush` стратегией
+2. **Проверьте разницу**:
+   - Измените `@Input` объект (мутация vs новый объект)
+   - Посмотрите в консоль сколько раз вызывается метод в шаблоне
+3. **Используйте ChangeDetectorRef**:
+   - `markForCheck()` при асинхронной операции
+   - `detach()` для статического компонента
+4. **Перепишите компонент** с `async` pipe вместо ручных подписок
+
+📤 **Формат сдачи**: Код обоих компонентов + скриншоты/консоль.
 MARKER,
         ],
 
@@ -2724,7 +2914,7 @@ MARKER,
                     ['question' => 'Как получить доступ к DOM-элементу?', 'type' => 'single', 'options' => ['@ViewChild', '@Input', '@Output', '@Injectable'], 'correct_answer' => 0, 'explanation' => '@ViewChild с ElementRef для доступа к DOM-элементам.', 'xp' => 10],
                     ['question' => 'Как принудительно запустить change detection в OnPush?', 'type' => 'single', 'options' => ['this.cdr.detectChanges()', 'this.cdr.markForCheck()', 'Оба варианта', 'Никак'], 'correct_answer' => 2, 'explanation' => 'Оба метода работают, но markForCheck() предпочтительнее.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
 
@@ -2782,7 +2972,7 @@ MARKER,
                     ['question' => 'Какой декоратор слушает события host элемента?', 'type' => 'single', 'options' => ['@Input', '@HostListener', '@Output', '@ViewChild'], 'correct_answer' => 1, 'explanation' => '@HostListener слушает события на host элементе директивы.', 'xp' => 10],
                     ['question' => 'Что делает ViewContainerRef.createEmbeddedView()?', 'type' => 'single', 'options' => ['Создаёт компонент', 'Встраивает шаблон в DOM', 'Создаёт контейнер', 'Удаляет view'], 'correct_answer' => 1, 'explanation' => 'createEmbeddedView создаёт view из TemplateRef и вставляет в DOM.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 5: СЕРВИСЫ И DEPENDENCY INJECTION (4 lessons + quiz) =====================
@@ -2839,7 +3029,7 @@ MARKER,
                     ['question' => 'Что делает withFetch()?', 'type' => 'single', 'options' => ['Включает кэширование', 'Использует fetch вместо XHR', 'Отключает HTTP', 'Включает логирование'], 'correct_answer' => 1, 'explanation' => 'withFetch() переключает HttpClient на fetch API.', 'xp' => 10],
                     ['question' => 'Что такое EnvironmentInjector?', 'type' => 'single', 'options' => ['Инжектор окружения', 'Инжектор для lazy-loaded модулей', 'Глобальный инжектор', 'Инжектор компонента'], 'correct_answer' => 1, 'explanation' => 'EnvironmentInjector для lazy-loaded контекстов (Angular 15+).', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 6: РОУТИНГ (5 lessons + quiz) =====================
@@ -2904,7 +3094,7 @@ MARKER,
                     ['question' => 'Как добавить query параметры?', 'type' => 'single', 'options' => ['queryParams', 'queryParams', 'params', 'fragment'], 'correct_answer' => 0, 'explanation' => '[queryParams]="{page: 1}" для query параметров.', 'xp' => 10],
                     ['question' => 'Что такое PreloadingStrategy?', 'type' => 'single', 'options' => ['Стратегия кэширования', 'Стратегия предзагрузки модулей', 'Стратегия сжатия', 'Стратегия рендеринга'], 'correct_answer' => 1, 'explanation' => 'PreloadingStrategy определяет, какие lazy модули загружать заранее.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
 
@@ -3175,7 +3365,7 @@ export class InvoiceFormComponent {
                     ['question' => 'Как добавить контрол в FormArray?', 'type' => 'single', 'options' => ['push()', 'addControl()', 'insert()', 'append()'], 'correct_answer' => 0, 'explanation' => 'push() добавляет контрол в FormArray.', 'xp' => 10],
                     ['question' => 'Что такое FormRecord?', 'type' => 'single', 'options' => ['Запись формы', 'Форма с динамическими ключами', 'Тип для записи', 'История формы'], 'correct_answer' => 1, 'explanation' => 'FormRecord для форм с неизвестными заранее ключами.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 8: HTTP И API (4 lessons + quiz) =====================
@@ -3372,7 +3562,7 @@ export class FileUploadService {
                     ['question' => 'Что делает HttpInterceptor?', 'type' => 'single', 'options' => ['Middleware для HTTP', 'Сервис для кэширования', 'Компонент для запросов', 'Провайдер для HTTP'], 'correct_answer' => 0, 'explanation' => 'Interceptor — middleware для HTTP запросов.', 'xp' => 10],
                     ['question' => 'Как сделать retry с задержкой?', 'type' => 'single', 'options' => ['retry(3, 1000)', 'retryWhen + delay', 'retryDelay(1000)', 'repeat(3)'], 'correct_answer' => 1, 'explanation' => 'retryWhen с delay для retry с задержкой.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 9: RxJS И OBSERVABLES (4 lessons + quiz) =====================
@@ -3576,7 +3766,7 @@ export class Example {
                     ['question' => 'Какой оператор отменяет предыдущий Observable?', 'type' => 'single', 'options' => ['mergeMap', 'switchMap', 'concatMap', 'exhaustMap'], 'correct_answer' => 1, 'explanation' => 'switchMap отменяет предыдущий внутренний Observable.', 'xp' => 10],
                     ['question' => 'Как автоматически отписаться в Angular 16+?', 'type' => 'single', 'options' => ['takeUntil()', 'takeUntilDestroyed()', 'async pipe', 'unsubscribe()'], 'correct_answer' => 1, 'explanation' => 'takeUntilDestroyed() — автоматическая отписка (Angular 16+).', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 10: ПРОДВИНУТЫЕ ТЕМЫ (3 lessons + quiz) =====================
@@ -3747,7 +3937,7 @@ export class SeoComponent {
                     ['question' => 'Что такое SSR?', 'type' => 'single', 'options' => ['Серверный рендеринг', 'Статический сайт', 'Безопасность', 'Стили'], 'correct_answer' => 0, 'explanation' => 'SSR — Server-Side Rendering.', 'xp' => 10],
                     ['question' => 'Что делает Hydration?', 'type' => 'single', 'options' => ['Увлажняет CSS', 'Делает SSR страницу реактивной', 'Очищает память', 'Ускоряет сборку'], 'correct_answer' => 1, 'explanation' => 'Hydration добавляет реактивность к SSR.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 11: ТЕСТИРОВАНИЕ (2 lessons + quiz) =====================
@@ -3858,7 +4048,7 @@ describe("Login Flow", () => {
                     ['question' => 'Как создать mock сервиса в Jasmine?', 'type' => 'single', 'options' => ['mock()', 'createSpyObj()', 'fake()', 'stub()'], 'correct_answer' => 1, 'explanation' => 'jasmine.createSpyObj() создаёт mock.', 'xp' => 10],
                     ['question' => 'Какой инструмент для E2E тестов?', 'type' => 'single', 'options' => ['Jasmine', 'Cypress', 'Karma', 'Protractor'], 'correct_answer' => 1, 'explanation' => 'Cypress — современный инструмент E2E.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 12: ФИНАЛЬНЫЙ ПРОЕКТ (3 lessons) =====================

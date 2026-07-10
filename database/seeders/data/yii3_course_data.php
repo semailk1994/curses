@@ -131,7 +131,7 @@ MARKER,
             'Установленный PHP 8.1+',
             'Composer',
             'Текстовый редактор (VS Code / PhpStorm)',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'what_you_will_learn' => json_encode([
             'Устанавливать и настраивать Yii3-проект с нуля',
             'Использовать DI-контейнер для управления зависимостями',
@@ -146,13 +146,13 @@ MARKER,
             'Кэширование, очереди, события',
             'Настроить Docker, CI/CD и деплой',
             'Обеспечивать безопасность: XSS, CSRF, SQL-инъекции',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'target_audience' => json_encode([
             'PHP-разработчики с базовыми знаниями ООП',
             'Разработчики Laravel/Symfony, изучающие Yii3',
             'Начинающие backend-разработчики',
             'Те, кто готовит портфолио для трудоустройства',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'technologies' => ['php', 'yii', 'mysql', 'docker'],
     ],
     'lessons' => [
@@ -216,6 +216,15 @@ public function actionIndex(): string
 - Требует PHP 8.1+ и современных практик
 - Сочетает скорость Yii и зрелость Symfony
 - Идеален для высоконагруженных приложений
+### 🏠 Домашнее задание
+
+1. **Изучите историю** — прочитайте про версии Yii 1, Yii 2 и Yii 3, запишите ключевые отличия
+2. **Установка PHP 8.1+** — проверьте версию PHP, при необходимости обновите
+3. **Composer** — убедитесь, что Composer 2.x установлен (composer --version)
+4. **Сравнение** — запишите 3 преимущества Yii3 перед Laravel и Symfony
+
+📤 **Формат сдачи**: Файл с ответами и скриншотом PHP/Composer версий.
+
 MARKER,
         ],
         [
@@ -321,6 +330,15 @@ composer serve
 - Структура похожа на Symfony (app/, config/, public/)
 - `php yii serve` для запуска встроенного сервера
 - Точка входа в `public/index.php`
+### 🏠 Домашнее задание
+
+1. **Установка** — создайте проект через composer create-project yiisoft/yii3-app-basic
+2. **Структура** — изучите структуру проекта (app/, config/, public/, migrations/)
+3. **Запуск** — запустите встроенный сервер через php yii serve
+4. **Первый код** — откройте public/index.php и изучите точку входа
+
+📤 **Формат сдачи**: Скриншот работающего Yii3 приветственной страницы.
+
 MARKER,
         ],
         [
@@ -404,6 +422,15 @@ php yii cache/flush-all
 - `.env` для переменных окружения
 - DI-контейнер для доступа к сервисам
 - `YII_ENV` для переключения окружений
+### 🏠 Домашнее задание
+
+1. **Конфигурация** — изучите файлы в config/, настройте подключение к БД
+2. **.env** — настройте переменные окружения в .env файле
+3. **Параметры** — создайте кастомный параметр в config/params.php
+4. **Консоль** — выполните несколько консольных команд (php yii key/generate и др.)
+
+📤 **Формат сдачи**: Скриншот настроенной конфигурации.
+
 MARKER,
         ],
         [
@@ -507,6 +534,15 @@ public function __construct(private UserService $userService) {}
 - Определяйте зависимости в конструкторе (`private` для свойства)
 - Избегайте Service Locator — используйте DI
 - Symfony DI Container используется в Yii3
+### 🏠 Домашнее задание
+
+1. **DI теория** — объясните разницу между DI и Service Locator своими словами
+2. **Определение** — создайте сервис и зарегистрируйте его в config/services.php
+3. **Инъекция** — используйте DI в контроллере через конструктор
+4. **Псевдоним** — создайте псевдоним для сервиса
+
+📤 **Формат сдачи**: Код сервиса + контроллера с DI.
+
 MARKER,
         ],
         [
@@ -609,6 +645,15 @@ class MyMiddleware implements MiddlewareInterface
 - Middleware выполняется ДО и ПОСЛЕ контроллера
 - Используйте PSR-15 стандарт (`MiddlewareInterface`)
 - Логирование, CORS, аутентификация — типичные middleware
+### 🏠 Домашнее задание
+
+1. **Lifecycle** — нарисуйте схему Request Lifecycle в Yii3
+2. **Middleware** — создайте middleware для логирования времени выполнения
+3. **PSR-15** — убедитесь, что ваш middleware реализует MiddlewareInterface
+4. **Регистрация** — зарегистрируйте middleware в config/web.php
+
+📤 **Формат сдачи**: Схема Lifecycle + код middleware.
+
 MARKER,
         ],
         [
@@ -749,6 +794,15 @@ php yii migrate
 - Представления: обычные PHP-файлы в `app/View/`
 - Миграции: `php yii migrate/create`
 - Встроенный сервер: `php yii serve`
+### 🏠 Домашнее задание
+
+1. **Контроллер** — создайте BlogController с actionIndex и actionView
+2. **Представления** — создайте шаблоны index.php и view.php
+3. **Миграция** — создайте миграцию для таблицы post
+4. **Примените** — выполните php yii migrate и проверьте таблицу в БД
+
+📤 **Формат сдачи**: Код блога + скриншот страницы.
+
 MARKER,
         ],
 
@@ -772,7 +826,7 @@ MARKER,
                     ['question' => 'Что делает Middleware?', 'type' => 'single', 'options' => ['Создаёт маршруты', 'Обрабатывает запросы до/после контроллера', 'Работает с БД', 'Генерирует HTML'], 'correct_answer' => 1, 'explanation' => 'Middleware выполняется до и после контроллера.', 'xp' => 15],
                     ['question' => 'Как запустить встроенный сервер Yii3?', 'type' => 'single', 'options' => ['php serve', 'php yii serve', 'composer start', 'yii run'], 'correct_answer' => 1, 'explanation' => 'php yii serve запускает встроенный сервер.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 2: РОУТИНГ И КОНТРОЛЛЕРЫ (4 lessons) =====================
@@ -877,6 +931,15 @@ $url = $this->urlGenerator->generate('blog/view', ['id' => 42]);
 - Параметры: `{id}`, `{slug:[a-z0-9-]+}`
 - Группировка для общих префиксов и middleware
 - Именованные маршруты для генерации URL
+### 🏠 Домашнее задание
+
+1. **Маршруты** — определите 5 разных маршрутов в config/routes.php
+2. **Параметры** — добавьте маршрут с параметром {id} и {slug}
+3. **Группировка** — сгруппируйте маршруты /admin с префиксом
+4. **Именованные** — используйте name() и сгенерируйте URL через urlGenerator
+
+📤 **Формат сдачи**: Код маршрутов с разными типами.
+
 MARKER,
         ],
         [
@@ -1053,6 +1116,15 @@ class UserController extends AbstractController
 - `$this->request` для данных запроса
 - `$this->session` для сессий и flash-сообщений
 - REST-контроллеры возвращают массивы
+### 🏠 Домашнее задание
+
+1. **CRUD** — создайте PostController с полным CRUD (index, view, create, update, delete)
+2. **REST** — создайте REST-контроллер для API
+3. **Flash** — используйте session flash для сообщений об успехе/ошибке
+4. **Redirect** — используйте redirect() после успешного действия
+
+📤 **Формат сдачи**: Код CRUD-контроллера.
+
 MARKER,
         ],
         [
@@ -1144,6 +1216,15 @@ Route::prefix('admin')
 - Глобальные: в `middleware` массиве конфигурации
 - Локальные: привязываются к маршрутам
 - Цепочка: первый → второй → третий → контроллер
+### 🏠 Домашнее задание
+
+1. **AuthMiddleware** — создайте middleware для проверки аутентификации
+2. **Логирование** — создайте middleware для логирования запросов
+3. **Группировка** — примените middleware к группе /admin маршрутов
+4. **Цепочка** — создайте цепочку из 2-3 middleware для одного маршрута
+
+📤 **Формат сдачи**: Код middleware и маршрутов.
+
 MARKER,
         ],
         [
@@ -1234,6 +1315,15 @@ return [
 - `getStatusCode()` для получения кода ошибки
 - Кастомные страницы ошибок в `ErrorController`
 - Логирование через `Yi\Log`
+### 🏠 Домашнее задание
+
+1. **Ошибки** — создайте экшены, выбрасывающие 404, 403, 400 ошибки
+2. **ErrorController** — создайте кастомный контроллер для отображения ошибок
+3. **Логирование** — настройте сохранение ошибок в файл
+4. **Тест** — проверьте работу всех HTTP-ошибок
+
+📤 **Формат сдачи**: Код ErrorController + скриншот страницы ошибки.
+
 MARKER,
         ],
 
@@ -1255,7 +1345,7 @@ MARKER,
                     ['question' => 'Как получить данные POST-запроса?', 'type' => 'single', 'options' => ['$_POST', '$this->request->post()', '$request->getBody()', 'file_get_contents()'], 'correct_answer' => 1, 'explanation' => '$this->request->post() для получения POST-данных', 'xp' => 15],
                     ['question' => 'Как перенаправить на другой URL?', 'type' => 'single', 'options' => ['header()', 'redirect()', 'Location:', 'forward()'], 'correct_answer' => 1, 'explanation' => '$this->redirect() для перенаправления', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 3: МОДЕЛИ И ACTIVE RECORD (5 lessons) =====================
@@ -1363,6 +1453,15 @@ $post = Post::find()
 - `findOne()` / `findAll()` — поиск
 - `save()` — создание/обновление
 - `delete()` — удаление
+### 🏠 Домашнее задание
+
+1. **Модель** — создайте модель Post, наследующую ActiveRecord
+2. **CRUD** — выполните create, read, update, delete через модель
+3. **Поиск** — найдите записи по условию (where) с сортировкой
+4. **Валидация** — добавьте правила валидации в rules()
+
+📤 **Формат сдачи**: Код модели + примеры CRUD.
+
 MARKER,
         ],
         [
@@ -1456,6 +1555,15 @@ $posts = Post::find()
 - `with()` — жадная загрузка (eager loading)
 - `joinWith()` — JOIN для фильтрации
 - `viaTable()` — связь через промежуточную таблицу
+### 🏠 Домашнее задание
+
+1. **Связи** — создайте модели User и Post со связью HAS_MANY
+2. **Eager loading** — загрузите посты с авторами через with()
+3. **ManyToMany** — создайте связь Post → Tag через viaTable()
+4. **JoinWith** — напишите запрос с JOIN для фильтрации по связанной модели
+
+📤 **Формат сдачи**: Код моделей со связями.
+
 MARKER,
         ],
         [
@@ -1555,6 +1663,15 @@ public function actionCreate(): string
 - `validate{Name}` — кастомные правила
 - `addError()` — добавление ошибки
 - `$model->validate()` — запуск валидации
+### 🏠 Домашнее задание
+
+1. **Правила** — добавьте 5+ правил валидации для модели User
+2. **Кастомный валидатор** — создайте кастомное правило validateUsername
+3. **Ошибки** — выведите ошибки валидации в шаблоне
+4. **Сценарии** — используйте разные наборы правил для создания и обновления
+
+📤 **Формат сдачи**: Код модели с валидацией + шаблон с ошибками.
+
 MARKER,
         ],
         [
@@ -1664,6 +1781,15 @@ class PostCreatedListener
 - Хуки: `EVENT_BEFORE_INSERT`, `EVENT_AFTER_UPDATE` и т.д.
 - Event Dispatcher для слабосвязанных событий
 - Слушатели обрабатывают события в отдельных классах
+### 🏠 Домашнее задание
+
+1. **Scope** — создайте scope findPublished() для Post
+2. **Хуки** — добавьте хук EVENT_BEFORE_INSERT для установки created_at
+3. **Слушатель** — создайте слушатель для события post.created
+4. **Dispatcher** — зарегистрируйте EventDispatcher в конфигурации
+
+📤 **Формат сдачи**: Код scopes, хуков и слушателей.
+
 MARKER,
         ],
         [
@@ -1768,6 +1894,15 @@ Yii3 поддерживает оба подхода через компонен�
 - Yii3 поддерживает оба подхода
 - Для простых проектов — Active Record
 - Для сложных — Data Mapper
+### 🏠 Домашнее задание
+
+1. **Чистая модель** — создайте модель User без зависимости от БД
+2. **Mapper** — создайте UserMapper с методами find, save, delete
+3. **Сравнение** — запишите 3 плюса и 3 минуса Data Mapper vs Active Record
+4. **Выбор** — для какого проекта вы бы выбрали Data Mapper, а для какого — Active Record?
+
+📤 **Формат сдачи**: Код Data Mapper + ответы на вопросы.
+
 MARKER,
         ],
 
@@ -1789,7 +1924,7 @@ MARKER,
                     ['question' => 'Как добавить ошибку валидации?', 'type' => 'single', 'options' => ['addError()', 'setError()', 'validate()', 'fail()'], 'correct_answer' => 0, 'explanation' => 'addError() добавляет ошибку к атрибуту.', 'xp' => 10],
                     ['question' => 'Какой хук выполняется после вставки?', 'type' => 'single', 'options' => ['before_insert', 'after_insert', 'before_save', 'after_save'], 'correct_answer' => 1, 'explanation' => 'after_insert выполняется после вставки в БД.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 4: РАБОТА С БД (4 lessons) =====================
@@ -1897,6 +2032,15 @@ $pages = ceil($total / $perPage);
 - `leftJoin()` для JOIN
 - `groupBy()` / `having()` для группировки
 - `offset()` / `limit()` для пагинации
+### 🏠 Домашнее задание
+
+1. **SELECT** — выполните запрос с select, from, where, orderBy, limit
+2. **JOIN** — используйте leftJoin для объединения двух таблиц
+3. **Группировка** — выполните группировку с подсчётом (COUNT, AVG)
+4. **Пагинация** — реализуйте пагинацию с offset/limit
+
+📤 **Формат сдачи**: Код запросов с Query Builder.
+
 MARKER,
         ],
         [
@@ -2027,6 +2171,15 @@ class UserSeeder extends Seeder
 - `php yii migrate/create` для создания миграций
 - `safeUp()` / `safeDown()` для безопасного выполнения
 - Сидеры для заполнения тестовыми данными
+### 🏠 Домашнее задание
+
+1. **Миграция** — создайте миграцию для таблицы user
+2. **Транзакция** — реализуйте перевод средств между счетами через транзакцию
+3. **Откат** — проверьте rollBack при ошибке
+4. **Сидер** — создайте миграцию-сидер с тестовыми данными
+
+📤 **Формат сдачи**: Код миграций и транзакций.
+
 MARKER,
         ],
         [
@@ -2119,6 +2272,15 @@ class m240101_120002_seed_posts extends Migration
 - Faker для генерации реалистичных данных
 - `php yii migrate` для применения
 - Не используйте сидеры в продакшене
+### 🏠 Домашнее задание
+
+1. **Сидер** — создайте сидер для заполнения таблицы post 10 записями
+2. **Faker** — установите fakerphp/faker и сгенерируйте 100 постов
+3. **Разнообразие** — используйте faker для разных типов данных (name, text, date, number)
+4. **Запуск** — выполните php yii migrate и проверьте данные в БД
+
+📤 **Формат сдачи**: Код сидера + скриншот данных в БД.
+
 MARKER,
         ],
         [
@@ -2204,6 +2366,15 @@ $count = Yii::$app->db->getPDO()->getAttribute(\PDO::ATTR_EMULATE_PREPARES);
 - `joinWith()` для JOIN и фильтрации
 - `cache()` для кэширования результатов
 - Профилирование для поиска узких мест
+### 🏠 Домашнее задание
+
+1. **N+1** — найдите и исправьте N+1 проблему в своём коде
+2. **Eager loading** — используйте with() для оптимизации запросов
+3. **Индекс** — создайте индекс в миграции для часто используемого поля
+4. **Кэш** — закэшируйте запрос на 1 час через cache()
+
+📤 **Формат сдачи**: Код с оптимизацией запросов.
+
 MARKER,
         ],
 
@@ -2224,7 +2395,7 @@ MARKER,
                     ['question' => 'Как начать транзакцию?', 'type' => 'single', 'options' => ['begin()', 'startTransaction()', 'beginTransaction()', 'lock()'], 'correct_answer' => 2, 'explanation' => 'beginTransaction() для начала транзакции.', 'xp' => 10],
                     ['question' => 'Как кэшировать запрос?', 'type' => 'single', 'options' => ['cache()', 'remember()', 'memo()', 'redis()'], 'correct_answer' => 0, 'explanation' => 'cache() для кэширования результата запроса.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 5: ПРЕДСТАВЛЕНИЯ И ШАБЛОНЫ (4 lessons) =====================
@@ -2325,6 +2496,15 @@ public function actionIndex(): string
 - Twig — альтернатива с простым синтаксисом
 - Макеты (`layouts/`) для общей структуры страниц
 - `$this->title`, `$this->head()`, `$this->body()` для макета
+### 🏠 Домашнее задание
+
+1. **Макет** — создайте layout с header, main, footer
+2. **Рендер** — используйте разные макеты для разных страниц
+3. **Twig** — установите yiisoft/yii2-twig и напишите шаблон на Twig
+4. **Сравнение** — какой шаблонизатор вам нравится больше и почему?
+
+📤 **Формат сдачи**: Код макета и шаблонов.
+
 MARKER,
         ],
         [
@@ -2461,6 +2641,15 @@ class ActiveForm
 - `widget()` статический метод для запуска
 - `run()` для генерации HTML
 - Активные формы для валидации
+### 🏠 Домашнее задание
+
+1. **Виджет меню** — создайте виджет Menu с настраиваемыми пунктами
+2. **Виджет Alert** — создайте виджет для flash-сообщений
+3. **ActiveForm** — создайте виджет формы с поддержкой валидации
+4. **Использование** — примените виджеты в шаблонах
+
+📤 **Формат сдачи**: Код виджетов + примеры использования.
+
 MARKER,
         ],
         [
@@ -2563,6 +2752,15 @@ class BootstrapAsset extends AssetBundle
 - `register()` для подключения
 - CDN для внешних библиотек
 - `$this->registerCss()` / `$this->registerJs()` для inline
+### 🏠 Домашнее задание
+
+1. **AssetBundle** — создайте AppAsset с CSS и JS файлами
+2. **CDN** — подключите Bootstrap через CDN
+3. **Inline** — используйте registerCss() и registerJs() в шаблоне
+4. **Зависимости** — настройте зависимости между AssetBundle (через $depends)
+
+📤 **Формат сдачи**: Код AssetBundle + скриншот страницы со стилями.
+
 MARKER,
         ],
         [
@@ -2652,6 +2850,15 @@ return [
 - `$this->render()` для рендеринга тайлов
 - Темы для визуальных стилей
 - Переключение тем динамически
+### 🏠 Домашнее задание
+
+1. **Тайлы** — создайте тайл sidebar.php и используйте его через render()
+2. **Тема** — создайте тему dark с тёмным макетом
+3. **Переключение** — реализуйте переключение темы в контроллере
+4. **Настройки** — сохраняйте выбранную тему в сессии
+
+📤 **Формат сдачи**: Код тайлов и темы + скриншот.
+
 MARKER,
         ],
 
@@ -2672,7 +2879,7 @@ MARKER,
                     ['question' => 'Как вывести flash-сообщение?', 'type' => 'single', 'options' => ['session->getFlash()', 'session->flash()', 'getFlash()', 'flash()'], 'correct_answer' => 0, 'explanation' => 'session->getFlash() для получения flash-сообщения.', 'xp' => 15],
                     ['question' => 'Как использовать Twig?', 'type' => 'single', 'options' => ['По умолчанию', 'Установить пакет', 'Включить в конфиге', 'Написать расширение'], 'correct_answer' => 1, 'explanation' => 'Нужно установить yiisoft/yii2-twig.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 6: АУТЕНТИФИКАЦИЯ И АВТОРИЗАЦИЯ (4 lessons) =====================
@@ -2806,6 +3013,15 @@ public function actionLogout(): \Psr\Http\Message\ResponseInterface
 - `validatePassword()` для проверки пароля
 - `Yii::$app->user->login()` для входа
 - `Yii::$app->user->logout()` для выхода
+### 🏠 Домашнее задание
+
+1. **Identity** — реализуйте IdentityInterface в модели User
+2. **Регистрация** — создайте форму и экшен для регистрации
+3. **Вход** — создайте форму логина с проверкой пароля
+4. **Выход** — добавьте кнопку выхода с logout()
+
+📤 **Формат сдачи**: Полный код аутентификации.
+
 MARKER,
         ],
         [
@@ -2925,6 +3141,15 @@ if ($user->getStatus() === 1) {
 - `addChild()` для наследования
 - `can()` для проверки разрешений
 - `assign()` для назначения роли пользователю
+### 🏠 Домашнее задание
+
+1. **Роли** — создайте роли user и admin с разными разрешениями
+2. **Разрешения** — добавьте разрешения createPost, updatePost, deletePost
+3. **Назначение** — назначьте роли пользователям через assign()
+4. **Проверка** — используйте can() в контроллере и шаблоне
+
+📤 **Формат сдачи**: Код RBAC + примеры проверки.
+
 MARKER,
         ],
         [
@@ -3003,6 +3228,15 @@ class AuthController extends AbstractController
 - Google, GitHub, Facebook и другие провайдеры
 - Сохранение `social_id` и `provider` в БД
 - Автоматическое создание пользователя при первом входе
+### 🏠 Домашнее задание
+
+1. **Установка** — установите yiisoft/yii2-authclient
+2. **Google** — настройте вход через Google (получите clientId и clientSecret)
+3. **GitHub** — настройте вход через GitHub
+4. **Обработка** — создайте контроллер для обработки OAuth ответа
+
+📤 **Формат сдачи**: Код социальной авторизации + скриншот кнопок входа.
+
 MARKER,
         ],
         [
@@ -3094,6 +3328,15 @@ class TwoFactorMiddleware implements MiddlewareInterface
 - Google Authenticator / Authy для генерации кодов
 - `verifyKey()` для проверки кода
 - Middleware для принудительной проверки
+### 🏠 Домашнее задание
+
+1. **2FA** — реализуйте настройку двухфакторной аутентификации
+2. **QR-код** — сгенерируйте QR-код для Google Authenticator
+3. **Проверка** — создайте экшен для проверки кода
+4. **Middleware** — создайте middleware для принудительной проверки 2FA
+
+📤 **Формат сдачи**: Код 2FA + скриншот настройки.
+
 MARKER,
         ],
 
@@ -3114,7 +3357,7 @@ MARKER,
                     ['question' => 'Как войти через социальную сеть?', 'type' => 'single', 'options' => ['yii2-authclient', 'yii2-social', 'yii2-login', 'yii2-oauth'], 'correct_answer' => 0, 'explanation' => 'yii2-authclient для социальной авторизации.', 'xp' => 10],
                     ['question' => 'Как проверить пароль?', 'type' => 'single', 'options' => ['password_verify()', 'checkPassword()', 'validate()', 'verify()'], 'correct_answer' => 0, 'explanation' => 'password_verify() для проверки хеша пароля.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 7: REST API (4 lessons) =====================
@@ -3253,6 +3496,15 @@ Route::prefix('api')
 - HTTP-методы: GET, POST, PUT, DELETE
 - Статус-коды: 200, 201, 204, 404, 422
 - JSON для всех ответов
+### 🏠 Домашнее задание
+
+1. **REST** — создайте REST-контроллер для модели Post
+2. **CRUD** — реализуйте все CRUD операции через REST
+3. **Статусы** — используйте правильные HTTP статус-коды
+4. **JSON** — возвращайте структурированные JSON-ответы
+
+📤 **Формат сдачи**: Код REST API + тесты через curl/Postman.
+
 MARKER,
         ],
         [
@@ -3370,6 +3622,15 @@ Route::prefix('api')
 - `Authorization: Bearer {token}` в заголовке
 - Middleware для проверки токена
 - Токен содержит user_id и время истечения
+### 🏠 Домашнее задание
+
+1. **JWT** — установите firebase/php-jwt, настройте генерацию токенов
+2. **Логин** — создайте POST /api/login, возвращающий JWT токен
+3. **Middleware** — создайте JwtAuthMiddleware для проверки токена
+4. **Защита** — защитите REST-маршруты с помощью middleware
+
+📤 **Формат сдачи**: Код JWT аутентификации + тесты.
+
 MARKER,
         ],
         [
@@ -3458,6 +3719,15 @@ public function actionIndex(): array
 - Header-версионирование: `Accept-Version: 2.0`
 - Каждая версия — отдельный контроллер
 - Старые версии поддерживаются какое-то время
+### 🏠 Домашнее задание
+
+1. **V1** — создайте API v1 с базовым функционалом
+2. **V2** — создайте API v2 с пагинацией и дополнительными полями
+3. **Маршруты** — настройте маршруты для v1 и v2 с разными префиксами
+4. **Миграция** — напишите план миграции клиентов с v1 на v2
+
+📤 **Формат сдачи**: Код двух версий API + план миграции.
+
 MARKER,
         ],
         [
@@ -3536,6 +3806,15 @@ class PostController extends AbstractController
 - Аннотации `@OA\Get`, `@OA\Post` в PHPDoc
 - Автоматическая генерация документации
 - Интерактивный UI для тестирования API
+### 🏠 Домашнее задание
+
+1. **Setup** — установите yiisoft/yii2-swagger и настройте модуль
+2. **Аннотации** — добавьте @OA аннотации ко всем REST-эндпоинтам
+3. **Описание** — добавьте описание API, версию, автора
+4. **Тест** — откройте /swagger и проверьте интерактивную документацию
+
+📤 **Формат сдачи**: Скриншот Swagger UI с документацией.
+
 MARKER,
         ],
 
@@ -3556,7 +3835,7 @@ MARKER,
                     ['question' => 'Как версионировать API через URL?', 'type' => 'single', 'options' => ['/api/posts', '/api/v1/posts', '/v1/api/posts', '/posts/v1'], 'correct_answer' => 1, 'explanation' => '/api/v1/posts для URL-версионирования.', 'xp' => 10],
                     ['question' => 'Что такое OpenAPI?', 'type' => 'single', 'options' => ['Библиотека', 'Стандарт документации API', 'Фреймворк', 'Протокол'], 'correct_answer' => 1, 'explanation' => 'OpenAPI — стандарт документирования REST API.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 8: ТЕСТИРОВАНИЕ (4 lessons) =====================
@@ -3988,7 +4267,7 @@ MARKER,
                     ['question' => 'Что такое functional тест?', 'type' => 'single', 'options' => ['Тест функции', 'Тест entire HTTP-запроса', 'Тест БД', 'Тест API'], 'correct_answer' => 1, 'explanation' => 'Functional тест проверяет entire HTTP-запрос.', 'xp' => 15],
                     ['question' => 'Как запустить тесты?', 'type' => 'single', 'options' => ['php test', './vendor/bin/phpunit', 'composer test', 'yii test'], 'correct_answer' => 1, 'explanation' => './vendor/bin/phpunit для запуска тестов.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 9: ПРОДВИНУТЫЕ ТЕМЫ (4 lessons) =====================
@@ -4436,7 +4715,7 @@ MARKER,
                     ['question' => 'Какой кэш самый быстрый?', 'type' => 'single', 'options' => ['Файловый', 'APCu', 'Redis', 'Memcached'], 'correct_answer' => 1, 'explanation' => 'APCu — самый быстрый (в оперативной памяти).', 'xp' => 15],
                     ['question' => 'Как запустить обработчик очереди?', 'type' => 'single', 'options' => ['php yii queue/run', 'php yii queue/listen', 'php queue:start', 'composer queue'], 'correct_answer' => 1, 'explanation' => 'php yii queue/listen для обработки очереди.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 10: БЕЗОПАСНОСТЬ (3 lessons) =====================
@@ -4733,7 +5012,7 @@ MARKER,
                     ['question' => 'Какой заголовок защищает от clickjacking?', 'type' => 'single', 'options' => ['X-XSS-Protection', 'X-Frame-Options', 'Content-Security-Policy', 'X-Content-Type-Options'], 'correct_answer' => 1, 'explanation' => 'X-Frame-Options для защиты от clickjacking.', 'xp' => 15],
                     ['question' => 'Как создать безопасное имя файла?', 'type' => 'single', 'options' => ['uniqid()', 'bin2hex(random_bytes(16))', 'md5(time())', 'rand()'], 'correct_answer' => 1, 'explanation' => 'bin2hex(random_bytes(16)) для безопасных имён.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 11: DOCKER И ДЕПЛОЙ (3 lessons) =====================
@@ -5048,7 +5327,7 @@ MARKER,
                     ['question' => 'Какой веб-сервер для Yii3?', 'type' => 'single', 'options' => ['Apache', 'Nginx + PHP-FPM', 'IIS', 'Tomcat'], 'correct_answer' => 1, 'explanation' => 'Nginx + PHP-FPM — рекомендуемая связка.', 'xp' => 10],
                     ['question' => 'Как проверить конфигурацию Nginx?', 'type' => 'single', 'options' => ['nginx test', 'nginx -t', 'nginx check', 'nginx validate'], 'correct_answer' => 1, 'explanation' => 'nginx -t для проверки конфигурации.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 12: ФИНАЛЬНЫЙ ПРОЕКТ (2 lessons) =====================

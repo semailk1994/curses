@@ -669,7 +669,7 @@ CONTENT
                     ['question' => 'Что такое *args в функции?', 'type' => 'single', 'options' => ['Именованные аргументы', 'Позиционные аргументы variable length', 'Аргумент по умолчанию', 'Возвращаемое значение'], 'correct_answer' => 1, 'explanation' => '*args собирает неименованные аргументы в кортеж.', 'xp' => 5],
                     ['question' => 'Зачем ООП в Data Science?', 'type' => 'single', 'options' => ['Для красоты', 'Для организации кода моделей и пайплайнов', 'Для скорости', 'Не нужен'], 'correct_answer' => 1, 'explanation' => 'ООП позволяет создавать переиспользуемые классы моделей и пайплайны.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ];
 
         // ═══════════════════════════════════════════════════════
@@ -2587,7 +2587,7 @@ CONTENT
                     ['question' => 'Какой инструмент используется для трекинга ML-экспериментов?', 'type' => 'single', 'options' => ['Docker', 'MLflow', 'Git', 'Redis'], 'correct_answer' => 1, 'explanation' => 'MLflow позволяет логировать параметры, метрики и модели.', 'xp' => 10],
                     ['question' => 'Что делает Dropout в нейросети?', 'type' => 'single', 'options' => ['Удаляет данные', 'Регуляризация — случайное отключение нейронов', 'Увеличивает точность', 'Скорость обучения'], 'correct_answer' => 1, 'explanation' => 'Dropout случайно отключает нейронов при обучении, предотвращая переобучение.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ];
 
         // ═══════════════════════════════════════════════════════
@@ -2876,7 +2876,7 @@ CONTENT
                     ['question' => 'Как сохранить модель sklearn?', 'type' => 'single', 'options' => ['model.save()', 'joblib.dump(model, "file.pkl")', 'pickle.save()', 'model.export()'], 'correct_answer' => 1, 'explanation' => 'joblib.dump() — стандартный способ сохранения sklearn моделей.', 'xp' => 5],
                     ['question' => 'Какой фреймворк для deep learning?', 'type' => 'single', 'options' => ['Pandas', 'PyTorch', 'Flask', 'SQLAlchemy'], 'correct_answer' => 1, 'explanation' => 'PyTorch — популярный фреймворк для глубокого обучения от Meta.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ];
 
         // ═══════════════════════════════════════════════════════

@@ -130,7 +130,7 @@ MARKER,
             'VS Code или PhpStorm',
             'Базовые знания HTML',
             'Желание учиться и практиковаться каждый день',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'what_you_will_learn' => json_encode([
             'Писать чистый PHP-код со строгой типизацией',
             'Использовать ООП: классы, интерфейсы, трейты, enum, readonly',
@@ -143,13 +143,13 @@ MARKER,
             'Использовать Composer и PSR-4 автозагрузку',
             'Отлаживать через Xdebug и PHPStan',
             'Знать различия PHP 7.4 vs 8.0 vs 8.1 vs 8.2+',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'target_audience' => json_encode([
             'Новички в программировании (с нуля)',
             'Frontend-разработчики (HTML/CSS/JS) желающие стать fullstack',
             'Начинающие PHP-разработчики для систематизации знаний',
             'Все, кто хочет научиться создавать веб-приложения',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'technologies' => ['php'],
     ],
     'lessons' => [
@@ -1091,7 +1091,7 @@ MARKER,
                     ['question' => 'Какой суперглобал содержит URL параметры?', 'type' => 'single', 'options' => ['$_POST', '$_GET', '$_SERVER', '$_ENV'], 'correct_answer' => 1, 'explanation' => '$_GET содержит параметры из строки запроса URL.', 'xp' => 10],
                     ['question' => 'Почему extract() опасен?', 'type' => 'single', 'options' => ['Медленный', 'Может перезаписать существующие переменные', 'Не работает с массивами', 'Устарел'], 'correct_answer' => 1, 'explanation' => 'extract() создаёт переменные из массива, что может перезаписать существующие.', 'xp' => 20],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 2: СТРОКИ И КОДИРОВКИ (3 lessons) =====================
         [
@@ -1529,7 +1529,7 @@ MARKER,
                     ['question' => 'Что вернёт mb_strlen("😀")?', 'type' => 'single', 'options' => ['4', '1', '2', '0'], 'correct_answer' => 1, 'explanation' => 'mb_strlen считает символы (codepoints), а эмодзи — 1 символ.', 'xp' => 20],
                     ['question' => 'Как заменить все вхождения по регулярному выражению?', 'type' => 'single', 'options' => ['str_replace', 'preg_replace', 'strtr', 'substr_replace'], 'correct_answer' => 1, 'explanation' => 'preg_replace для замены по регулярному выражению.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 3: МАССИВЫ (3 lessons) =====================
         [
@@ -1899,7 +1899,7 @@ MARKER,
                     ['question' => 'Сколько будет array_reduce([1,2,3], fn($c,$i)=>$c+$i, 0)?', 'type' => 'single', 'options' => ['3', '6', '0', '9'], 'correct_answer' => 1, 'explanation' => '1+2+3 = 6', 'xp' => 15],
                     ['question' => 'Что сохраняет array_filter?', 'type' => 'single', 'options' => ['Только значения', 'Только ключи', 'Ключи (нужен array_values)', 'Ничего'], 'correct_answer' => 2, 'explanation' => 'array_filter сохраняет ключи, array_values сбрасывает их.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 4: ФУНКЦИИ И ГЕНЕРАТОРЫ (4 lessons) =====================
         [
@@ -2373,7 +2373,7 @@ MARKER,
                     ['question' => 'Что делает мемоизация?', 'type' => 'single', 'options' => ['Ускоряет циклы', 'Кэширует результаты рекурсии', 'Оптимизирует память', 'Удаляет дубликаты'], 'correct_answer' => 1, 'explanation' => 'Мемоизация кэширует результаты вызовов, избегая повторных вычислений.', 'xp' => 15],
                     ['question' => 'Что такое variadic параметр (...$args)?', 'type' => 'single', 'options' => ['Массив всех аргументов', 'Последний аргумент', 'Обязательный аргумент', 'Дефолтный'], 'correct_answer' => 0, 'explanation' => '...$args собирает все переданные аргументы в массив.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 5: ФАЙЛЫ, ПОТОКИ, ДИРЕКТОРИИ (3 lessons) =====================
         [
@@ -2647,7 +2647,7 @@ MARKER,
                     ['question' => 'Как безопасно сохранить загруженный файл?', 'type' => 'single', 'options' => ['copy()', 'move_uploaded_file()', 'file_put_contents()', 'rename()'], 'correct_answer' => 1, 'explanation' => 'move_uploaded_file — безопасная функция для загрузок.', 'xp' => 15],
                     ['question' => 'Какая функция находит файлы по шаблону?', 'type' => 'single', 'options' => ['find()', 'glob()', 'search()', 'match()'], 'correct_answer' => 1, 'explanation' => 'glob ищет файлы по шаблону Unix.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 6: HTTP, ФОРМЫ, СЕССИИ (4 lessons) =====================
         [
@@ -3062,7 +3062,7 @@ MARKER,
                 'passing_score' => 70,
                 'questions' => [
                     ['question' => 'Какой суперглобал содержит данные POST?', 'type' => 'single', 'options' => ['$_GET', '$_POST', '$_SERVER', '$_REQUEST'], 'correct_answer' => 1, 'explanation' => '$_POST содержит данные POST-запроса.', 'xp' => 5],
-                    ['question' => 'Как безопасно получить значение из $_GET?', 'type' => 'single', 'options' => ['$_GET["key"]', '$_GET["key"] ?? default', 'get($_GET["key"])', 'empty($_GET["key"])'], 'correct_answer' => 1, 'explanation' => 'Используйте ?? для значения по умолчанию.', 'xp' => 10],
+                    ['question' => 'Как безопасно получить значение из $_GET?', 'type' => 'single', 'options' => ['$_GET["key"]', '$_GET["key"] ?? "default"', 'filter_input(INPUT_GET, "key")', 'empty($_GET["key"])'], 'correct_answer' => 1, 'explanation' => 'Используйте ?? для значения по умолчанию.', 'xp' => 10],
                     ['question' => 'Что делает session_regenerate_id()?', 'type' => 'single', 'options' => ['Удаляет сессию', 'Обновляет ID сессии', 'Создаёт cookie', 'Проверяет сессию'], 'correct_answer' => 1, 'explanation' => 'Регенерация ID предотвращает фиксацию сессии.', 'xp' => 15],
                     ['question' => 'Какой HTTP статус для успешного создания ресурса?', 'type' => 'single', 'options' => ['200', '201', '204', '301'], 'correct_answer' => 1, 'explanation' => '201 Created — стандарт для создания ресурса.', 'xp' => 10],
                     ['question' => 'Как прочитать JSON тело запроса?', 'type' => 'single', 'options' => ['$_POST', '$_GET', 'file_get_contents("php://input")', '$HTTP_RAW_POST_DATA'], 'correct_answer' => 2, 'explanation' => 'php://input читает сырое тело запроса.', 'xp' => 15],
@@ -3442,7 +3442,7 @@ MARKER,
                     ['question' => 'Как обратиться к статическому методу?', 'type' => 'single', 'options' => ['$this::method()', 'self::method()', '->method()', 'Class::method()'], 'correct_answer' => 3, 'explanation' => 'Через :: или self:: из класса.', 'xp' => 10],
                     ['question' => 'Что делает __invoke?', 'type' => 'single', 'options' => ['Вызывает метод', 'Делает объект вызываемым', 'Создаёт объект', 'Удаляет объект'], 'correct_answer' => 1, 'explanation' => 'Объект с __invoke можно вызвать как функцию.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 8: ООП — ПРОДВИНУТЫЙ (5 lessons) =====================
         [
@@ -3943,7 +3943,7 @@ MARKER,
                     ['question' => 'Что делает принцип Open/Closed?', 'type' => 'single', 'options' => ['Открыт для изменений', 'Открыт для расширения, закрыт для изменения', 'Закрыт для всего', 'Открыт только для чтения'], 'correct_answer' => 1, 'explanation' => 'O — открыт для расширения новыми классами, закрыт для модификации.', 'xp' => 15],
                     ['question' => 'Какой паттерн гарантирует один экземпляр?', 'type' => 'single', 'options' => ['Factory', 'Singleton', 'Repository', 'Builder'], 'correct_answer' => 1, 'explanation' => 'Singleton — паттерн для единственного экземпляра.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 9: MYSQL И PDO (4 lessons) =====================
         [
@@ -4227,7 +4227,7 @@ MARKER,
                     ['question' => 'Какой fetch mode создаёт объекты класса?', 'type' => 'single', 'options' => ['FETCH_ASSOC', 'FETCH_OBJ', 'FETCH_CLASS', 'FETCH_INTO'], 'correct_answer' => 2, 'explanation' => 'FETCH_CLASS создаёт объекты указанного класса.', 'xp' => 10],
                     ['question' => 'Что делает rollBack()?', 'type' => 'single', 'options' => ['Сохраняет изменения', 'Отменяет транзакцию', 'Закрывает соединение', 'Удаляет данные'], 'correct_answer' => 1, 'explanation' => 'rollBack отменяет все изменения в транзакции.', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 10: БЕЗОПАСНОСТЬ (3 lessons) =====================
         [
@@ -4424,7 +4424,7 @@ MARKER,
                     ['question' => 'Как безопасно сравнить CSRF токены?', 'type' => 'single', 'options' => ['===', 'hash_equals()', '==', 'strcmp()'], 'correct_answer' => 1, 'explanation' => 'hash_equals защищает от timing-атак.', 'xp' => 15],
                     ['question' => 'Какая настройка скрывает PHP из заголовков?', 'type' => 'single', 'options' => ['display_errors = Off', 'expose_php = Off', 'session.cookie_httponly', 'Все'], 'correct_answer' => 1, 'explanation' => 'expose_php убирает X-Powered-By заголовок.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 11: COMPOSER (3 lessons) =====================
         [
@@ -4648,7 +4648,7 @@ MARKER,
                     ['question' => 'Что означает ^1.2.3?', 'type' => 'single', 'options' => ['Только 1.2.3', '>=1.2.3 <2.0.0', '>=1.0.0', 'Любая версия'], 'correct_answer' => 1, 'explanation' => '^ — совместимые обновления до мажорной версии.', 'xp' => 15],
                     ['question' => 'Где публикуют PHP пакеты?', 'type' => 'single', 'options' => ['npm', 'Packagist', 'PyPI', 'Maven'], 'correct_answer' => 1, 'explanation' => 'Packagist.org — реестр PHP-пакетов.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 12: ИСКЛЮЧЕНИЯ И ОТЛАДКА (3 lessons) =====================
         [
@@ -4892,7 +4892,7 @@ MARKER,
                     ['question' => 'Какой уровень Monolog для ошибок?', 'type' => 'single', 'options' => ['debug', 'error', 'warning', 'critical'], 'correct_answer' => 1, 'explanation' => 'error — для ошибок.', 'xp' => 10],
                     ['question' => 'Что делает PHPStan?', 'type' => 'single', 'options' => ['Запускает тесты', 'Статический анализ кода', 'Профилирует', 'Отлаживает'], 'correct_answer' => 1, 'explanation' => 'PHPStan находит ошибки в коде без его выполнения.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 13: ТЕСТИРОВАНИЕ (2 lessons + quiz) =====================
         [
@@ -5083,7 +5083,7 @@ MARKER,
                     ['question' => 'Какой порядок TDD?', 'type' => 'single', 'options' => ['RED → GREEN → REFACTOR', 'GREEN → RED → REFACTOR', 'REFACTOR → RED → GREEN', 'GREEN → REFACTOR → RED'], 'correct_answer' => 0, 'explanation' => 'TDD: сначала тест (RED), потом реализация (GREEN), потом рефакторинг.', 'xp' => 15],
                     ['question' => 'Чем Mock отличается от Stub?', 'type' => 'single', 'options' => ['Ничем', 'Mock проверяет вызовы, Stub возвращает данные', 'Stub проверяет, Mock возвращает', 'Mock быстрее'], 'correct_answer' => 1, 'explanation' => 'Mock проверяет взаимодействие, Stub возвращает данные.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 14: ПРОДВИНУТЫЕ ТЕМЫ (3 lessons) =====================
         [
@@ -5119,7 +5119,7 @@ if ($httpCode === 200) {
 $ch = curl_init('https://api.example.com/orders');
 curl_setopt_array($ch, [
     CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => json_encode(['product' => 'PHP Course', 'price' => 29.99]),
+    CURLOPT_POSTFIELDS => json_encode(['product' => 'PHP Course', 'price' => 29.99], JSON_UNESCAPED_UNICODE),
     CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer token123'],
     CURLOPT_RETURNTRANSFER => true,
 ]);
@@ -5224,7 +5224,7 @@ $redis->incr('page_views');
 $redis->incrby('user:42:score', 10);
 
 // Очередь (список)
-$redis->lpush('tasks', json_encode(['type' => 'email', 'to' => 'user@mail.com']));
+$redis->lpush('tasks', json_encode(['type' => 'email', 'to' => 'user@mail.com'], JSON_UNESCAPED_UNICODE));
 $task = $redis->rpop('tasks');
 
 // Set (уникальные значения)
@@ -5327,7 +5327,7 @@ MARKER,
                     ['question' => 'Что такое APCu?', 'type' => 'single', 'options' => ['База данных', 'Кэш в памяти PHP', 'HTTP-клиент', 'Шаблонизатор'], 'correct_answer' => 1, 'explanation' => 'APCu — Alternative PHP Cache, кэш в памяти.', 'xp' => 10],
                     ['question' => 'Какая библиотека для работы с изображениями с чистым API?', 'type' => 'single', 'options' => ['GD', 'Imagick', 'Intervention', 'ImageMagick'], 'correct_answer' => 2, 'explanation' => 'Intervention предоставляет удобный fluent API.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
         // ===================== MODULE 15: ФИНАЛЬНЫЙ ПРОЕКТ (2 lessons) =====================
         [
@@ -5535,7 +5535,7 @@ MARKER,
                     ['question' => 'Как защититься от XSS?', 'type' => 'single', 'options' => ['htmlspecialchars()', 'strip_tags()', 'urlencode()', 'addslashes()'], 'correct_answer' => 0, 'explanation' => 'htmlspecialchars экранирует HTML-символы.', 'xp' => 10],
                     ['question' => 'Что такое Dependency Injection?', 'type' => 'single', 'options' => ['Инъекция SQL', 'Внедрение зависимостей', 'Зависимость от БД', 'Тип данных'], 'correct_answer' => 1, 'explanation' => 'DI — передача зависимостей извне в класс.', 'xp' => 20],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
     ],
 ];

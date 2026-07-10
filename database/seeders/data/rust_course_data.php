@@ -93,7 +93,7 @@ COURSE_DATA,
             'Понимание основ stack/heap памяти',
             'Установленный Rust (через rustup)',
             'VS Code с rust-analyzer или CLion + intellij-rust',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'what_you_will_learn' => json_encode([
             'Rust: синтаксис, типы, pattern matching, итераторы',
             'Ownership: владение, заимствование, lifetimes',
@@ -109,14 +109,14 @@ COURSE_DATA,
             'Производительность: профилирование, оптимизация',
             'БД: PostgreSQL, SQLite, Redis через sqlx/diesel',
             'Макросы: декларативные и procedural macros',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'target_audience' => json_encode([
             'C++/Go разработчики для перехода на Rust',
             'Системные программисты для безопасного кода',
             'Web-разработчики для high-performance бэкенда',
             'Blockchain/Solidity разработчики',
             'Все, кто хочет писать быстрый и безопасный код',
-        ]),
+        ], JSON_UNESCAPED_UNICODE),
         'technologies' => [
             'rust', 'docker', 'git', 'postgresql', 'sqlite',
             'linux', 'nginx', 'redis', 'wasm', 'typescript',
@@ -294,6 +294,15 @@ fn main() {
 cargo run
 // Output: Hello, Cargo!
 ```
+### 🏠 Домашнее задание
+
+1. **Установите Rust** — через rustup.rs, проверьте: rustc --version, cargo --version
+2. **Создайте проект** — cargo new hello-rust и изучите структуру
+3. **Напишите программу** — добавьте переменные, константы, shadowing
+4. **Clippy** — запустите cargo clippy и исправьте замечания
+
+📤 **Формат сдачи**: Скриншот cargo run с выводом программы.
+
 COURSE_DATA,
         ],
         [
@@ -477,6 +486,15 @@ fn main() {
     println!("{}", apply(|x| x * 2, 5)); // 10
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Все типы** — объявите переменные всех скалярных и составных типов
+2. **Выражения** — используйте if как выражение, верните значение в переменную
+3. **Match** — напишите match для чисел (один, два-три, 4-10, остальные)
+4. **Функции** — создайте generic-функцию first, возвращающую первый элемент среза
+
+📤 **Формат сдачи**: Файл `types.rs` с кодом.
+
 COURSE_DATA,
         ],
         [
@@ -684,6 +702,15 @@ fn first_word(s: &str) -> &str {
     &s[..]
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Move** — продемонстрируйте перемещение владения для String
+2. **Copy** — продемонстрируйте копирование для i32
+3. **Borrowing** — создайте функцию, принимающую &String и возвращающую длину
+4. **Mutable reference** — напишите функцию, изменяющую строку через &mut String
+
+📤 **Формат сдачи**: Файл `ownership.rs` с кодом.
+
 COURSE_DATA,
         ],
         [
@@ -705,7 +732,7 @@ COURSE_DATA,
                     ['question' => 'Что возвращает выражение if?', 'type' => 'single', 'options' => ['Ничего', 'Значение последнего выражения', 'Булево значение', 'Unit тип ()'], 'correct_answer' => 1, 'explanation' => 'If — выражение, возвращающее значение последнего выражения в ветке.', 'xp' => 10],
                     ['question' => 'Что такое String vs &str?', 'type' => 'single', 'options' => ['Одно и то же', 'String на heap, &str — срез/литерал', '&str на heap', 'String — только ASCII'], 'correct_answer' => 1, 'explanation' => 'String — owned строка на heap, &str — заимствованный срез или строковый литерал.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 2: LIFETIMES =====================
@@ -846,6 +873,15 @@ where
     if x.len() > y.len() { x } else { y }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Lifetime аннотации** — напишите функцию longest с явным lifetime
+2. **Структура** — создайте структуру с полем-ссылкой и аннотацией lifetime
+3. **Elision** — найдите пример, где elision работает автоматически
+4. **'static** — используйте 'static для строкового литерала
+
+📤 **Формат сдачи**: Файл `lifetimes.rs` с кодом.
+
 COURSE_DATA,
         ],
         [
@@ -1116,6 +1152,15 @@ impl Iterator for Counter {
     }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Trait** — создайте trait Summary и реализуйте для двух структур
+2. **Trait bound** — напишите функцию, принимающую impl Summary
+3. **Derive** — используйте #[derive(Debug, Clone, PartialEq)] для структуры
+4. **Trait object** — создайте Vec<Box<dyn Draw>> с разными фигурами
+
+📤 **Формат сдачи**: Файл `traits.rs` с кодом.
+
 COURSE_DATA,
         ],
         [
@@ -1137,7 +1182,7 @@ COURSE_DATA,
                     ['question' => 'Что такое associated type?', 'type' => 'single', 'options' => ['Внешний тип', 'Тип, связанный с трейтом', 'Тип-заполнитель', 'Generic параметр'], 'correct_answer' => 1, 'explanation' => 'Associated type — тип, который определяется внутри трейта (например, type Item в Iterator).', 'xp' => 10],
                     ['question' => 'Сколько реализаций может быть у типа для трейта?', 'type' => 'single', 'options' => ['Одна', 'Неограниченно', 'Две', 'Зависит от трейта'], 'correct_answer' => 0, 'explanation' => 'Один тип может реализовать трейт только один раз (coherence rule).', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 3: ОБРАБОТКА ОШИБОК =====================
@@ -1359,6 +1404,15 @@ fn process_user(id: u64) -> Result<String, AppError> {
     Ok(format!("User {id} processed"))
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Option** — используйте Option<T> с match, if let, unwrap_or
+2. **Result** — используйте Result<T, E> с оператором ?
+3. **anyhow** — используйте anyhow для упрощения работы с ошибками
+4. **thiserror** — создайте enum ошибок с derive(Error)
+
+📤 **Формат сдачи**: Файл `errors.rs` с кодом.
+
 COURSE_DATA,
         ],
         [
@@ -1602,6 +1656,15 @@ fn main() {
     }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Модули** — создайте библиотеку с модульной структурой (auth, models, utils)
+2. **Re-exports** — используйте pub use для удобного API
+3. **Workspace** — создайте workspace из 2 крейтов (core и api)
+4. **Features** — добавьте optional features с cfg атрибутами
+
+📤 **Формат сдачи**: Структура проекта с модулями.
+
 COURSE_DATA,
         ],
         [
@@ -1623,7 +1686,7 @@ COURSE_DATA,
                     ['question' => 'Что делает cfg feature?', 'type' => 'single', 'options' => ['Конфигурирует сеть', 'Условная компиляция', 'Создаёт фичу', 'Оптимизирует код'], 'correct_answer' => 1, 'explanation' => '#[cfg(feature = "serde")] включает код только когда включена фича.', 'xp' => 15],
                     ['question' => 'Что такое re-export (pub use)?', 'type' => 'single', 'options' => ['Удаление экспорта', 'Повторный экспорт как публичный', 'Импорт модуля', 'Создание псевдонима'], 'correct_answer' => 1, 'explanation' => 'pub use re-экспортирует символ как публичный для внешних пользователей.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 4: КОНКУРЕНТНОСТЬ =====================
@@ -1863,6 +1926,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Thread** — создайте 2 потока через thread::spawn с move
+2. **Каналы** — отправьте сообщение из потока через mpsc::channel
+3. **Tokio** — напишите async функцию и запустите через #[tokio::main]
+4. **join!** — выполните 2 async функции параллельно через tokio::join!
+
+📤 **Формат сдачи**: Файл `concurrency.rs` с кодом.
+
 COURSE_DATA,
         ],
         [
@@ -2120,6 +2192,15 @@ impl Drop for Database {
     }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Raw pointers** — создайте raw pointer и разыменуйте в unsafe блоке
+2. **FFI** — вызовите C функцию abs() из libc
+3. **Build script** — создайте build.rs для компиляции C кода
+4. **Безопасная обёртка** — оберните unsafe C API в безопасный Rust-интерфейс
+
+📤 **Формат сдачи**: Файл `unsafe.rs` с кодом + build.rs.
+
 COURSE_DATA,
         ],
         [
@@ -2141,7 +2222,7 @@ COURSE_DATA,
                     ['question' => 'Какой примитив синхронизации в Tokio для лимита запросов?', 'type' => 'single', 'options' => ['Mutex', 'Semaphore', 'Barrier', 'RwLock'], 'correct_answer' => 1, 'explanation' => 'Semaphore — ограничивает количество одновременных доступов.', 'xp' => 15],
                     ['question' => 'Что делает mpsc::channel?', 'type' => 'single', 'options' => ['Создаёт TCP канал', 'Создаёт канал для передачи сообщений', 'Создаёт HTTP канал', 'Шифрует канал'], 'correct_answer' => 1, 'explanation' => 'mpsc (multiple producer, single consumer) — канал для передачи сообщений между потоками.', 'xp' => 10],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 5: ВЕБ-РАЗРАБОТКА =====================
@@ -2432,6 +2513,15 @@ async fn main() -> std::io::Result<()> {
     .await
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Axum** — создайте веб-сервер с 3 эндпоинтами (GET, POST, DELETE)
+2. **State** — используйте State<AppState> для хранения данных
+3. **Middleware** — добавьте middleware для логирования
+4. **SQLx** — подключите SQLx для работы с PostgreSQL
+
+📤 **Формат сдачи**: Код веб-сервера на Axum.
+
 COURSE_DATA,
         ],
         [
@@ -2731,6 +2821,15 @@ async fn cache_example() -> redis::RedisResult<()> {
     Ok(())
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Serde** — создайте структуру Config и сериализуйте в JSON/YAML/TOML
+2. **SQLx** — выполните CRUD операции с PostgreSQL через SQLx
+3. **Миграции** — создайте и примените миграцию через sqlx migrate
+4. **Redis** — подключитесь к Redis, сохраните и прочитайте данные
+
+📤 **Формат сдачи**: Код с Serde, SQLx и Redis.
+
 COURSE_DATA,
         ],
         [
@@ -2752,7 +2851,7 @@ COURSE_DATA,
                     ['question' => 'Что такое tower-http?', 'type' => 'single', 'options' => ['Веб-сервер', 'Набор middleware', 'HTTP клиент', 'База данных'], 'correct_answer' => 1, 'explanation' => 'tower-http — набор middleware для HTTP сервисов (CORS, trace, compression).', 'xp' => 10],
                     ['question' => 'Как мигрировать БД в SQLx?', 'type' => 'single', 'options' => ['sqlx migrate run', 'diesel migration run', 'CREATE TABLE', 'PRISMA'], 'correct_answer' => 0, 'explanation' => 'sqlx migrate run применяет SQL миграции.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 6: CLI И ПРОДВИНУТЫЕ ТЕМЫ =====================
@@ -3044,6 +3143,15 @@ mod tests {
     }
 }
 ```
+### 🏠 Домашнее задание
+
+1. **Clap** — создайте CLI с 3 подкомандами (create, list, delete)
+2. **Аргументы** — добавьте именованные аргументы с флагами
+3. **Progress** — добавьте прогресс-бар для длительной операции
+4. **TUI** — (опционально) создайте простой TUI интерфейс с Ratatui
+
+📤 **Формат сдачи**: Код CLI-инструмента + скриншот работы.
+
 COURSE_DATA,
         ],
         [
@@ -3287,6 +3395,15 @@ fn main() {
     yew::Renderer::<App>::new().render();
 }
 ```
+### 🏠 Домашнее задание
+
+1. **wasm-pack** — создайте библиотеку и скомпилируйте в Wasm
+2. **Экспорт** — экспортируйте функцию fibonacci в JavaScript
+3. **web-sys** — используйте web-sys для взаимодействия с DOM
+4. **Интеграция** — подключите Wasm модуль в HTML-страницу
+
+📤 **Формат сдачи**: Wasm-модуль + HTML-страница с демо.
+
 COURSE_DATA,
         ],
         [
@@ -3494,6 +3611,15 @@ cargo tarpaulin --ignore-tests
 cargo install cargo-llvm-cov
 cargo llvm-cov --open  # открывает HTML отчёт
 ```
+### 🏠 Домашнее задание
+
+1. **Unit тесты** — напишите тесты для функции add_two с #[test]
+2. **Интеграционные** — создайте интеграционный тест в tests/
+3. **Proptest** — используйте proptest для property-based тестирования
+4. **Бенчмарки** — создайте бенчмарк с Criterion для сравнения алгоритмов
+
+📤 **Формат сдачи**: Код тестов + результаты бенчмарков.
+
 COURSE_DATA,
         ],
         [
@@ -3515,7 +3641,7 @@ COURSE_DATA,
                     ['question' => 'Какая команда для code coverage?', 'type' => 'single', 'options' => ['cargo coverage', 'cargo tarpaulin', 'cargo cov', 'cargo test --coverage'], 'correct_answer' => 1, 'explanation' => 'cargo tarpaulin — инструмент для измерения code coverage.', 'xp' => 10],
                     ['question' => 'Где хранятся интеграционные тесты?', 'type' => 'single', 'options' => ['В src/', 'В tests/', 'В lib/', 'В benches/'], 'correct_answer' => 1, 'explanation' => 'Интеграционные тесты находятся в директории tests/ (вне src/).', 'xp' => 5],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
 
         // ===================== MODULE 7: ФИНАЛЬНЫЙ ПРОЕКТ =====================
@@ -3789,6 +3915,15 @@ Rust — язык будущего системного программиров
 | Senior Rust Dev | $5000-10000 | $7000-18000 |
 | Rust Architect | $8000+ | $12000-25000+ |
 | Blockchain Rust | $10000+ | $15000-30000+ |
+### 🏠 Домашнее задание
+
+1. **Архитектура** — спроектируйте структуру проекта Task Manager API
+2. **CRUD** — реализуйте полный CRUD для задач через Axum + SQLx
+3. **Миграции** — создайте миграции для таблицы задач
+4. **Docker** — создайте Dockerfile и docker-compose.yml
+
+📤 **Формат сдачи**: Полный проект + Docker контейнер.
+
 COURSE_DATA,
         ],
         [
@@ -3810,7 +3945,7 @@ COURSE_DATA,
                     ['question' => 'Какая команда проверяет типы без сборки?', 'type' => 'single', 'options' => ['cargo build', 'cargo check', 'cargo analyze', 'cargo verify'], 'correct_answer' => 1, 'explanation' => 'cargo check проверяет типы без генерации кода (быстрее, чем build).', 'xp' => 5],
                     ['question' => 'Что такое Miri?', 'type' => 'single', 'options' => ['Линтер', 'Интерпретатор для обнаружения UB', 'Тест-раннер', 'Профилировщик'], 'correct_answer' => 1, 'explanation' => 'Miri — интерпретатор Rust MIR для обнаружения undefined behavior.', 'xp' => 15],
                 ],
-            ]),
+            ], JSON_UNESCAPED_UNICODE),
         ],
     ],
 ];
